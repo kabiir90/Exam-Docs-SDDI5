@@ -1,0 +1,2774 @@
+[
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 1,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Les méthodes classiques (cascade, modèle en V) suivent une approche :",
+  "ok": [
+   "planifiée et prédictive : tout le projet est planifié, puis exécuté de manière séquentielle"
+  ],
+  "ko": [
+   "itérative et incrémentale",
+   "improvisée, sans planification",
+   "centrée sur des livraisons toutes les deux semaines"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 2,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Les méthodes agiles adoptent une approche :",
+  "ok": [
+   "itérative et incrémentale : le produit est construit par étapes successives"
+  ],
+  "ko": [
+   "séquentielle : une phase après l'autre",
+   "prédictive : tout est fixé dès le départ",
+   "sans aucune planification"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 3,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Quelles affirmations comparent correctement les deux approches ?",
+  "ok": [
+   "les méthodes agiles s'adaptent aux changements tout au long du projet",
+   "les méthodes agiles livrent fréquemment des versions fonctionnelles du produit",
+   "les méthodes classiques livrent généralement un produit complet à la fin du projet"
+  ],
+  "ko": [
+   "les méthodes classiques s'adaptent facilement aux changements"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 4,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Concernant l'implication du client :",
+  "ok": [
+   "en agile, le client est impliqué tout au long du projet et donne régulièrement son avis"
+  ],
+  "ko": [
+   "en agile, le client intervient surtout au début du projet, puis de moins en moins",
+   "en classique, le client est impliqué tout au long du projet",
+   "le client n'intervient jamais dans un projet agile"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 5,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Concernant la communication et la documentation, quelles affirmations sont vraies ?",
+  "ok": [
+   "les méthodes agiles encouragent une communication régulière et ouverte entre l'équipe et le client",
+   "les méthodes classiques ont une communication plus formelle et moins fréquente",
+   "les méthodes agiles mettent plus l'accent sur le code et moins sur la documentation"
+  ],
+  "ko": [
+   "les méthodes agiles suppriment toute documentation"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 6,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Dans un projet classique, on parle d'« effet tunnel » parce que le client :",
+  "ok": [
+   "donne ses besoins au début, puis ne voit le produit qu'à la fin, sans savoir ce qui se passe entre les deux"
+  ],
+  "ko": [
+   "suit chaque étape du développement en temps réel",
+   "une démonstration du produit toutes les deux semaines",
+   "uniquement la documentation technique"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 7,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Parmi les limites des méthodes classiques, on trouve :",
+  "ok": [
+   "la rigidité : une fois le plan du projet validé, il devient la référence de base",
+   "l'effet tunnel",
+   "la levée tardive des facteurs de risque"
+  ],
+  "ko": [
+   "un client trop présent qui ralentit l'équipe"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 8,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Dans un projet classique, les tests de performance et d'intégration sont reportés après les développements. Pourquoi est-ce un problème ?",
+  "ok": [
+   "parce que l'impact des risques augmente avec l'avancement : les corrections deviennent coûteuses"
+  ],
+  "ko": [
+   "ce n'est pas un problème : c'est le meilleur moment pour tester",
+   "parce que ces tests sont interdits en fin de projet",
+   "parce que les tests de performance sont inutiles"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 9,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Pour quel projet une méthode classique est-elle la plus adaptée ?",
+  "ok": [
+   "la migration d'un logiciel de paie dont les règles, fixées par la loi, ne changeront pas"
+  ],
+  "ko": [
+   "une start-up qui lance une application de livraison sans savoir ce que les utilisateurs vont aimer",
+   "un jeu mobile dont les fonctionnalités évoluent selon les retours des joueurs",
+   "un site e-commerce que le client veut faire évoluer chaque mois"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 10,
+  "part": "TD2,Partie A,Classique vs agile",
+  "q": "Les méthodes agiles sont plus adaptées aux projets où :",
+  "ok": [
+   "l'incertitude et les changements sont fréquents",
+   "la participation active du client est nécessaire",
+   "une livraison rapide de fonctionnalités est importante"
+  ],
+  "ko": [
+   "les exigences sont figées et entièrement définies à l'avance"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 11,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Quel point commun partagent le modèle en cascade et le modèle en V ?",
+  "ok": [
+   "ce sont des modèles séquentiels : le produit complet n'est livré qu'à la fin"
+  ],
+  "ko": [
+   "ce sont des modèles itératifs",
+   "le client voit une version utilisable toutes les deux semaines",
+   "les besoins peuvent changer à tout moment sans impact"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 12,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Dans un projet mené en cascade, à quel moment le client peut-il utiliser le logiciel pour la première fois ?",
+  "ok": [
+   "seulement à la fin, une fois toutes les phases terminées et le produit validé"
+  ],
+  "ko": [
+   "dès la fin de l'analyse des besoins",
+   "juste après la phase de conception",
+   "à la fin de chaque semaine de développement"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 13,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Dans le modèle incrémental, un incrément est :",
+  "ok": [
+   "une sous-partie fonctionnelle cohérente du produit final"
+  ],
+  "ko": [
+   "une phase du modèle en cascade (analyse, conception…)",
+   "un document de spécification",
+   "une correction de bug"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 14,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Quelles affirmations décrivent le modèle incrémental ?",
+  "ok": [
+   "chaque incrément ajoute de nouvelles fonctions",
+   "chaque incrément est testé comme un produit final",
+   "les incréments sont définis a priori, par le client si possible"
+  ],
+  "ko": [
+   "le produit n'est livré qu'une seule fois, à la fin"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 15,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Dans l'architecture évolutive du modèle incrémental :",
+  "ok": [
+   "la première version constitue le noyau",
+   "chaque version donne lieu à un cycle de vie complet"
+  ],
+  "ko": [
+   "chaque nouvelle version repart de zéro",
+   "l'architecture est figée dès la première version"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 16,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Parmi les propositions suivantes, lesquelles sont des avantages du modèle incrémental ?",
+  "ok": [
+   "une première version du système est fournie rapidement",
+   "un retour sur investissement (ROI) rapide",
+   "les parties importantes sont livrées en premier, donc testées plus longuement"
+  ],
+  "ko": [
+   "l'architecture est facile à définir dès le début"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 17,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Une équipe découpe une application de réservation de billets en 25 incréments minuscules. Quel est le principal risque ?",
+  "ok": [
+   "le projet devient ingérable"
+  ],
+  "ko": [
+   "on se rapproche du modèle en cascade",
+   "aucun risque : plus il y a d'incréments, mieux c'est",
+   "le client ne pourra plus rien demander"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 18,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "À l'inverse, l'équipe ne prévoit que 2 incréments pour tout le projet. Quel risque ?",
+  "ok": [
+   "on se rapproche du modèle en cascade"
+  ],
+  "ko": [
+   "le projet devient ingérable",
+   "le projet devient automatiquement agile",
+   "les tests deviennent inutiles"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 19,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Parmi les limites du modèle incrémental, on trouve :",
+  "ok": [
+   "il est difficile de faire correspondre les exigences aux incréments",
+   "il est difficile de concevoir dès le début une architecture stable ou facilement évolutive",
+   "il dépend fortement des retours des utilisateurs"
+  ],
+  "ko": [
+   "le client ne voit le produit qu'à la fin du projet"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 20,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Le modèle itératif se caractérise par :",
+  "ok": [
+   "la répétition d'un cycle d'opérations : le projet est affiné à chaque itération"
+  ],
+  "ko": [
+   "le fait de produire un peu plus à chaque fois, morceau par morceau",
+   "une seule phase de test, à la fin du projet",
+   "l'absence de retour du client"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 21,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Une équipe développe un site de recettes de cuisine de manière incrémentale. Concrètement, elle :",
+  "ok": [
+   "livre d'abord la recherche de recettes terminée, puis ajoute les favoris, puis les commentaires"
+  ],
+  "ko": [
+   "crée d'abord une ébauche de tout le site, puis l'améliore à chaque passage",
+   "développe tout le site en une seule fois",
+   "recommence le site à zéro à chaque version"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 22,
+  "part": "TD2,Partie B,Methodes classiques",
+  "q": "Une application de réservation de salles de sport est développée ainsi : itération 1 = connexion, itération 2 = réservation, itération 3 = paiement. Quelles affirmations sont vraies ?",
+  "ok": [
+   "l'approche est à la fois itérative et incrémentale",
+   "chaque itération comprend l'analyse, la conception, le code, les tests et la validation de sa fonctionnalité"
+  ],
+  "ko": [
+   "le client ne peut tester l'application qu'après l'itération 3",
+   "la réservation et la connexion doivent être codées en même temps"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 23,
+  "part": "TD2,Partie C,Manifeste et definition",
+  "q": "Pourquoi les méthodes agiles sont-elles apparues ?",
+  "ok": [
+   "parce que les processus classiques, comme la cascade, étaient trop lourds et trop rigides face à des besoins qui changent vite"
+  ],
+  "ko": [
+   "parce que les ordinateurs de l'époque étaient trop lents",
+   "parce qu'aucune méthode de développement n'existait encore",
+   "parce que les clients ne voulaient plus participer aux projets"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 24,
+  "part": "TD2,Partie C,Manifeste et definition",
+  "q": "Quelles affirmations sur l'origine de l'agilité sont vraies ?",
+  "ok": [
+   "le Manifeste agile a été rédigé en 2001 par 17 experts du logiciel",
+   "le Manifeste définit les dénominateurs communs des méthodes agiles et consacre le terme « agile »",
+   "XP, Scrum, Crystal et FDD font partie des méthodes représentées par ces experts"
+  ],
+  "ko": [
+   "toutes les méthodes agiles sont apparues en 2001, avec le Manifeste"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 25,
+  "part": "TD2,Partie C,Manifeste et definition",
+  "q": "Une méthode agile est :",
+  "ok": [
+   "une approche itérative et incrémentale, menée dans un esprit collaboratif, avec juste ce qu'il faut de formalisme"
+  ],
+  "ko": [
+   "une approche séquentielle, avec beaucoup de formalisme",
+   "une méthode sans règles, où chacun fait ce qu'il veut",
+   "un outil logiciel de gestion de projet"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 26,
+  "part": "TD2,Partie C,Manifeste et definition",
+  "q": "Le mot « agile » désigne :",
+  "ok": [
+   "la capacité à répondre rapidement à l'évolution de la demande, tout en contrôlant les risques",
+   "la flexibilité : l'aptitude à s'adapter rapidement et efficacement",
+   "la capacité d'innover"
+  ],
+  "ko": [
+   "la capacité à suivre le plan initial sans jamais le modifier"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 27,
+  "part": "TD2,Partie C,Manifeste et definition",
+  "q": "Dans le modèle en couches de l'agilité (mindset, valeurs, principes, pratiques, outils et processus), quel élément est le plus puissant et change le moins souvent ?",
+  "ok": [
+   "le mindset (l'état d'esprit)"
+  ],
+  "ko": [
+   "les outils et processus",
+   "les pratiques",
+   "les principes"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 28,
+  "part": "TD2,Partie C,Manifeste et definition",
+  "q": "« L'échec est une occasion de progresser » ; « Les critiques sont constructives ». Ces phrases décrivent :",
+  "ok": [
+   "un état d'esprit de développement (growth mindset), à la base de l'agilité"
+  ],
+  "ko": [
+   "un état d'esprit fixe (fixed mindset)",
+   "une valeur du Manifeste agile",
+   "une limite des méthodes classiques"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 29,
+  "part": "TD2,Partie C,4 valeurs",
+  "q": "Combien de valeurs et de principes le Manifeste agile énonce-t-il ?",
+  "ok": [
+   "4 valeurs et 12 principes"
+  ],
+  "ko": [
+   "12 valeurs et 4 principes",
+   "5 valeurs et 10 principes",
+   "3 valeurs et 7 principes"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 30,
+  "part": "TD2,Partie C,4 valeurs",
+  "q": "Laquelle de ces propositions n'est PAS une valeur du Manifeste agile ?",
+  "ok": [
+   "le respect strict du contrat plus que la collaboration avec le client"
+  ],
+  "ko": [
+   "les individus et leurs interactions plus que les processus et les outils",
+   "des logiciels opérationnels plus qu'une documentation exhaustive",
+   "l'adaptation au changement plus que le suivi d'un plan"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 31,
+  "part": "TD2,Partie C,4 valeurs",
+  "q": "Que signifie la valeur « des logiciels opérationnels plus qu'une documentation exhaustive » ?",
+  "ok": [
+   "la documentation reste utile, mais l'équipe se concentre d'abord sur la production de fonctionnalités"
+  ],
+  "ko": [
+   "la documentation est interdite en agile",
+   "il faut écrire toute la documentation avant le code",
+   "le logiciel n'a pas besoin de fonctionner tant qu'il est documenté"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 32,
+  "part": "TD2,Partie C,4 valeurs",
+  "q": "En agile, on trouve deux sortes de documentation. Lesquelles ?",
+  "ok": [
+   "la documentation sur les exigences du produit (vision produit, besoins utilisateurs…)",
+   "les spécifications techniques (architecture, procédures d'installation…)"
+  ],
+  "ko": [
+   "les comptes rendus détaillés de chaque conversation",
+   "un diagramme de Gantt figé pour toute l'année"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 33,
+  "part": "TD2,Partie C,4 valeurs",
+  "q": "Trois semaines avant la fin du projet, le client demande d'ajouter le paiement par carte bancaire. Quelle réaction correspond aux valeurs agiles ?",
+  "ok": [
+   "accueillir la demande et la prioriser avec le client"
+  ],
+  "ko": [
+   "suivre le plan : refuser, car ce n'était pas prévu",
+   "renégocier le contrat avant toute discussion",
+   "noter la demande et ne la traiter qu'après la livraison finale"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 34,
+  "part": "TD2,Partie C,4 valeurs",
+  "q": "Comment planifie-t-on un projet agile ?",
+  "ok": [
+   "très court (2 semaines à 1 mois) : détaillé pour une semaine, rigoureux pour trois mois, très vague au-delà"
+  ],
+  "ko": [
+   "avec un diagramme de Gantt détaillé pour toute l'année",
+   "on ne planifie pas du tout",
+   "avec un planning PERT figé dès le début"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 35,
+  "part": "TD2,Partie C,12 principes",
+  "q": "Selon le premier principe du Manifeste agile, la plus haute priorité est de :",
+  "ok": [
+   "satisfaire le client en livrant rapidement et régulièrement des fonctionnalités à forte valeur ajoutée"
+  ],
+  "ko": [
+   "respecter le plan initial",
+   "produire une documentation complète",
+   "réduire le nombre de réunions"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 36,
+  "part": "TD2,Partie C,12 principes",
+  "q": "Selon le Manifeste, quelle est la principale mesure de l'avancement d'un projet ?",
+  "ok": [
+   "un logiciel opérationnel (fonctionnel)"
+  ],
+  "ko": [
+   "le nombre de tâches cochées dans le planning",
+   "le nombre de pages de documentation",
+   "le nombre d'heures travaillées"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 37,
+  "part": "TD2,Partie C,12 principes",
+  "q": "Quelles propositions font partie des 12 principes du Manifeste agile ?",
+  "ok": [
+   "privilégier le dialogue en face à face",
+   "faire avancer le projet à un rythme soutenable et constant",
+   "favoriser la simplicité : minimiser la quantité de travail inutile"
+  ],
+  "ko": [
+   "faire beaucoup d'heures supplémentaires pour livrer plus vite"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 38,
+  "part": "TD2,Partie C,12 principes",
+  "q": "À quelle fréquence le Manifeste recommande-t-il de livrer un logiciel fonctionnel ?",
+  "ok": [
+   "dans des cycles de quelques semaines à quelques mois, en privilégiant les délais les plus courts"
+  ],
+  "ko": [
+   "une seule fois, à la fin du projet",
+   "une fois par an",
+   "uniquement quand le client le demande"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 39,
+  "part": "TD2,Partie C,12 principes",
+  "q": "Dans une équipe agile auto-organisée :",
+  "ok": [
+   "l'équipe a l'autonomie d'agir et peut décider rapidement en cas d'imprévu",
+   "chacun a un rôle précis"
+  ],
+  "ko": [
+   "il n'y a plus aucun contrôle",
+   "le manager contrôle étroitement chaque tâche des développeurs"
+  ]
+ },
+ {
+  "src": "TD2_CorrigQCM1",
+  "n": 40,
+  "part": "TD2,Partie C,12 principes",
+  "q": "« À la fin de chaque itération, l'équipe se réunit pour discuter de ce qui a bien ou mal fonctionné, puis change sa façon de travailler. » Quel principe est appliqué ?",
+  "ok": [
+   "ajuster régulièrement son comportement et ses processus pour être plus efficace"
+  ],
+  "ko": [
+   "favoriser la simplicité",
+   "livrer fréquemment une version opérationnelle",
+   "privilégier le dialogue en face à face"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 1,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "Une équipe livre une application de covoiturage en ajoutant chaque mois une fonctionnalité utilisable : l'inscription, puis la recherche de trajets, puis le paiement. Cette façon de travailler est :",
+  "ok": [
+   "itérative et incrémentale"
+  ],
+  "ko": [
+   "séquentielle, comme en cascade",
+   "prédictive : tout est livré à la fin",
+   "organisée selon le modèle en V"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 2,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "Il reste deux jours avant une démonstration au client. Quelle priorité correspond le mieux aux valeurs agiles ?",
+  "ok": [
+   "terminer une fonctionnalité qui marche vraiment et la montrer"
+  ],
+  "ko": [
+   "rédiger un document de 80 pages décrivant le futur logiciel",
+   "mettre à jour le diagramme de Gantt",
+   "reporter la démonstration jusqu'à ce que tout soit fini"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 3,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "Quelle situation respecte le principe agile du « rythme soutenable » ?",
+  "ok": [
+   "l'équipe travaille à un rythme constant qu'elle peut tenir pendant des mois"
+  ],
+  "ko": [
+   "l'équipe passe des nuits blanches avant chaque livraison",
+   "l'équipe travaille 60 heures par semaine pour finir plus vite",
+   "l'équipe accélère fortement à la fin de chaque mois"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 4,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "D'après les enquêtes récentes sur les pratiques agiles (State of Agile), quel framework est de loin le plus utilisé par les équipes ?",
+  "ok": [
+   "Scrum"
+  ],
+  "ko": [
+   "XP (eXtreme Programming)",
+   "Crystal",
+   "FDD (Feature Driven Development)"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 5,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "Scrum, XP, Crystal et FDD sont :",
+  "ok": [
+   "des frameworks (méthodes) agiles"
+  ],
+  "ko": [
+   "des langages de programmation",
+   "des modèles séquentiels, comme la cascade",
+   "des logiciels de test"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 6,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "Une équipe agile livre une première version de son application de réservation après trois semaines. Les utilisateurs trouvent le paiement trop long et compliqué. Quel est le principal intérêt d'avoir livré aussi tôt ?",
+  "ok": [
+   "le problème est découvert tôt, quand il coûte encore peu à corriger"
+  ],
+  "ko": [
+   "l'équipe n'aura plus besoin de recueillir d'autres retours",
+   "le client ne pourra plus demander de changements",
+   "cette première version devient la version définitive"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 7,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "Quelles affirmations sur l'agilité sont vraies ?",
+  "ok": [
+   "c'est d'abord un état d'esprit",
+   "le client est impliqué tout au long du projet",
+   "on livre régulièrement des versions qui fonctionnent"
+  ],
+  "ko": [
+   "être agile signifie ne produire aucune documentation"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 8,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "En cours de projet, l'équipe d'un site e-commerce découvre que 70 % des clients achètent depuis leur téléphone. Elle donne alors la priorité à la version mobile. Quel principe agile applique-t-elle ?",
+  "ok": [
+   "accueillir les changements, même tard dans le projet"
+  ],
+  "ko": [
+   "suivre le plan initial coûte que coûte",
+   "produire une documentation exhaustive",
+   "négocier un nouveau contrat avant tout changement"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 9,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "Une équipe remplace une partie de ses longs échanges d'e-mails par une courte discussion chaque matin. Quel principe agile met-elle en œuvre ?",
+  "ok": [
+   "privilégier le dialogue en face à face"
+  ],
+  "ko": [
+   "viser l'excellence technique",
+   "livrer fréquemment un logiciel opérationnel",
+   "mesurer l'avancement par le logiciel fonctionnel"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 10,
+  "part": "TD3,Partie A,Generalites agiles",
+  "q": "Une équipe utilise un tableau de tâches et un logiciel de gestion de projet, mais refuse tout changement et ne parle jamais au client. Est-elle agile ?",
+  "ok": [
+   "non : l'agilité repose d'abord sur un état d'esprit et des valeurs, pas sur des outils"
+  ],
+  "ko": [
+   "oui, car elle utilise des outils agiles",
+   "oui, car son tableau de tâches est toujours à jour",
+   "oui, si elle fait au moins une réunion par semaine"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 11,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "D'où vient le mot « Scrum » ?",
+  "ok": [
+   "du rugby : la mêlée, où l'équipe avance ensemble en se passant le ballon"
+  ],
+  "ko": [
+   "d'un langage de programmation",
+   "d'un acronyme anglais désignant une méthode de test",
+   "du nom de l'entreprise qui l'a inventé"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 12,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Scrum est :",
+  "ok": [
+   "un framework (cadre de travail) léger qui aide à générer de la valeur grâce à des solutions adaptatives pour des problèmes complexes"
+  ],
+  "ko": [
+   "une méthode détaillée qui décrit chaque tâche à réaliser",
+   "un logiciel de gestion de projet",
+   "un modèle séquentiel proche du modèle en V"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 13,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Pourquoi dit-on que Scrum est « volontairement incomplet » ?",
+  "ok": [
+   "il ne définit que les parties nécessaires pour appliquer sa théorie",
+   "il laisse l'équipe choisir ses propres techniques (par exemple le TDD)",
+   "il s'appuie sur l'intelligence collective plutôt que sur des instructions détaillées"
+  ],
+  "ko": [
+   "ses auteurs n'ont pas eu le temps de le terminer"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 14,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Quel document est la référence officielle de Scrum ?",
+  "ok": [
+   "le Scrum Guide, écrit par Ken Schwaber et Jeff Sutherland (version de novembre 2020)"
+  ],
+  "ko": [
+   "le Manifeste agile de 2001",
+   "le rapport State of Agile",
+   "le cahier des charges du client"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 15,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Quel ordre décrit correctement le fonctionnement de Scrum ?",
+  "ok": [
+   "le Product Owner ordonne le travail dans le Product Backlog → l'équipe transforme une sélection de ce travail en Increment pendant un Sprint → l'équipe et les parties prenantes inspectent le résultat et s'adaptent → on recommence"
+  ],
+  "ko": [
+   "l'équipe code tout le produit → le Product Owner écrit le Product Backlog → on teste à la fin",
+   "le Scrum Master rédige le cahier des charges → l'équipe code → le client valide une seule fois",
+   "on inspecte le résultat → on écrit le Product Backlog → on arrête le projet"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 16,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Dans une Scrum Team, le Product Owner :",
+  "ok": [
+   "maximise la valeur du produit",
+   "est responsable du Product Backlog"
+  ],
+  "ko": [
+   "écrit tout le code",
+   "contrôle les horaires de travail des développeurs"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 17,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Dans une Scrum Team, les Developers :",
+  "ok": [
+   "créent un Increment « Done » (terminé) à chaque Sprint",
+   "créent et adaptent le Sprint Backlog"
+  ],
+  "ko": [
+   "ne font que coder, sans jamais tester",
+   "décident seuls de la vision du produit"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 18,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Le Scrum Master est :",
+  "ok": [
+   "responsable de l'efficacité de l'équipe et de la mise en place de Scrum"
+  ],
+  "ko": [
+   "le chef qui distribue les tâches à chaque développeur",
+   "le client qui paie le projet",
+   "le développeur qui code les parties les plus difficiles"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 19,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Dans l'équipe qui développe l'application d'une agence de voyage, Mme. Sara décide quelles fonctionnalités sont les plus importantes pour les clients et les classe dans le Product Backlog. Quelle est sa responsabilité ?",
+  "ok": [
+   "Product Owner"
+  ],
+  "ko": [
+   "Scrum Master",
+   "Developer",
+   "partie prenante"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 20,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Mr. Youssef remarque que les réunions de l'équipe sont trop longues et aide chacun à mieux appliquer Scrum. Quelle est sa responsabilité ?",
+  "ok": [
+   "Scrum Master"
+  ],
+  "ko": [
+   "Product Owner",
+   "Developer",
+   "client"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 21,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Une Scrum Team est :",
+  "ok": [
+   "autogérée et pluridisciplinaire"
+  ],
+  "ko": [
+   "dirigée par un chef de projet qui décide de tout",
+   "composée uniquement de développeurs",
+   "recomposée à chaque Sprint"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 22,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Dans le Scrum Guide 2020, quels changements de vocabulaire sont corrects ?",
+  "ok": [
+   "on parle de « Developers » au sein d'une seule Scrum Team (plus de « Development Team »)",
+   "« responsabilités » remplace « rôles »",
+   "« autogérée » remplace « auto-organisée »"
+  ],
+  "ko": [
+   "le Scrum Master est renommé « chef de projet »"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 23,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Chaque artefact Scrum est associé à un engagement. Quelle association est correcte ?",
+  "ok": [
+   "Sprint Backlog → Sprint Goal"
+  ],
+  "ko": [
+   "Product Backlog → Definition of Done",
+   "Increment → Product Goal",
+   "Product Backlog → Sprint Goal"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 24,
+  "part": "TD3,Partie B,Definition et Scrum Team",
+  "q": "Lequel de ces éléments n'est PAS un événement Scrum ?",
+  "ok": [
+   "le Product Backlog"
+  ],
+  "ko": [
+   "le Sprint",
+   "le Daily Scrum (Scrum quotidien)",
+   "la Sprint Review (revue de Sprint)"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 25,
+  "part": "TD3,Partie C,Complexite et empirisme",
+  "q": "Un projet « complexe » est un projet où :",
+  "ok": [
+   "on ignore plus de choses qu'on n'en connaît"
+  ],
+  "ko": [
+   "tout est connu à l'avance",
+   "on connaît plus de choses qu'on n'en ignore",
+   "on ne sait presque rien et rien n'est maîtrisé"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 26,
+  "part": "TD3,Partie C,Complexite et empirisme",
+  "q": "Une équipe développe un assistant vocal pour une banque. Une partie des besoins est connue mais beaucoup restent à découvrir, et l'équipe ne maîtrise qu'en partie la technologie de reconnaissance vocale. Ce projet est plutôt :",
+  "ok": [
+   "complexe : c'est le terrain idéal de Scrum"
+  ],
+  "ko": [
+   "simple",
+   "chaotique : impossible à mener",
+   "simple, si l'on planifie tout dès le début"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 27,
+  "part": "TD3,Partie C,Complexite et empirisme",
+  "q": "L'empirisme, sur lequel repose Scrum, affirme que :",
+  "ok": [
+   "la connaissance vient de l'expérience, et les décisions se fondent sur ce qui est observé"
+  ],
+  "ko": [
+   "tout doit être prévu en détail avant de commencer",
+   "les décisions reviennent toujours au chef",
+   "les erreurs s'évitent en planifiant davantage"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 28,
+  "part": "TD3,Partie C,Complexite et empirisme",
+  "q": "Un GPS ne connaît pas à l'avance tous les embouteillages : il observe la circulation en temps réel et recalcule l'itinéraire. Cette façon de faire est :",
+  "ok": [
+   "empirique"
+  ],
+  "ko": [
+   "prédictive",
+   "séquentielle",
+   "en cascade"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 29,
+  "part": "TD3,Partie C,Complexite et empirisme",
+  "q": "La pensée Lean, l'autre fondement de Scrum, cherche à :",
+  "ok": [
+   "éliminer les gaspillages",
+   "s'améliorer en continu",
+   "satisfaire le client"
+  ],
+  "ko": [
+   "produire le plus de documents possible"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 30,
+  "part": "TD3,Partie C,Complexite et empirisme",
+  "q": "Parmi ces activités, laquelle est un « gaspillage » qu'une équipe Lean cherchera à éliminer ?",
+  "ok": [
+   "développer une fonctionnalité que personne n'utilisera"
+  ],
+  "ko": [
+   "tester le code",
+   "montrer régulièrement le produit au client",
+   "livrer souvent de petites versions"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 31,
+  "part": "TD3,Partie C,3 piliers",
+  "q": "Les trois piliers de l'empirisme dans Scrum sont :",
+  "ok": [
+   "transparence, inspection, adaptation"
+  ],
+  "ko": [
+   "planification, exécution, contrôle",
+   "engagement, respect, courage",
+   "analyse, conception, test"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 32,
+  "part": "TD3,Partie C,3 piliers",
+  "q": "Un cuisinier goûte sa sauce pendant la cuisson, puis ajoute du sel. Goûter correspond à …, ajouter du sel correspond à … :",
+  "ok": [
+   "inspection … adaptation"
+  ],
+  "ko": [
+   "transparence … inspection",
+   "adaptation … transparence",
+   "inspection … transparence"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 33,
+  "part": "TD3,Partie C,3 piliers",
+  "q": "Dans une équipe, le tableau des tâches est affiché et toujours à jour : tout le monde voit qui fait quoi et ce qui bloque. Quel pilier est illustré ?",
+  "ok": [
+   "la transparence"
+  ],
+  "ko": [
+   "l'inspection",
+   "l'adaptation",
+   "aucun pilier"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 34,
+  "part": "TD3,Partie C,3 piliers",
+  "q": "Quelles affirmations sur les trois piliers sont vraies ?",
+  "ok": [
+   "la transparence permet l'inspection",
+   "une inspection sans adaptation est inutile",
+   "une inspection sans transparence est inefficace"
+  ],
+  "ko": [
+   "l'adaptation doit attendre la fin du projet"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 35,
+  "part": "TD3,Partie C,3 piliers",
+  "q": "Au milieu d'un Sprint, l'équipe constate que la connexion par empreinte digitale ne fonctionne pas sur certains téléphones. Elle propose aussitôt une connexion par code en attendant. Quel pilier applique-t-elle ?",
+  "ok": [
+   "l'adaptation, faite le plus rapidement possible"
+  ],
+  "ko": [
+   "la transparence",
+   "l'inspection",
+   "aucun : elle aurait dû attendre la fin du projet"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 36,
+  "part": "TD3,Partie C,5 valeurs",
+  "q": "Les 5 valeurs de Scrum sont :",
+  "ok": [
+   "engagement, concentration, ouverture, respect, courage"
+  ],
+  "ko": [
+   "transparence, inspection, adaptation, respect, courage",
+   "qualité, coût, délai, fonctionnalités, risque",
+   "individus, interactions, logiciel, collaboration, changement"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 37,
+  "part": "TD3,Partie C,5 valeurs",
+  "q": "En réunion, un développeur reconnaît qu'il s'est trompé dans son estimation et que sa fonctionnalité prendra plus de temps. Quelles valeurs de Scrum illustre-t-il ?",
+  "ok": [
+   "l'ouverture",
+   "le courage"
+  ],
+  "ko": [
+   "la concentration",
+   "aucune : il aurait dû se taire"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 38,
+  "part": "TD3,Partie C,5 valeurs",
+  "q": "Pendant le Sprint, l'équipe met de côté les demandes qui n'ont rien à voir avec l'objectif et se consacre au travail du Sprint. Quelle valeur applique-t-elle ?",
+  "ok": [
+   "la concentration (focus)"
+  ],
+  "ko": [
+   "le respect",
+   "le courage",
+   "l'ouverture"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 39,
+  "part": "",
+  "q": "Les membres de l'équipe s'entraident pour atteindre l'objectif du Sprint, même quand la tâche n'était pas la leur. Quelle valeur est illustrée ?",
+  "ok": [
+   "l'engagement"
+  ],
+  "ko": [
+   "le courage",
+   "l'ouverture",
+   "la concentration"
+  ]
+ },
+ {
+  "src": "TD3_CorrigQCM2",
+  "n": 40,
+  "part": "TD3,Partie C,5 valeurs",
+  "q": "Comparé à un projet en cascade, un projet mené avec Scrum :",
+  "ok": [
+   "réduit les risques plus tôt",
+   "apporte de la valeur dès les premiers Sprints",
+   "garde une bonne capacité à accepter le changement tout au long du projet"
+  ],
+  "ko": [
+   "ne montre le produit au client qu'à la fin"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 1,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "Une start-up veut créer une application de livraison de repas. Quelle organisation correspond à une Scrum Team ?",
+  "ok": [
+   "un Product Owner, un Scrum Master et 6 Developers (front-end, back-end, test, design UX) qui travaillent ensemble"
+  ],
+  "ko": [
+   "un chef de projet qui distribue chaque matin les tâches à 8 développeurs",
+   "une équipe « développement » et une équipe « tests » séparées, chacune avec son propre chef",
+   "un Product Owner, un Scrum Master et 16 Developers dans une seule équipe"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 2,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "Dire qu'une Scrum Team est « pluridisciplinaire » signifie que :",
+  "ok": [
+   "l'équipe réunit toutes les compétences nécessaires pour créer de la valeur à chaque Sprint"
+  ],
+  "ko": [
+   "chaque membre sait tout faire, du design aux tests",
+   "l'équipe a besoin d'une autre équipe pour tester son travail",
+   "chaque membre change de spécialité à chaque Sprint"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 3,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "Une Scrum Team « autogérée » :",
+  "ok": [
+   "décide en interne qui fait quoi, quand et comment",
+   "s'organise pour atteindre des objectifs clairs (Objectif de Produit, Objectif de Sprint)"
+  ],
+  "ko": [
+   "n'a aucune règle ni aucune contrainte à respecter",
+   "change de Product Owner quand elle le souhaite"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 4,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "L'équipe qui développe l'application mobile d'une banque compte maintenant 18 personnes : les réunions sont longues et la communication devient difficile. Quelle est la bonne solution ?",
+  "ok": [
+   "se réorganiser en plusieurs Scrum Teams qui partagent le même Objectif de Produit, le même Product Backlog et le même Product Owner"
+  ],
+  "ko": [
+   "nommer un chef dans chaque groupe de développeurs",
+   "créer plusieurs équipes, chacune avec son propre Product Backlog et son propre Product Owner",
+   "supprimer le Scrum Master pour réduire la taille de l'équipe"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 5,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "Qui est responsable de créer, à chaque Sprint, un Increment utile et de valeur ?",
+  "ok": [
+   "toute la Scrum Team"
+  ],
+  "ko": [
+   "le Product Owner seul",
+   "le Scrum Master seul",
+   "le manager de l'équipe"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 6,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "Les Developers sont responsables de :",
+  "ok": [
+   "créer le plan du Sprint, c'est-à-dire le Sprint Backlog",
+   "garantir la qualité en respectant la Definition of Done",
+   "adapter leur plan chaque jour pour atteindre l'Objectif de Sprint"
+  ],
+  "ko": [
+   "ordonner les éléments du Product Backlog"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 7,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "L'équipe a décidé qu'un élément est « terminé » quand il est codé, testé et validé. La fonctionnalité « paiement par carte » est codée mais n'a pas encore été testée. Elle est :",
+  "ok": [
+   "non terminée, car elle ne respecte pas la Definition of Done"
+  ],
+  "ko": [
+   "terminée, car le code est écrit",
+   "terminée si le Product Owner est pressé de la livrer",
+   "terminée à 80 %, donc présentable comme finie"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 8,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "Pendant le Sprint, le directeur technique impose aux Developers la façon de réaliser chaque tâche, étape par étape. Quel est le problème ?",
+  "ok": [
+   "cela va contre l'autogestion : ce sont les Developers qui décident comment transformer le travail en Increment"
+  ],
+  "ko": [
+   "il n'y a aucun problème s'il est plus expérimenté qu'eux",
+   "il aurait dû demander au Product Owner de le faire à sa place",
+   "il aurait dû demander au Scrum Master de le faire à sa place"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 9,
+  "part": "TD4,Partie A,Scrum Team et Developers",
+  "q": "Le Daily Scrum :",
+  "ok": [
+   "est un événement destiné aux Developers",
+   "accueille le Product Owner ou le Scrum Master comme participants seulement s'ils travaillent eux-mêmes sur des éléments du Sprint Backlog"
+  ],
+  "ko": [
+   "sert au Product Owner à contrôler le travail de chaque développeur",
+   "sert au Scrum Master à distribuer les tâches de la journée"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 10,
+  "part": "TD4,Partie B,Product Owner",
+  "q": "Le Product Owner est responsable de :",
+  "ok": [
+   "maximiser la valeur du produit",
+   "définir et communiquer l'Objectif de Produit",
+   "ordonner les éléments du Product Backlog"
+  ],
+  "ko": [
+   "assigner les tâches aux Developers"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 11,
+  "part": "TD4,Partie B,Product Owner",
+  "q": "Dans une entreprise de vente en ligne, le service marketing, le service client et la direction veulent chacun ajouter des fonctionnalités au produit. Comment cela se passe-t-il avec Scrum ?",
+  "ok": [
+   "chaque service doit convaincre le Product Owner, qui décide seul de l'ordre du Product Backlog"
+  ],
+  "ko": [
+   "un comité vote chaque semaine pour choisir les fonctionnalités",
+   "chaque service place lui-même ses demandes en haut du Product Backlog",
+   "le Scrum Master tranche entre les services"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 12,
+  "part": "TD4,Partie B,Product Owner",
+  "q": "Le Product Owner, très occupé, demande à une développeuse de rédiger quelques éléments du Product Backlog. Est-ce possible ?",
+  "ok": [
+   "oui : il peut déléguer ce travail, mais il en reste responsable"
+  ],
+  "ko": [
+   "non, c'est interdit par Scrum",
+   "oui, et c'est désormais la développeuse qui en est responsable",
+   "oui, mais seulement avec l'accord écrit du manager"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 13,
+  "part": "TD4,Partie B,Product Owner",
+  "q": "Pour ordonner le Product Backlog, le Product Owner tient compte :",
+  "ok": [
+   "de la valeur apportée aux utilisateurs",
+   "des risques",
+   "des dépendances entre les éléments"
+  ],
+  "ko": [
+   "uniquement de l'ordre d'arrivée des demandes"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 14,
+  "part": "TD4,Partie B,Product Owner",
+  "q": "Lequel de ces comportements n'est PAS celui d'un Product Owner ?",
+  "ok": [
+   "décider que Mr. Amine s'occupera de la base de données aujourd'hui"
+  ],
+  "ko": [
+   "répondre à la question d'un développeur sur un besoin",
+   "préciser les critères d'acceptation d'une fonctionnalité",
+   "décider quand livrer un Increment aux utilisateurs"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 15,
+  "part": "TD4,Partie B,Product Owner",
+  "q": "Au milieu d'un Sprint dont l'objectif est « permettre la réservation en ligne », un client important demande un chat en direct. Que fait le Product Owner ?",
+  "ok": [
+   "il ajoute le chat au Product Backlog et l'ordonnera pour un prochain Sprint"
+  ],
+  "ko": [
+   "il ajoute le chat au Sprint en cours et demande aux Developers de s'y mettre tout de suite",
+   "il refuse définitivement la demande du client",
+   "il change l'Objectif du Sprint pour faire plaisir au client"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 16,
+  "part": "TD4,Partie B,Product Owner",
+  "q": "Mme. Nadia, Product Manager, étudie le marché et la concurrence pour fixer la stratégie du produit sur deux ans. Mr. Hamza, Product Owner, travaille chaque jour avec les Developers sur le Product Backlog. Quelles affirmations sont correctes ?",
+  "ok": [
+   "Mme. Nadia s'occupe du « pourquoi » et du long terme",
+   "Mr. Hamza s'occupe du « quoi » et de l'ordre du travail à court terme"
+  ],
+  "ko": [
+   "Mr. Hamza décide comment coder les fonctionnalités",
+   "Product Manager est une responsabilité définie par Scrum"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 17,
+  "part": "TD4,Partie B,Product Owner",
+  "q": "Le directeur demande d'ajouter en priorité une animation décorative qui n'apporte presque rien aux utilisateurs, alors qu'un bug de paiement attend d'être corrigé. Un bon Product Owner :",
+  "ok": [
+   "sait dire « non » ou « pas maintenant » et justifie son choix par la valeur pour les utilisateurs"
+  ],
+  "ko": [
+   "accepte, puisque la demande vient de la direction",
+   "demande aux Developers de travailler davantage pour réaliser les deux en même temps",
+   "laisse le Scrum Master décider à sa place"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 18,
+  "part": "TD4,Partie B,Vision produit",
+  "q": "La vision produit :",
+  "ok": [
+   "décrit ce que l'on imagine pour le produit à court, moyen et long terme",
+   "aide toute l'équipe à avancer dans la même direction"
+  ],
+  "ko": [
+   "est la liste détaillée de toutes les tâches techniques",
+   "est écrite une seule fois puis rangée dans un dossier"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 19,
+  "part": "TD4,Partie B,Vision produit",
+  "q": "Pour l'application « SportFacile », un Product Vision Board contient la phrase : « les étudiants qui veulent faire du sport sans aller en salle ». Dans quelle case faut-il la placer ?",
+  "ok": [
+   "Groupes cibles"
+  ],
+  "ko": [
+   "Vision",
+   "Produit",
+   "Valeur"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 20,
+  "part": "TD4,Partie B,Vision produit",
+  "q": "Toujours pour « SportFacile », dans quelle case du Product Vision Board placer : « atteindre 5 000 abonnés payants la première année » ?",
+  "ok": [
+   "Valeur"
+  ],
+  "ko": [
+   "Besoins",
+   "Produit",
+   "Groupes cibles"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 21,
+  "part": "TD4,Partie B,Vision produit",
+  "q": "Voici l'Elevator Pitch de « MédiRDV », une application pour prendre rendez-vous chez le médecin : POUR les patients / QUI SOUHAITENT voir un médecin rapidement / MédiRDV EST une application de prise de rendez-vous / QUI affiche les créneaux libres en temps réel / À LA DIFFÉRENCE DE … / NOTRE PRODUIT envoie un rappel la veille du rendez-vous. Que faut-il écrire à la place des pointillés ?",
+  "ok": [
+   "téléphoner plusieurs fois au cabinet sans obtenir de réponse"
+  ],
+  "ko": [
+   "les patients pressés",
+   "une application mobile simple à utiliser",
+   "un rappel envoyé la veille du rendez-vous"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 22,
+  "part": "TD4,Partie B,Vision produit",
+  "q": "Pourquoi appelle-t-on ce format « Elevator Pitch » ?",
+  "ok": [
+   "parce qu'on doit pouvoir présenter la vision en une trentaine de secondes, le temps d'un trajet en ascenseur"
+  ],
+  "ko": [
+   "parce qu'il décrit toutes les étapes du projet, du début jusqu'à la fin",
+   "parce qu'il sert à faire « monter » les ventes du produit",
+   "parce qu'il est réservé à la direction, aux « étages supérieurs » de l'entreprise"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 23,
+  "part": "TD4,Partie C,Scrum Master",
+  "q": "Mme. Imane est Scrum Master. Quelles actions font partie de son rôle ?",
+  "ok": [
+   "aider l'équipe à devenir plus autogérée et plus pluridisciplinaire",
+   "supprimer les obstacles qui freinent la progression de l'équipe"
+  ],
+  "ko": [
+   "décider quelles fonctionnalités sont prioritaires",
+   "évaluer les développeurs pour leurs primes"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 24,
+  "part": "TD4,Partie C,Scrum Master",
+  "q": "Le Daily Scrum dure maintenant plus d'une heure, car deux développeurs y règlent un problème technique devant tout le monde. Que fait le Scrum Master ?",
+  "ok": [
+   "il aide l'équipe à garder l'événement court et utile, et propose de poursuivre la discussion technique après"
+  ],
+  "ko": [
+   "il laisse faire : l'équipe est autogérée",
+   "il annule le Daily Scrum",
+   "il anime lui-même la résolution du problème technique"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 25,
+  "part": "TD4,Partie C,Scrum Master",
+  "q": "On dit que le Scrum Master est un « leader au service de l'équipe ». Cela signifie que :",
+  "ok": [
+   "il aide l'équipe et l'organisation à progresser, sans leur donner d'ordres"
+  ],
+  "ko": [
+   "il est le chef hiérarchique de l'équipe",
+   "il fait le travail à la place des Developers",
+   "il remplace le Product Owner quand celui-ci est absent"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 26,
+  "part": "TD4,Partie C,Scrum Master",
+  "q": "Le Product Owner a du mal à garder un Product Backlog clair : les éléments sont flous et mal ordonnés. Le Scrum Master :",
+  "ok": [
+   "l'aide à trouver des techniques pour gérer efficacement le Product Backlog"
+  ],
+  "ko": [
+   "prend la responsabilité du Product Backlog à sa place",
+   "demande aux Developers d'ordonner eux-mêmes le Product Backlog",
+   "ne fait rien : cela ne le concerne pas"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 27,
+  "part": "TD4,Partie C,Scrum Master",
+  "q": "Une entreprise débute avec Scrum. Des managers contactent directement les développeurs pour ajouter des tâches en plein Sprint. Que fait le Scrum Master ?",
+  "ok": [
+   "il explique Scrum aux managers et les accompagne dans son adoption",
+   "il oriente leurs demandes vers le Product Owner"
+  ],
+  "ko": [
+   "il demande aux développeurs d'accepter toutes ces tâches",
+   "il laisse faire : il ne s'occupe que de l'équipe"
+  ]
+ },
+ {
+  "src": "TD4_CorrigQCM3",
+  "n": 28,
+  "part": "TD4,Partie C,Scrum Master",
+  "q": "Associez chaque situation à la bonne responsabilité : (1) choisir l'ordre des fonctionnalités ; (2) décider comment coder une fonctionnalité ; (3) aider l'équipe à améliorer sa façon de travailler.",
+  "ok": [
+   "1 → Product Owner ; 2 → Developers ; 3 → Scrum Master"
+  ],
+  "ko": [
+   "1 → Scrum Master ; 2 → Product Owner ; 3 → Developers",
+   "1 → Developers ; 2 → Scrum Master ; 3 → Product Owner",
+   "1 → Product Owner ; 2 → Scrum Master ; 3 → Developers"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 1,
+  "part": "TD5,Partie A,Le Sprint",
+  "q": "L'équipe de l'application « FoodExpress » travaille en Sprints de deux semaines. Quelles affirmations sont correctes ?",
+  "ok": [
+   "un nouveau Sprint commence immédiatement après la fin du précédent",
+   "la Sprint Planning, les Daily Scrums, la Sprint Review et la Sprint Retrospective ont lieu à l'intérieur du Sprint"
+  ],
+  "ko": [
+   "on fait une pause d'une semaine entre deux Sprints pour préparer la suite",
+   "la durée de chaque Sprint change selon la quantité de travail prévue"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 2,
+  "part": "TD5,Partie A,Le Sprint",
+  "q": "Pourquoi un Sprint dure-t-il un mois au maximum ?",
+  "ok": [
+   "au-delà, l'Objectif de Sprint risque de devenir dépassé, et la complexité et le risque augmentent",
+   "pour inspecter et adapter au moins une fois par mois la progression vers l'Objectif de Produit"
+  ],
+  "ko": [
+   "parce que les salaires de l'équipe sont versés chaque mois",
+   "parce qu'un projet Scrum ne doit jamais durer plus d'un mois"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 3,
+  "part": "TD5,Partie A,Le Sprint",
+  "q": "Pendant un Sprint dont l'objectif est « un client peut payer sa commande en ligne », quelles situations sont permises ?",
+  "ok": [
+   "affiner le Product Backlog pour préparer les prochains Sprints",
+   "clarifier avec le Product Owner le détail d'un élément, sans changer l'objectif"
+  ],
+  "ko": [
+   "ajouter un programme de fidélité qui change l'objectif du Sprint",
+   "faire moins de tests pour finir plus vite"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 4,
+  "part": "TD5,Partie A,Le Sprint",
+  "q": "En plein Sprint, une nouvelle loi interdit la fonctionnalité que l'équipe développe : l'Objectif de Sprint n'a plus de sens. Que peut-il se passer ?",
+  "ok": [
+   "le Product Owner peut annuler le Sprint"
+  ],
+  "ko": [
+   "le Scrum Master annule le Sprint",
+   "les Developers continuent jusqu'au bout pour respecter le plan",
+   "le directeur de l'entreprise annule le Sprint"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 5,
+  "part": "TD5,Partie A,Le Sprint",
+  "q": "Avant le premier Sprint, Mr. Reda propose un « Sprint 0 » pour préparer le projet : vision, premier Product Backlog, outils de travail. Quelles affirmations sont correctes ?",
+  "ok": [
+   "c'est une pratique courante pour démarrer un projet, même si le terme n'apparaît pas dans le Scrum Guide",
+   "il doit rester court, pour commencer rapidement les vrais Sprints"
+  ],
+  "ko": [
+   "le Scrum Guide l'impose à tout projet Scrum",
+   "il remplace la Sprint Planning du premier Sprint"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 6,
+  "part": "TD5,Partie A,Planning et Daily",
+  "q": "Au début du Sprint, l'équipe de FoodExpress écrit : « À la fin de ce Sprint, un client pourra suivre sa livraison en temps réel. » Cette phrase est :",
+  "ok": [
+   "l'Objectif de Sprint"
+  ],
+  "ko": [
+   "l'Objectif de Produit",
+   "la Definition of Done",
+   "un critère d'acceptation"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 7,
+  "part": "TD5,Partie A,Planning et Daily",
+  "q": "Pendant la Sprint Planning, qui sélectionne les éléments du Product Backlog qui entreront dans le Sprint ?",
+  "ok": [
+   "les Developers, en discussion avec le Product Owner"
+  ],
+  "ko": [
+   "le Product Owner seul, qui impose la quantité de travail",
+   "le Scrum Master",
+   "le manager de l'équipe"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 8,
+  "part": "TD5,Partie A,Planning et Daily",
+  "q": "À la fin de la Sprint Planning, le Sprint Backlog contient :",
+  "ok": [
+   "l'Objectif de Sprint (le pourquoi)",
+   "les éléments du Product Backlog sélectionnés (le quoi)",
+   "le plan pour réaliser l'Increment (le comment)"
+  ],
+  "ko": [
+   "la liste de tous les besoins du produit pour l'année"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 9,
+  "part": "TD5,Partie A,Planning et Daily",
+  "q": "Au Daily Scrum, Mme. Ghita présente au manager un rapport détaillé de ce que chacun a fait depuis une semaine. Quelles remarques sont justes ?",
+  "ok": [
+   "le Daily Scrum n'est pas une réunion-bilan pour le manager",
+   "le Daily Scrum sert aux Developers à inspecter leur progression vers l'Objectif de Sprint et à planifier la journée"
+  ],
+  "ko": [
+   "c'est exactement le but du Daily Scrum",
+   "il suffit de prolonger le Daily Scrum à une heure"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 10,
+  "part": "TD5,Partie A,Planning et Daily",
+  "q": "À 14 h, les Developers découvrent un problème qui change leur plan de la journée. Que font-ils ?",
+  "ok": [
+   "ils peuvent se réunir et ajuster leur plan à tout moment de la journée"
+  ],
+  "ko": [
+   "ils attendent le Daily Scrum du lendemain pour modifier leur plan",
+   "ils demandent l'autorisation au Scrum Master avant de changer quoi que ce soit",
+   "ils ne changent rien avant la fin du Sprint"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 11,
+  "part": "TD5,Partie A,Review et Retrospective",
+  "q": "La Sprint Review est :",
+  "ok": [
+   "une session de travail avec les parties prenantes pour inspecter le résultat du Sprint",
+   "l'occasion d'adapter le Product Backlog"
+  ],
+  "ko": [
+   "une démonstration commerciale pour recevoir les félicitations de la direction",
+   "le seul moment où l'équipe a le droit de livrer aux utilisateurs"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 12,
+  "part": "TD5,Partie A,Review et Retrospective",
+  "q": "À la Sprint Review, un restaurant partenaire explique que la plupart de ses clients commandent par WhatsApp. Quelle est la bonne réaction ?",
+  "ok": [
+   "en discuter ensemble et, si c'est utile, adapter le Product Backlog"
+  ],
+  "ko": [
+   "ignorer la remarque, car ce n'était pas prévu",
+   "modifier l'Increment pendant la réunion",
+   "demander au restaurant d'écrire un cahier des charges complet"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 13,
+  "part": "TD5,Partie A,Review et Retrospective",
+  "q": "À la Sprint Retrospective, l'équipe constate que les tests manuels prennent trop de temps et décide d'automatiser une partie des tests au prochain Sprint. Quelles affirmations sont correctes ?",
+  "ok": [
+   "c'est le but de la Retrospective : améliorer la qualité et l'efficacité de l'équipe",
+   "cette amélioration peut être ajoutée au Sprint Backlog du prochain Sprint"
+  ],
+  "ko": [
+   "seul le Scrum Master peut prendre ce type de décision",
+   "la Retrospective sert à inspecter l'Increment avec les clients"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 14,
+  "part": "TD5,Partie A,Review et Retrospective",
+  "q": "Chaque événement Scrum a une « timebox ». Quelles affirmations sont correctes ?",
+  "ok": [
+   "c'est une durée maximale : l'événement peut se terminer plus tôt si son but est atteint",
+   "plus le Sprint est court, plus les événements sont en général courts"
+  ],
+  "ko": [
+   "on peut prolonger l'événement tant que tout le monde n'a pas fini de parler",
+   "si le travail n'est pas terminé, on allonge le Sprint de quelques jours"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 15,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "À quoi servent les artefacts de Scrum (Product Backlog, Sprint Backlog, Increment) ?",
+  "ok": [
+   "à rendre les informations importantes visibles pour tous",
+   "à donner à tous la même base pour inspecter et s'adapter"
+  ],
+  "ko": [
+   "à produire des rapports pour la direction",
+   "à remplacer les événements Scrum"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 16,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "Le Product Backlog de FoodExpress :",
+  "ok": [
+   "est la seule source du travail de la Scrum Team",
+   "évolue en permanence, au fil de ce que l'équipe apprend"
+  ],
+  "ko": [
+   "est figé après la première Sprint Planning",
+   "est un cahier des charges signé avec le client"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 17,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "Qui estime la taille des éléments du Product Backlog ?",
+  "ok": [
+   "les Developers qui feront le travail"
+  ],
+  "ko": [
+   "le Product Owner, car il est responsable du Product Backlog",
+   "le Scrum Master",
+   "le client"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 18,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "L'élément « Gérer toutes les commandes » est trop gros pour tenir dans un Sprint. Que faut-il faire ?",
+  "ok": [
+   "l'affiner : le découper en éléments plus petits et préciser chacun"
+  ],
+  "ko": [
+   "le garder tel quel et l'étaler sur trois Sprints",
+   "allonger le Sprint pour qu'il tienne",
+   "le supprimer du Product Backlog"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 19,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "Le Product Goal (Objectif de Produit) :",
+  "ok": [
+   "décrit un état futur du produit, une cible à long terme",
+   "fait partie du Product Backlog",
+   "est atteint, ou abandonné, avant que l'équipe en vise un autre"
+  ],
+  "ko": [
+   "change à chaque Sprint"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 20,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "Au milieu du Sprint, Mr. Bilal découvre qu'une tâche prévue est inutile et qu'il en manque une autre. Que devient le Sprint Backlog ?",
+  "ok": [
+   "les Developers le mettent à jour, il reflète le travail en temps réel"
+  ],
+  "ko": [
+   "il ne peut plus être modifié après la Sprint Planning",
+   "chaque changement doit être validé par le Product Owner",
+   "c'est le Scrum Master qui le modifie"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 21,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "À la fin du Sprint, l'élément « suivi de livraison » ne respecte pas la Definition of Done : les tests d'intégration n'ont pas été faits. Que devient-il ?",
+  "ok": [
+   "il n'est ni livré ni présenté comme terminé, et il retourne au Product Backlog"
+  ],
+  "ko": [
+   "il est quand même présenté en Sprint Review comme terminé",
+   "il est livré, les tests seront faits plus tard",
+   "on assouplit la Definition of Done pour ce Sprint"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 22,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "La fonctionnalité « paiement par carte » respecte la Definition of Done dès le 4e jour du Sprint. Peut-on la mettre à disposition des clients avant la fin du Sprint ?",
+  "ok": [
+   "oui : un Increment peut être livré à tout moment, même plusieurs fois par Sprint"
+  ],
+  "ko": [
+   "non, il faut attendre la Sprint Review",
+   "non, il faut attendre la fin du projet",
+   "oui, mais seulement si le Scrum Master l'autorise"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 23,
+  "part": "TD5,Partie B,Artefacts",
+  "q": "Deux Scrum Teams travaillent sur le même produit FoodExpress. Que dire de leur Definition of Done ?",
+  "ok": [
+   "elles partagent la même Definition of Done",
+   "si l'entreprise a une DoD officielle, c'est le minimum à respecter"
+  ],
+  "ko": [
+   "chaque équipe écrit la sienne, différente de l'autre",
+   "elles n'en ont pas besoin si le Product Owner vérifie tout"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 24,
+  "part": "TD5,Partie C,User stories et suivi",
+  "q": "Quelle user story est bien formulée ?",
+  "ok": [
+   "En tant que client, je veux suivre ma commande afin d'être chez moi au moment de la livraison."
+  ],
+  "ko": [
+   "Créer une table « Commande » dans la base de données.",
+   "L'application doit être rapide.",
+   "En tant que développeur, je veux utiliser React."
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 25,
+  "part": "TD5,Partie C,User stories et suivi",
+  "q": "Critère d'acceptation : « Étant donné que mon panier contient un article, lorsque j'ajoute un autre article, alors le panier contient deux articles et le total est mis à jour. » La partie « alors… » décrit :",
+  "ok": [
+   "le résultat observable attendu"
+  ],
+  "ko": [
+   "le contexte de départ",
+   "l'action de l'utilisateur",
+   "la valeur pour l'entreprise"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 26,
+  "part": "TD5,Partie C,User stories et suivi",
+  "q": "User story : « En tant qu'abonné de la bibliothèque, je veux chercher un livre afin de le trouver rapidement. » Quels éléments peuvent faire partie des critères d'acceptation de cette story ?",
+  "ok": [
+   "on peut chercher un livre par son titre ou par son auteur",
+   "si aucun livre ne correspond, un message l'indique clairement"
+  ],
+  "ko": [
+   "le code est relu par un autre Developer",
+   "l'application est développée en Java"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 27,
+  "part": "TD5,Partie C,User stories et suivi",
+  "q": "« En tant qu'étudiant, je veux une application qui gère toute ma vie universitaire. » Quels critères INVEST cette user story ne respecte-t-elle pas ?",
+  "ok": [
+   "Small (petite) : elle ne tient pas dans un Sprint",
+   "Estimable : elle est trop vague pour être estimée",
+   "Testable : on ne sait pas comment vérifier qu'elle est terminée"
+  ],
+  "ko": [
+   "Valuable (précieuse) : elle n'apporte aucune valeur"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 28,
+  "part": "TD5,Partie C,User stories et suivi",
+  "q": "On dit qu'une user story est « négociable ». Cela signifie que :",
+  "ok": [
+   "c'est une invitation à la conversation : les détails se discutent entre l'équipe et le Product Owner"
+  ],
+  "ko": [
+   "c'est un contrat signé que l'on ne peut plus modifier",
+   "le client négocie le prix de chaque story",
+   "les Developers peuvent refuser de la réaliser"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 29,
+  "part": "TD5,Partie C,User stories et suivi",
+  "q": "Pourquoi les user stories « créer un compte » et « se connecter à son compte » respectent-elles mal le critère « Indépendante » ?",
+  "ok": [
+   "la seconde ne peut pas être livrée sans la première"
+  ],
+  "ko": [
+   "elles n'apportent aucune valeur",
+   "elles sont trop petites",
+   "elles ne peuvent pas être testées"
+  ]
+ },
+ {
+  "src": "TD5_CorrigQCM4",
+  "n": 30,
+  "part": "TD5,Partie C,User stories et suivi",
+  "q": "Mr. Hicham, Scrum Master d'une autre équipe, montre fièrement un burndown chart parfaitement droit, du premier au dernier jour du Sprint. Quelles affirmations sont justes ?",
+  "ok": [
+   "c'est suspect : dans un travail complexe, le travail restant suit rarement une ligne parfaite",
+   "un burndown chart montre le travail restant en fonction du temps"
+  ],
+  "ko": [
+   "c'est la preuve d'une équipe parfaite",
+   "le burndown chart remplace l'inspection et l'adaptation"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 1,
+  "part": "",
+  "q": "Quel est le format standard d'une user story ?",
+  "ok": [
+   "En tant que [rôle], je veux [action] afin de [objectif]"
+  ],
+  "ko": [
+   "Le système doit [fonction] en moins de [délai]",
+   "Étant donné que [contexte], lorsque [action], alors [résultat]",
+   "Si [condition] alors [action], sinon [alternative]"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 2,
+  "part": "",
+  "q": "Quel est le format généralement utilisé pour écrire un critère d'acceptation d'une user story ?",
+  "ok": [
+   "Étant donné que [contexte], lorsque [action], alors [résultat observable]"
+  ],
+  "ko": [
+   "En tant que [rôle], je veux [action] afin de [objectif]",
+   "Pour [client], qui [besoin], notre produit est [catégorie]",
+   "Quoi, Qui, Où, Quand, Comment, Combien, Pourquoi"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 3,
+  "part": "",
+  "q": "Dans la user story « En tant qu'acheteur en ligne, je veux ajouter des articles à mon panier afin d'enregistrer les achats que je souhaite faire », que représente « acheteur en ligne » ?",
+  "ok": [
+   "Le rôle (type d'utilisateur) qui exprime le besoin"
+  ],
+  "ko": [
+   "L'objectif attendu",
+   "Le critère d'acceptation",
+   "L'action à réaliser"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 4,
+  "part": "",
+  "q": "Dans une user story au format « En tant que …, je veux …, afin de … », que décrit la partie « afin de … » ?",
+  "ok": [
+   "L'objectif ou le bénéfice attendu par l'utilisateur"
+  ],
+  "ko": [
+   "Le test à exécuter",
+   "La solution technique à développer",
+   "L'utilisateur concerné"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 5,
+  "part": "",
+  "q": "Critère d'acceptation : « Étant donné que mon panier contient un seul article, lorsque je clique pour ajouter un nouvel article, alors le panier contient deux articles et le total est mis à jour. » Quelle partie décrit le résultat observable attendu ?",
+  "ok": [
+   "Le panier contient deux articles et le total est mis à jour"
+  ],
+  "ko": [
+   "Je clique pour ajouter un nouvel article",
+   "Mon panier contient un seul article",
+   "Ajouter un nouvel article au catalogue"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 6,
+  "part": "",
+  "q": "Dans un critère d'acceptation « Étant donné que … / Lorsque … / Alors … », quelle partie décrit le contexte de départ ?",
+  "ok": [
+   "Étant donné que …"
+  ],
+  "ko": [
+   "Alors …",
+   "Afin de …",
+   "Lorsque …"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 7,
+  "part": "",
+  "q": "Critère d'acceptation : « Étant donné que le nom d'utilisateur existe déjà, lorsque l'acheteur en ligne clique sur « Créer un compte », alors … ». Quelle suite est la plus cohérente ?",
+  "ok": [
+   "un message d'erreur « Ce nom existe déjà » apparaît"
+  ],
+  "ko": [
+   "le compte est créé avec le même nom",
+   "la commande est payée automatiquement",
+   "l'article est ajouté au panier"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 8,
+  "part": "",
+  "q": "Laquelle de ces phrases est une user story correctement formulée ?",
+  "ok": [
+   "En tant que client, je veux suivre ma commande afin d'être présent lors de la livraison à domicile"
+  ],
+  "ko": [
+   "Corriger le bug de l'écran de connexion avant vendredi",
+   "Le bouton de suivi doit être bleu",
+   "Créer la table Commande dans la base de données"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 9,
+  "part": "",
+  "q": "Qui a créé le mnémonique INVEST, utilisé pour vérifier la qualité d'une user story ?",
+  "ok": [
+   "Bill Wake"
+  ],
+  "ko": [
+   "Ken Schwaber",
+   "Jeff Sutherland",
+   "David J. Anderson"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 10,
+  "part": "",
+  "q": "Dans l'acronyme INVEST appliqué aux user stories, que signifie la lettre N ?",
+  "ok": [
+   "Négociable"
+  ],
+  "ko": [
+   "Nécessaire",
+   "Numérotée",
+   "Normalisée"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 11,
+  "part": "",
+  "q": "Dans l'acronyme INVEST appliqué aux user stories, que signifie la lettre V ?",
+  "ok": [
+   "Valuable : elle apporte de la valeur"
+  ],
+  "ko": [
+   "Vérifiée par le Scrum Master",
+   "Validée par le client",
+   "Visible dans l'interface"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 12,
+  "part": "",
+  "q": "Dans l'acronyme INVEST appliqué aux user stories, que signifie la lettre S ?",
+  "ok": [
+   "Small : petite"
+  ],
+  "ko": [
+   "Signée",
+   "Spécifique",
+   "Stable"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 13,
+  "part": "",
+  "q": "Deux user stories : « En tant qu'utilisateur, je veux créer un compte » et « En tant qu'utilisateur, je veux me connecter à mon compte ». La seconde ne peut pas être livrée sans la première. Quel critère INVEST n'est pas respecté ?",
+  "ok": [
+   "Indépendante"
+  ],
+  "ko": [
+   "Estimable",
+   "Testable",
+   "Négociable"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 14,
+  "part": "",
+  "q": "« Une user story n'est pas un contrat, c'est une invitation à la conversation. » À quel critère INVEST cette phrase correspond-elle ?",
+  "ok": [
+   "Négociable"
+  ],
+  "ko": [
+   "Indépendante",
+   "Testable",
+   "Small (petite)"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 15,
+  "part": "",
+  "q": "Une user story n'apporte aucune valeur perceptible à l'utilisateur ou au client. Que recommande le critère INVEST correspondant ?",
+  "ok": [
+   "Elle ne devrait pas être réalisée (critère Valuable)"
+  ],
+  "ko": [
+   "Elle doit être réalisée en priorité",
+   "Elle doit être estimée à 0 point puis livrée",
+   "Elle doit être découpée en deux stories identiques"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 16,
+  "part": "",
+  "q": "Une user story est trop grosse pour être réalisée en un seul sprint. Quel critère INVEST n'est pas respecté ?",
+  "ok": [
+   "Small (petite)"
+  ],
+  "ko": [
+   "Négociable",
+   "Indépendante",
+   "Valuable"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 17,
+  "part": "",
+  "q": "La story « En tant qu'utilisateur, je peux payer mes achats en ligne » est découpée en trois : paiement par carte bancaire, par compte PayPal, par compte mobile. Quel critère INVEST cherche-t-on surtout à améliorer ?",
+  "ok": [
+   "Small (petite)"
+  ],
+  "ko": [
+   "Indépendante",
+   "Négociable",
+   "Valuable"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 18,
+  "part": "",
+  "q": "Pour qu'une user story soit Testable (critère INVEST), de quoi a-t-elle besoin ?",
+  "ok": [
+   "De critères d'acceptation précis permettant de vérifier qu'elle est terminée"
+  ],
+  "ko": [
+   "D'une priorité Must have",
+   "D'une estimation en heures",
+   "D'un développeur désigné"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 19,
+  "part": "",
+  "q": "Pourquoi, d'après le critère Small d'INVEST, préfère-t-on des user stories petites ?",
+  "ok": [
+   "Plus la story est petite, plus son estimation est précise"
+  ],
+  "ko": [
+   "Une petite story n'a pas besoin d'être priorisée",
+   "Une petite story n'a pas besoin d'être testée",
+   "Plus la story est petite, plus elle rapporte de valeur"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 20,
+  "part": "",
+  "q": "Que signifie qu'une user story est « Estimable » ?",
+  "ok": [
+   "L'équipe peut évaluer l'effort nécessaire pour la réaliser"
+  ],
+  "ko": [
+   "Son estimation ne peut jamais changer",
+   "Le client peut estimer son prix de vente",
+   "Elle est estimée par le Scrum Master seul"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 21,
+  "part": "",
+  "q": "Le besoin technique « mettre en place des logs » est réécrit : « En tant qu'opérateur de maintenance, je dois avoir accès aux traces d'erreur afin de résoudre rapidement les incidents qui bloquent les utilisateurs ». Quel critère INVEST cette reformulation met-elle en avant ?",
+  "ok": [
+   "Valuable : exprimer la valeur métier du besoin"
+  ],
+  "ko": [
+   "Indépendante : supprimer les dépendances",
+   "Small : réduire la taille",
+   "Négociable : rendre la story contractuelle"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 22,
+  "part": "",
+  "q": "Au Planning Poker, pourquoi chaque développeur choisit-il sa carte sans la montrer, avant que toutes les cartes soient retournées en même temps ?",
+  "ok": [
+   "Pour limiter l'effet d'ancrage (être influencé par l'estimation des autres)"
+  ],
+  "ko": [
+   "Pour que le Product Owner choisisse la carte gagnante",
+   "Pour garder les estimations secrètes vis-à-vis du client",
+   "Pour calculer plus vite la moyenne des cartes"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 23,
+  "part": "",
+  "q": "Au Planning Poker, que fait-on lorsque les cartes retournées sont très différentes ?",
+  "ok": [
+   "Les auteurs de l'estimation la plus haute et de la plus basse expliquent leur raisonnement, puis on rejoue"
+  ],
+  "ko": [
+   "On passe la story sans l'estimer",
+   "On garde la carte la plus haute",
+   "On garde la carte du développeur le plus expérimenté"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 24,
+  "part": "",
+  "q": "Au Planning Poker, quelle valeur retient-on finalement pour un élément du Product Backlog ?",
+  "ok": [
+   "La valeur obtenue par consensus après discussion et nouveaux tours"
+  ],
+  "ko": [
+   "La somme des cartes jouées",
+   "La carte choisie par le Scrum Master",
+   "La moyenne arithmétique des cartes"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 25,
+  "part": "",
+  "q": "Au Planning Poker, qui joue les cartes d'estimation ?",
+  "ok": [
+   "Les développeurs"
+  ],
+  "ko": [
+   "Le Scrum Master uniquement",
+   "Le client uniquement",
+   "Les utilisateurs finaux"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 26,
+  "part": "",
+  "q": "Laquelle de ces séries correspond aux valeurs de type Fibonacci utilisées sur les cartes de Planning Poker ?",
+  "ok": [
+   "1, 2, 3, 5, 8, 13"
+  ],
+  "ko": [
+   "10, 20, 30, 40, 50, 60",
+   "1, 2, 4, 8, 16, 32",
+   "1, 2, 3, 4, 5, 6"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 27,
+  "part": "",
+  "q": "En estimation agile, la taille d'une user story combine trois facteurs. Lesquels ?",
+  "ok": [
+   "L'effort, la complexité et l'incertitude"
+  ],
+  "ko": [
+   "Le coût, le délai et le nombre de développeurs",
+   "Le nombre de lignes de code, de tests et de bugs",
+   "La priorité, la valeur métier et le risque juridique"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 28,
+  "part": "",
+  "q": "Pourquoi parle-t-on d'estimation « relative » avec les story points ?",
+  "ok": [
+   "On compare les stories entre elles (plus grande ou plus petite) au lieu de les mesurer sans point de référence"
+  ],
+  "ko": [
+   "On estime toujours en jours calendaires exacts",
+   "Chaque développeur estime seul sa propre tâche",
+   "L'estimation dépend du salaire de l'équipe"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 29,
+  "part": "",
+  "q": "Dans la méthode de priorisation MoSCoW, que signifie « Must have » ?",
+  "ok": [
+   "L'exigence est indispensable : sans elle, le produit ou le projet échoue"
+  ],
+  "ko": [
+   "L'exigence ne sera pas réalisée dans cette version",
+   "L'exigence est souhaitable mais facultative",
+   "L'exigence est importante mais peut être livrée plus tard"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 30,
+  "part": "",
+  "q": "Dans la méthode MoSCoW, que signifie « Should have » ?",
+  "ok": [
+   "L'exigence est importante, mais si elle n'est pas faite, on peut la contourner et la livrer plus tard"
+  ],
+  "ko": [
+   "L'exigence est vitale : sans elle le produit ne fonctionne pas",
+   "L'exigence est un luxe à ne jamais réaliser",
+   "L'exigence est déjà livrée"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 31,
+  "part": "",
+  "q": "Dans la méthode MoSCoW, comment décrit-on les éléments « Could have » ?",
+  "ok": [
+   "Des éléments « bien à avoir », non nécessaires à la fonction principale, à faible impact s'ils sont ignorés"
+  ],
+  "ko": [
+   "Des éléments qui doivent être réalisés avant tous les autres",
+   "Des éléments incontournables pour la version",
+   "Des éléments interdits par le client"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 32,
+  "part": "",
+  "q": "Dans la méthode MoSCoW, que signifie « Won't have (this time) » ?",
+  "ok": [
+   "L'exigence ne sera pas réalisée dans cette version, mais pourra l'être plus tard"
+  ],
+  "ko": [
+   "L'exigence doit être réalisée immédiatement",
+   "L'exigence est définitivement rejetée et supprimée",
+   "L'exigence est réalisée par le client lui-même"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 33,
+  "part": "",
+  "q": "Dans la méthode MoSCoW, quelle catégorie est généralement la première à être dépriorisée si un élément « Must » ou « Should » se révèle plus important que prévu ?",
+  "ok": [
+   "Could have"
+  ],
+  "ko": [
+   "Aucune : les catégories ne changent jamais",
+   "Must have",
+   "Should have"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 34,
+  "part": "",
+  "q": "Dans la méthode MoSCoW, quel est l'intérêt principal de la catégorie « Won't have » ?",
+  "ok": [
+   "Gérer les attentes et éviter la dérive du périmètre (scope creep)"
+  ],
+  "ko": [
+   "Augmenter le nombre de fonctionnalités du sprint",
+   "Lister les bugs à corriger en priorité",
+   "Désigner les fonctionnalités les plus urgentes"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 35,
+  "part": "",
+  "q": "Pour savoir si une initiative est « Must have » (méthode MoSCoW), quelle question est la plus utile ?",
+  "ok": [
+   "Le produit fonctionnera-t-il sans elle ?"
+  ],
+  "ko": [
+   "Combien de développeurs faut-il pour la coder ?",
+   "Est-elle facile à tester ?",
+   "Le client l'a-t-il demandée par e-mail ?"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 36,
+  "part": "",
+  "q": "Dans une application de soins de santé, les fonctionnalités de sécurité nécessaires pour rester conforme à la réglementation sont un exemple typique de quelle catégorie MoSCoW ?",
+  "ok": [
+   "Must have"
+  ],
+  "ko": [
+   "Could have",
+   "Should have",
+   "Won't have"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 37,
+  "part": "",
+  "q": "Une fonctionnalité apporte une valeur significative, mais le produit fonctionne toujours sans elle et elle peut être planifiée pour une version future sans affecter la version actuelle. Dans quelle catégorie MoSCoW la placer ?",
+  "ok": [
+   "Should have"
+  ],
+  "ko": [
+   "Won't have",
+   "Must have",
+   "Aucune catégorie : elle doit être supprimée"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 38,
+  "part": "",
+  "q": "En quoi consiste la technique de priorisation « Buy a Feature » (acheter une fonctionnalité) ?",
+  "ok": [
+   "Les parties prenantes reçoivent un budget fictif et « achètent » les fonctionnalités qu'elles jugent les plus importantes"
+  ],
+  "ko": [
+   "Les développeurs vendent leurs heures au Product Owner",
+   "Le client paie réellement chaque fonctionnalité avant son développement",
+   "On achète un logiciel du marché au lieu de le développer"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 39,
+  "part": "",
+  "q": "Dans la technique « Buy a Feature », sur quoi est basé le prix attribué à chaque fonctionnalité ?",
+  "ok": [
+   "Sur sa taille relative, c'est-à-dire l'effort requis pour la construire"
+  ],
+  "ko": [
+   "Sur le salaire du Product Owner",
+   "Sur le nombre de participants au jeu",
+   "Sur l'ordre alphabétique des fonctionnalités"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 40,
+  "part": "",
+  "q": "Dans la technique « Buy a Feature », pourquoi le budget distribué aux participants est-il inférieur au coût total de toutes les fonctionnalités ?",
+  "ok": [
+   "Pour les obliger à être sélectifs et à faire des choix"
+  ],
+  "ko": [
+   "Pour que toutes les fonctionnalités soient achetées",
+   "Pour que le Scrum Master garde le reste",
+   "Pour réduire le coût réel du projet"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 41,
+  "part": "",
+  "q": "Dans un jeu « Buy a Feature », six fonctionnalités coûtent 50, 150, 70, 250, 30 et 120 DH. Quel est le coût total de toutes les fonctionnalités ?",
+  "ok": [
+   "670 DH"
+  ],
+  "ko": [
+   "620 DH",
+   "570 DH",
+   "720 DH"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 42,
+  "part": "",
+  "q": "À la fin d'un jeu « Buy a Feature », comment ordonne-t-on la liste des fonctionnalités ?",
+  "ok": [
+   "Par montant total dépensé, de la plus achetée (en haut) à la moins achetée (en bas)"
+  ],
+  "ko": [
+   "Par ordre alphabétique",
+   "Par ordre de présentation au début du jeu",
+   "Par prix unitaire croissant"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 43,
+  "part": "",
+  "q": "Qui a développé la technique de rétrospective Starfish (étoile de mer) ?",
+  "ok": [
+   "Patrick Kua"
+  ],
+  "ko": [
+   "Mike Cohn",
+   "Ken Schwaber",
+   "Bill Wake"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 44,
+  "part": "",
+  "q": "Quelles sont les cinq sections d'une rétrospective Starfish ?",
+  "ok": [
+   "Start, Stop, More, Less, Keep"
+  ],
+  "ko": [
+   "Must, Should, Could, Won't, Would",
+   "Now, Next, Future, Past, Never",
+   "To do, Doing, Done, Blocked, Archived"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 45,
+  "part": "",
+  "q": "Dans une rétrospective Starfish, dans quelle section place-t-on les activités qui consomment plus de temps et d'énergie que la valeur qu'elles créent ?",
+  "ok": [
+   "Less"
+  ],
+  "ko": [
+   "Keep",
+   "Start",
+   "More"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 46,
+  "part": "",
+  "q": "Dans une rétrospective Starfish, dans quelle section place-t-on les pratiques qui n'apportent pas de valeur et qui doivent être arrêtées avant le prochain sprint ?",
+  "ok": [
+   "Stop"
+  ],
+  "ko": [
+   "Keep",
+   "Less",
+   "More"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 47,
+  "part": "",
+  "q": "Dans une rétrospective Starfish, dans quelle section place-t-on les pratiques qui ont produit des changements positifs et que l'on veut préserver ?",
+  "ok": [
+   "Keep"
+  ],
+  "ko": [
+   "Start",
+   "Less",
+   "Stop"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 48,
+  "part": "",
+  "q": "Dans une rétrospective Starfish, sur quels éléments chaque participant vote-t-il pour décider des actions du prochain sprint ?",
+  "ok": [
+   "Un élément Start et un élément Stop"
+  ],
+  "ko": [
+   "Toutes les sections, avec un vote par section",
+   "Uniquement les éléments Keep",
+   "Un élément More et un élément Less"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 49,
+  "part": "",
+  "q": "Quand a lieu la revue de sprint et quel est son but ?",
+  "ok": [
+   "À la fin du sprint, pour inspecter l'incrément avec les parties prenantes et adapter le Product Backlog"
+  ],
+  "ko": [
+   "Au début du sprint, pour choisir les éléments du Sprint Backlog",
+   "Chaque jour, pour synchroniser les développeurs",
+   "Après la rétrospective, pour évaluer les membres de l'équipe"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 50,
+  "part": "",
+  "q": "Pendant une revue de sprint, comment les développeurs présentent-ils l'incrément ?",
+  "ok": [
+   "Par une démonstration pratique du produit réel"
+  ],
+  "ko": [
+   "Par l'envoi du code source aux clients",
+   "Par une présentation PowerPoint de ce qui a été fait",
+   "Par un rapport écrit remis au Scrum Master"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 51,
+  "part": "",
+  "q": "Pendant une revue de sprint, qui présente l'état du produit en termes d'avancement, de budget et de prochaines étapes ?",
+  "ok": [
+   "Le Product Owner"
+  ],
+  "ko": [
+   "Le directeur des ressources humaines",
+   "Les clients",
+   "Les développeurs"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 52,
+  "part": "",
+  "q": "Que deviennent les commentaires pertinents recueillis auprès des utilisateurs et des parties prenantes lors de la revue de sprint ?",
+  "ok": [
+   "Ils sont intégrés dans le Product Backlog"
+  ],
+  "ko": [
+   "Ils sont ignorés jusqu'à la fin du projet",
+   "Ils sont ajoutés directement au code sans discussion",
+   "Ils servent uniquement à évaluer les développeurs"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 53,
+  "part": "",
+  "q": "Dans l'animation d'une revue de sprint, qui accueille les participants, présente l'ordre du jour puis clôture officiellement l'événement ?",
+  "ok": [
+   "Le Scrum Master"
+  ],
+  "ko": [
+   "Un client",
+   "Le développeur le plus ancien",
+   "Le Product Owner"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 54,
+  "part": "",
+  "q": "Quels sont les trois états du tableau des tâches le plus simple pour suivre visuellement le travail d'un sprint ?",
+  "ok": [
+   "To do, Doing, Done"
+  ],
+  "ko": [
+   "Must, Should, Could",
+   "Now, Next, Future",
+   "Start, Stop, Keep"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 55,
+  "part": "",
+  "q": "Lors de quel événement Scrum les développeurs décomposent-ils généralement les éléments du Product Backlog en tâches (« coder la classe », « tester la user story »…) ?",
+  "ok": [
+   "Le Sprint Planning"
+  ],
+  "ko": [
+   "La revue de sprint",
+   "La rétrospective de sprint",
+   "Le Daily Scrum"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 56,
+  "part": "",
+  "q": "Dans la structure libératrice 1-2-4-All utilisée pour animer un Daily Scrum, que signifie l'étape « 2 » ?",
+  "ok": [
+   "Les participants échangent par paires pendant environ deux minutes"
+  ],
+  "ko": [
+   "On vote deux fois",
+   "On réfléchit seul pendant deux minutes",
+   "Deux personnes seulement prennent la parole"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 57,
+  "part": "",
+  "q": "Quelle valeur Scrum la technique 1-2-4-All favorise-t-elle particulièrement, en donnant à chacun la possibilité de faire entendre sa voix en toute sécurité ?",
+  "ok": [
+   "L'ouverture"
+  ],
+  "ko": [
+   "La hiérarchie",
+   "La vitesse",
+   "La compétition"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 58,
+  "part": "",
+  "q": "À quoi sert la Definition of Done (DoD) ?",
+  "ok": [
+   "À assurer la qualité en empêchant de livrer un élément qui ne remplit pas toutes les conditions requises"
+  ],
+  "ko": [
+   "À prioriser les user stories",
+   "À attribuer les tâches aux développeurs",
+   "À fixer la date de fin du projet"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 59,
+  "part": "",
+  "q": "Pour construire une Definition of Done, une équipe dessine trois cases emboîtées : « Now », « Next » et « Future ». Que met-on dans la case « Now » ?",
+  "ok": [
+   "Les activités que l'équipe fait ou devrait faire dans un sprint"
+  ],
+  "ko": [
+   "Les activités réalisables plus tard avec peu d'effort ou d'autorisation",
+   "Les bugs du sprint précédent",
+   "Les activités impossibles à court terme"
+  ]
+ },
+ {
+  "src": "Pratiques_CorrigQCM5",
+  "n": 60,
+  "part": "",
+  "q": "Pour construire une Definition of Done avec les cases « Now », « Next » et « Future », que met-on dans la case « Next » ?",
+  "ok": [
+   "Les activités qui pourraient être incluses dans un sprint avec peu d'effort ou d'autorisation"
+  ],
+  "ko": [
+   "Les activités déjà faites à chaque sprint",
+   "Toutes les activités restantes, quelle que soit leur difficulté",
+   "Les user stories du prochain sprint"
+  ]
+ }
+]

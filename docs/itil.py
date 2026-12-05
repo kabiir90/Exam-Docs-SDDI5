@@ -1,128 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Aide-mémoire autorisé — Audit des SI / ITIL. A4 paysage = 2 pages A5. Noir & blanc."""
-import re
-from pathlib import Path
+"""Aide-mémoire de révision — Audit des SI / ITIL (examen sans documents). Build: py make_pdf.py itil"""
+from pdfgen import BOX, CHAIN, COVER, Doc, GLOSS, H, KEY, OL, PR, T, UL
 
-HERE = Path(__file__).resolve().parent
-OUT = HERE / "ITIL_Audit_SI_Aide_Examen.pdf"
-
-# ============================================================ helpers
-def T(headers, rows, w=None, cls="t"):
-    cols = "".join(f'<col style="width:{x}%">' for x in w) if w else ""
-    th = "".join(f"<th>{h}</th>" for h in headers)
-    trs = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return f'<table class="{cls}"><colgroup>{cols}</colgroup><tr>{th}</tr>{trs}</table>'
-
-
-def BOX(title, body, cls=""):
-    return f'<div class="box {cls}"><div class="bt">{title}</div>{body}</div>'
-
-
-def UL(items):
-    return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
-
-
-def OL(items):
-    return "<ol>" + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
-
-
-def H(t):
-    return f"<h3>{t}</h3>"
-
-
-def KEY(t):
-    return f'<div class="key">{t}</div>'
-
-
-def CHAIN(rows):
-    return '<div class="chain">' + "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in rows) + "</div>"
-
-
-def PR(name, d):
-    """Fiche pratique compacte."""
-    rows = "".join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in d)
-    return f'<div class="prac"><div class="pn">{name}</div><table>{rows}</table></div>'
-
-
-# ============================================================ CSS
-CSS = r"""
-@page{size:A4 landscape;margin:0}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:#fff;color:#000;font-family:"Segoe UI",Arial,sans-serif;font-size:7.9pt;line-height:1.3;
- -webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"cv11","ss01"}
-.sheet{width:297mm;height:210mm;display:flex;page-break-after:always;break-after:page;position:relative;overflow:hidden}
-.sheet:after{content:"";position:absolute;left:148.5mm;top:6mm;bottom:6mm;border-left:.5pt dashed #999}
-.p{width:148.5mm;height:210mm;position:relative;overflow:hidden}
-.in{position:absolute;top:13mm;left:8.5mm;right:8.5mm;bottom:10mm;overflow:hidden}
-.tab{position:absolute;top:6mm;right:8.5mm;height:9mm;min-width:13mm;padding:0 2.4mm;background:#000;color:#fff;font-weight:900;
- font-size:15pt;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;border-radius:1.2mm}
-.ptitle{position:absolute;top:6mm;left:8.5mm;right:26mm;height:9mm;display:flex;align-items:center;font-weight:700;font-size:10.4pt;
- letter-spacing:-.01em;border-bottom:1.6pt solid #000;white-space:nowrap;overflow:hidden}
-.ptitle small{font-weight:600;color:#444;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;margin-right:2mm}
-.in{top:17.5mm}
-.foot{position:absolute;bottom:4.5mm;left:8.5mm;right:8.5mm;display:flex;justify-content:space-between;font-size:6.4pt;color:#555;
- border-top:.4pt solid #bbb;padding-top:1mm}
-.foot b{color:#000;font-size:8pt}
-h3{font-size:8.6pt;font-weight:700;margin:2.2mm 0 1mm;padding:.5mm 1.6mm;background:#e8e8e8;border-left:2.4pt solid #000;letter-spacing:-.005em}
-h3:first-child{margin-top:0}
-p{margin:0 0 1.2mm}
-ul,ol{margin:0 0 1.2mm;padding-left:4mm}
-li{margin:0 0 .35mm}
-b{font-weight:700}
-.muted{color:#444}
-.sm{font-size:7.2pt}
-.xs{font-size:6.6pt}
-table.t{width:100%;border-collapse:collapse;margin:0 0 1.4mm;font-size:7.3pt;line-height:1.25}
-table.t th{background:#000;color:#fff;font-weight:700;text-align:left;padding:.7mm 1.2mm;font-size:6.9pt}
-table.t td{border:.4pt solid #888;padding:.6mm 1.2mm;vertical-align:top}
-table.t tr:nth-child(odd) td{background:#f4f4f4}
-.box{border:.9pt solid #000;border-radius:1mm;padding:1.3mm 2mm;margin:0 0 1.6mm}
-.box .bt{font-weight:700;font-size:7.2pt;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6mm}
-.box.g{background:#efefef;border-color:#efefef}
-.box.k{background:#000;color:#fff;border-color:#000}
-.box.d{border-style:dashed}
-.key{border:1.4pt solid #000;padding:1.1mm 2mm;margin:1mm 0 1.6mm;font-weight:700;font-size:7.8pt}
-.key:before{content:"À RETENIR";font-weight:900;font-size:6.4pt;letter-spacing:.08em;background:#000;color:#fff;padding:.2mm 1.2mm;margin-right:1.6mm;border-radius:.6mm;vertical-align:.2mm}
-.chain{display:grid;grid-template-columns:repeat(7,1fr);gap:.6mm;margin:0 0 1.6mm}
-.chain div{border:.8pt solid #000;padding:.8mm;text-align:center;font-size:6.5pt;line-height:1.15}
-.chain div b{display:block;font-size:7pt}
-.chain div:nth-child(odd){background:#e8e8e8}
-.prac{border:.9pt solid #000;margin:0 0 1.8mm;border-radius:1mm;overflow:hidden}
-.prac .pn{background:#000;color:#fff;font-weight:700;font-size:8.2pt;padding:.7mm 2mm}
-.prac table{width:100%;border-collapse:collapse;font-size:7.2pt;line-height:1.25}
-.prac th{width:19mm;text-align:left;vertical-align:top;padding:.6mm 1.4mm;background:#ececec;font-weight:700;font-size:6.8pt;border-top:.4pt solid #aaa}
-.prac td{padding:.6mm 1.4mm;border-top:.4pt solid #aaa;vertical-align:top}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
-.flow{display:flex;align-items:stretch;gap:0;margin:1mm 0 1.6mm}
-.flow .st{flex:1;border:1.2pt solid #000;padding:1.2mm 1.4mm;font-size:6.9pt;line-height:1.22}
-.flow .st b{display:block;font-size:8pt;margin-bottom:.6mm;text-transform:uppercase}
-.flow .ar{width:7mm;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13pt}
-.flow .dec{font-size:6.2pt;text-align:center;line-height:1.1;padding:0 .5mm}
-.ans{border-left:2.4pt solid #000;padding:.4mm 0 .4mm 2mm;margin:0 0 1.4mm}
-.q{font-weight:700}
-.pts{display:inline-block;border:.8pt solid #000;padding:0 1.2mm;font-size:6.6pt;font-weight:700;margin-left:1mm;border-radius:2mm}
-.toc a{display:grid;grid-template-columns:11mm 1fr 8mm;align-items:baseline;padding:.22mm 0;font-size:7.2pt;line-height:1.12;border-bottom:.4pt dotted #999;color:#000;text-decoration:none}
-.toc .c{font-weight:900;font-size:8.6pt}
-.toc .n{text-align:right;font-weight:700}
-.toc .grp{display:block;margin-top:.8mm;padding:.35mm 1.6mm;background:#000;color:#fff;font-weight:700;font-size:7.6pt;letter-spacing:.04em}
-.idx{column-count:2;column-gap:4mm;font-size:7pt;line-height:1.28}
-.idx div{break-inside:avoid;display:flex;justify-content:space-between;border-bottom:.3pt dotted #bbb;padding:.25mm 0}
-.idx div b{font-weight:900}
-.idx .L{font-weight:900;font-size:8pt;border-bottom:1pt solid #000;margin-top:.8mm}
-.cb{display:inline-block;width:2.6mm;height:2.6mm;border:.8pt solid #000;vertical-align:-.3mm;margin-right:.8mm}
-li:has(.cb){list-style:none;margin-left:-4mm;padding:.3mm 0}
-.mark{font-weight:900;text-decoration:underline}
-.ok{font-weight:700}
-.ko{font-weight:900;text-decoration:underline}
-"""
-
-# ============================================================ PANELS (code, group, title, html)
-P = []
-
-
-def add(code, group, title, html):
-    P.append((code, group, title, html))
-
+DOC = Doc(
+    title="Audit des SI — ITIL · aide-mémoire",
+    footer="Audit des SI — ITIL · aide-mémoire examen",
+    notes_footer="Audit des SI — ITIL · aide-mémoire",
+    pdf="ITIL_Audit_SI_Aide_Examen.pdf",
+    toc_panels=2,
+    extra_css=".idx{column-count:3;column-gap:3mm;font-size:6.8pt;line-height:1.2}.idx .L{font-size:7.4pt;margin-top:.5mm}",
+    cover=COVER(
+        kicker="Révision · examen final sans documents", year="2026 – 2027",
+        title="AUDIT<br>DES SI", badge="ITIL",
+        subtitle="Examen final 2026-27 corrigé · moule de la prof · sujet probable v2 · méthode · mémo",
+        boxes=("<b>5e année SDDI</b><br>Pr. Soukaïna MERZOUK", "<b>2 h · documents NON autorisés</b><br>Ex.1 : 4 · Ex.2 : 6 · Ex.3 : 10"),
+        howto_title="MODE D'EMPLOI (RÉVISION)",
+        howto="(1) Comprends le <b>moule</b> de la prof (<b>A2-A3</b>) → (2) refais l'examen 2026-27 puis lis le corrigé (<b>X</b>) → (3) apprends par cœur <b>M1-M2</b> et les fiches <b>C</b> → (4) fais le sujet probable <b>V1-V2</b> en 2 h, sans documents, puis corrige-toi avec <b>V3-V5</b>. Index : page 4 · sommaire : pages 2-3.",
+        legend="<b>A</b> Stratégie · <b>X</b> Examen final 2026-27 corrigé · <b>M</b> Mémo par cœur · <b>L</b> Lexique (définitions) · <b>B</b> Examen TravelNow corrigé · <b>C</b> Méthode & fiches pratiques · <b>D</b> Cours condensé · <b>E</b> Corrigés des TD · <b>F</b> Études de cas probables · <b>G</b> Questions probables · <b>V</b> Sujet probable v2",
+    ),
+)
+add = DOC.add
 
 # ------------------------------------------------------------------ A1 stratégie
 add("A1", "A · Stratégie", "Comment la prof pense — et comment répondre", f"""
@@ -130,7 +27,8 @@ add("A1", "A · Stratégie", "Comment la prof pense — et comment répondre", f
 {T(["Examen", "Source quasi identique", "Aller à"], [
  ["Ex.2 Incident → Problem → Change (paiement / commandes, 4 pannes, redémarrage, admin modifie la config)", "Cours slide 149-152 (ERP) + Série 2 Ex.3B", "<b>B1-B2</b>"],
  ["Ex.3 TravelNow : objectifs 99,9 % / 15 min / 2 h / RTO 2 h / RPO 30 min + 4 blocs", "AssurPlus (énoncé+corrigé) + Série 2 Ex.4 + Ex.5", "<b>B3-B7</b>"],
- ["Ex.1 (probable) : questions de cours, classification, ticket, CMDB, type de change", "TD1, Série 2 Ex.1-2, slides", "<b>G1-G3, E1-E2</b>"]], [44, 38, 18])}
+ ["Ex.1 (probable) : questions de cours, classification, ticket, CMDB, type de change", "TD1, Série 2 Ex.1-2, slides", "<b>G1-G3, E1-E2</b>"],
+ ["<b>Examen final 2026-27</b> : Ex.1 situations → concept · Ex.2 tickets + CMDB · Ex.3 NeoMarket (même moule que TravelNow)", "Annoncé par F1-F3 (MediRDV, PayFast, CampusLearn)", "<b>A2-A3, X1-X7</b>"]], [44, 38, 18])}
 {H("2. Sa structure fixe d'étude de cas")}
 <p><b>Objectifs chiffrés</b> (dispo, prise en charge, résolution, RTO, RPO) → <b>4 blocs de preuves</b> : (1) tableau d'incidents (+ escalade absente) (2) monitoring/capacité (alertes acquittées, pas de Problem, interruption) (3) changement (test / rollback / autorisation) (4) continuité (test de reprise vs RTO/RPO). <b>Ton travail = comparer chaque chiffre à son objectif.</b></p>
 {H("3. Ses phrases-clés (à réutiliser telles quelles)")}
@@ -146,9 +44,214 @@ add("A1", "A · Stratégie", "Comment la prof pense — et comment répondre", f
  "<b>Change la veille d'un incident</b> → lien de cause <u>non prouvé</u> : « à investiguer ».",
  "<b>Disponibilité 99,91 % ≥ 99,9 %</b> → objectif respecté, mais impact métier + calcul à vérifier (D6).",
  "Ne pas juger les personnes ; ne pas inventer de preuve absente de l'énoncé."])}
-{H("5. Gestion du temps (2 h)")}
-{T(["Ex.1 (5 pts)", "Ex.2 (5 pts)", "Ex.3 (10 pts)", "Relecture"], [["25 min", "25 min", "60 min (dont 35 min pour Q3)", "10 min"]])}
+{H("5. Gestion du temps (2 h, barème 2026-27)")}
+{T(["Ex.1 (4 pts)", "Ex.2 (6 pts)", "Ex.3 (10 pts)", "Relecture"], [["20 min", "35 min", "55 min (dont 35 min pour le rapport)", "10 min"]])}
 """)
+
+add("A2", "A · Stratégie", "Examen final 2026-27 — comment la prof construit son sujet", f"""
+<p class="xs muted">Examen final « Audit des SI – ITIL » · 5e année SDDI · Pr. Soukaïna MERZOUK · 2 h · <b>documents NON autorisés</b> → ce document sert à <b>réviser et mémoriser</b> (M1-M2).</p>
+{T(["Ex.", "Pts", "Format réel 2026-27", "Ce qu'elle évalue", "Temps"], [
+ ["<b>1</b>", "4", "4 mini-situations × 1 pt : « identifier [Utility/Warranty · principe directeur · dimension · activité SVC] et justifier / citer une preuve »", "Reconnaître le <b>concept ITIL</b> derrière un symptôme + 1 phrase de justification", "20 min"],
+ ["<b>2</b>", "6", "Extrait de données (5 tickets + CMDB) + information d'entretien → 4 observations · 2 × (risque, contrôle, preuve) · 1 constat <b>seulement si confirmé</b> · 1 test d'audit", "Lire des données comme un auditeur ; séparer <b>observation / constat</b> ; concevoir un <b>test</b>", "35 min"],
+ ["<b>3</b>", "10", "Étude de cas : objectifs chiffrés + incidents + 1 bloc de contrôle + monitoring/dispo → ≥ 6 pratiques · 5 observations · <b>rapport structuré (6 pts)</b>", "Raisonnement complet critère → preuve → constat → risque → recommandation", "55 min"]], [5, 6, 39, 38, 12])}
+{H("Comparaison des deux sujets connus (même moule)")}
+{T(["Élément du moule", "TravelNow (B3-B7)", "NeoMarket (X4-X7)"], [
+ ["Service critique", "Réservation + paiement de billets", "E-commerce (consulter, commander, payer)"],
+ ["Exigences", "Dispo 99,9 % · PEC 15 min · résol. 2 h · RTO 2 h / RPO 30 min", "Dispo 99,95 % · PEC 10 min · résol. 1 h 30 · <b>accès privilégié = 2 validations</b>"],
+ ["Incidents (5)", "3 critiques dont <b>2 hors délais</b> · 2 « Haute » sans objectif", "<b>Identique</b> : 3 critiques dont 2 hors délais · 2 « Haute »"],
+ ["Bloc de contrôle", "Change (autorisé, sans test ni rollback) + continuité (RTO/RPO KO)", "Accès : REQ051 accordé sans validation du propriétaire ; REQ052 conforme"],
+ ["Monitoring", "CPU > 90 % acquittées sans action", "Connexions BDD > 95 %, 2 alertes clôturées sans action"],
+ ["Dispo « piège »", "65 min · annoncé 99,91 % ≥ 99,9 % (calcul ≈ 99,85 %)", "40 min · annoncé 99,96 % ≥ 99,95 % (calcul ≈ 99,91 %)"],
+ ["Questions", "≥ 5 pratiques · 4 observations · rapport", "≥ 6 pratiques · 5 observations (« une observation ≠ un constat ») · rapport 6 pts"]], [20, 40, 40])}
+{KEY("Elle change les décors et les chiffres, pas la structure ni les pièges. Apprends le MOULE (A3), pas le cas.")}
+""")
+
+add("A3", "A · Stratégie", "Le moule de la prof — lire dans sa tête pour la version suivante", f"""
+{H("Ses 7 règles de fabrication (constantes)")}
+{OL(["<b>Toujours un élément conforme</b> à côté des écarts (INC701, REQ052, CHG087 autorisé) → tester ton <b>objectivité</b> : le citer comme point fort.",
+ "<b>Toujours une ligne sans objectif</b> (priorité « Haute ») → piège : « pas d'objectif défini → point à vérifier », jamais « non conforme ».",
+ "<b>Toujours un chiffre qui semble conforme</b> mais incohérent (dispo annoncée ≥ objectif alors que la durée d'arrêt dépasse le maximum) → « mode de calcul à vérifier ».",
+ "<b>Toujours un « ensuite »</b> (alertes → panne ; change la veille → incident) → lien causal <b>plausible mais non prouvé</b> : « à investiguer ».",
+ "<b>Toujours une absence de preuve</b> (« Non disponible », « ? », pas de trace) → absence de preuve ≠ preuve d'absence ; mais si la règle exige une trace, c'est un écart de <b>traçabilité</b>.",
+ "<b>Toujours 2 incidents critiques sur 3 hors délais</b> + réouvertures / réaffectations élevées sur ces mêmes tickets.",
+ "<b>La question finale vaut le plus</b> (rapport, 6 pts) et a un plan imposé : mission + objectif · périmètre · 2 × (critère, preuve, constat, risque, reco) · actions prioritaires · conclusion."])}
+{H("Ce qui peut changer à la prochaine version (estimation qualitative)")}
+{T(["Emplacement du moule", "Ce qui reviendra presque sûrement", "Variantes probables (à réviser)"], [
+ ["Ex.1 concepts", "Situation → concept + justification", "Autres principes (Start where you are, Focus on value, Keep it simple, Collaborate, Holistic, Iteratively) · autres dimensions (O&P, I&T) · activités SVC (Plan, Improve, Design & Transition…) · Output/Outcome · types de change · types d'event · contrôles P/D/C → <b>M1</b>"],
+ ["Ex.2 données", "Tableau + info d'entretien, 4 verbes : observer · risque/contrôle/preuve · constat confirmé · test", "Tableau de <b>changements</b> (test, rollback, PIR, CI lié) · demandes d'<b>accès</b> · <b>événements</b> de supervision · <b>sauvegardes</b> · tickets + matrice de priorité → <b>C10, V3</b>"],
+ ["Ex.3 bloc de contrôle", "Incidents + monitoring + dispo piège", "Change (test / rollback / emergency) · continuité (RTO/RPO, une valeur OK et une KO) · Problem (incidents récurrents sans Problem) · fournisseur (SLA mal défini) · comptes orphelins → <b>C9, V4-V5</b>"],
+ ["Règle interne ajoutée", "1 règle de contrôle en plus des délais", "Double validation · test + rollback obligatoires · escalade après x min · revue trimestrielle des accès · sauvegarde toutes les x min"]], [17, 30, 53])}
+{KEY("Méthode : pour chaque nouvelle donnée, écris dans la marge « critère ? preuve ? confirmé ou à vérifier ? » — c'est exactement la grille de correction.")}
+""")
+
+# =================================================================== X examen final 2026-27 corrigé
+add("X1", "X · Examen final 2026-27 corrigé", "Ex.1 — 4 situations (4 pts)", f"""
+<div class="q">1. Plateforme de réservation : toutes les fonctionnalités attendues, mais de nombreuses interruptions en forte activité. Utility ou Warranty ? <span class="pts">1 pt</span></div>
+<div class="ans"><b>Warranty</b> (« fit for use »). L'<b>utility</b> est assurée : le service fait ce qu'on attend de lui (fonctionnalités présentes). Le problème porte sur la <b>manière</b> dont il fonctionne : <b>disponibilité</b> et <b>capacité</b> insuffisantes en période de charge (la warranty couvre disponibilité, capacité, continuité, sécurité). Sans warranty, la valeur n'est pas délivrée même si l'utility existe.</div>
+<div class="q">2. Automatiser immédiatement un support plein d'étapes inutiles et de transferts. Principe directeur prioritaire ? <span class="pts">1 pt</span></div>
+<div class="ans"><b>Optimize and automate</b> (optimiser et automatiser) : on <b>optimise d'abord</b> — cartographier le processus, supprimer les étapes sans valeur, réduire les transferts entre équipes (règles d'affectation claires) — <b>puis</b> on automatise les étapes stabilisées. Automatiser un mauvais processus ne fait qu'accélérer ses défauts. <span class="muted">(Lien acceptable : Keep it simple and practical.)</span></div>
+<div class="q">3. Nouvelle version : utilisateurs non consultés, besoins recueillis tardivement. Une dimension + une activité SVC ? <span class="pts">1 pt</span></div>
+<div class="ans"><b>Dimension :</b> <b>Organizations and People</b> (rôles, communication, implication des parties prenantes) — ou <b>Value Streams and Processes</b> si l'on justifie que le processus de conception ne prévoit pas de recueil des besoins en amont. <b>Activité SVC :</b> <b>Engage</b> — comprendre les besoins des parties prenantes, maintenir la relation et la communication avec les utilisateurs dès le début ; (Design and Transition en complément). Conséquence : risque de livrer une version qui ne répond pas au besoin (utility). <span class="muted">Principes associés : Focus on value, Collaborate and promote visibility.</span></div>
+<div class="q">4. Forte dépendance à un fournisseur Cloud, responsabilités et niveaux de service mal définis. Dimension + une preuve ? <span class="pts">1 pt</span></div>
+<div class="ans"><b>Partners and Suppliers</b> : relations avec les fournisseurs, contrats, répartition des responsabilités, niveaux de service attendus, dépendance aux tiers. <b>Preuve à examiner :</b> le <b>contrat / SLA avec le fournisseur Cloud</b> (engagements de disponibilité, support, pénalités, réversibilité) — autres : matrice des responsabilités (RACI), rapports de performance du fournisseur, comptes rendus de revues de service. <span class="muted">Pratique liée : Supplier Management (C9).</span></div>
+{KEY("Gabarit Ex.1 : « [Concept]. Justification : [définition en 1 phrase] + [élément de la situation qui le prouve]. » Toujours citer le mot de l'énoncé qui déclenche le concept (M1).")}
+""")
+
+add("X2", "X · Examen final 2026-27 corrigé", "Ex.2 — lire les données · Q1 quatre observations (2 pts)", f"""
+{T(["Ticket", "Impact", "Urgence", "Priorité", "Réouv.", "Réaff.", "SLA", "Lecture d'auditeur"], [
+ ["INC501", "Élevé", "Élevée", "Élevée", "0", "1", "Oui", "RAS"],
+ ["<b>INC502</b>", "Élevé", "Élevée", "Élevée", "<b>1</b>", "<b>5</b>", "<b>Non</b>", "Routage + résolution instable"],
+ ["INC503", "Moyen", "Élevée", "Élevée", "0", "2", "Oui", "Priorité à vérifier (matrice)"],
+ ["<b>INC504</b>", "Moyen", "Moyenne", "Modérée", "<b>1</b>", "<b>4</b>", "<b>Non</b>", "Routage + résolution instable"],
+ ["INC505", "Élevé", "Moyenne", "Élevée", "0", "1", "Oui", "RAS"]], [10, 9, 10, 10, 8, 8, 7, 38])}
+<p class="sm"><b>CMDB :</b> APP-COM · Application · <b>5.2</b> · Équipe Applications · Actif. <b>Entretien :</b> version réelle en production <b>5.4</b> (démontrée par l'administrateur) ; mise à niveau via <b>CHG087</b>, Change Record existant et <b>autorisé</b> ; CI non mis à jour ; <b>aucun lien</b> CHG087 ↔ APP-COM.</p>
+<div class="q">Q1. Quatre observations / points d'attention</div>
+{OL(["<b>CMDB inexacte</b> : la version enregistrée pour APP-COM (5.2) ne correspond pas à la version réellement installée (5.4) ; le CI n'a pas été mis à jour après CHG087.",
+ "<b>Traçabilité change ↔ CI absente</b> : CHG087 n'est lié à aucun CI dans l'outil ; on ne peut pas retrouver quels changements ont affecté APP-COM. <i>Point positif : le changement est enregistré et autorisé.</i>",
+ "<b>Tickets hors SLA = tickets les plus réaffectés et rouverts</b> : INC502 (5 réaffectations, 1 réouverture) et INC504 (4, 1) sont les seuls hors SLA → routage et qualité de résolution à analyser ; 2 tickets sur 5 hors SLA sur une application critique.",
+ "<b>Cohérence de la priorisation à vérifier</b> : Élevé × Élevée donne « Élevée » (INC501-502), comme Moyen × Élevée (INC503) ; sans la <b>matrice de priorisation</b> officielle, on ne peut pas conclure — mais pour une application critique, un niveau « Critique » pourrait être attendu pour INC501-502."])}
+<p class="xs"><b>Prudence (montre la maturité) :</b> « SLA non respecté » ne prouve pas à lui seul une non-conformité : vérifier le SLA applicable, les horodatages, les suspensions (Pending) et exclusions. Ne pas relier les incidents à la version 5.4 : aucune date ne le permet.</p>
+""")
+
+add("X3", "X · Examen final 2026-27 corrigé", "Ex.2 — Q2 risques / contrôles / preuves · Q3 constat · Q4 test", f"""
+<div class="q">Q2. Deux observations : risque · contrôle attendu · preuve complémentaire <span class="pts">2 pts</span></div>
+{T(["", "Obs. 1 — CMDB non mise à jour / change non lié", "Obs. 2 — INC502 / INC504 réaffectés, rouverts, hors SLA"], [
+ ["<b>Risque</b>", "Analyse d'impact et diagnostic faussés (le support travaille sur la 5.2) ; mauvaise évaluation du risque des prochains changements ; perte de traçabilité ; vulnérabilités ou licences non suivies", "Résolution allongée et indisponibilité prolongée d'une application <b>critique</b> de gestion commerciale ; perte de ventes ; résolutions instables ; non-respect des engagements"],
+ ["<b>Contrôle attendu</b>", "Mise à jour du CI et <b>lien change ↔ CI obligatoires avant la clôture</b> du Change Record (checklist / blocage dans l'outil) ; vérification post-implémentation ; rapprochement périodique CMDB ↔ production", "Règles de <b>catégorisation et d'affectation</b> (routage) ; escalade au-delà de n réaffectations ou d'un délai ; <b>validation de la résolution</b> par l'utilisateur avant clôture ; revue des tickets rouverts"],
+ ["<b>Preuve compl.</b>", "Change Record CHG087 complet (CI prévus, date de mise en production, PIR) · historique du CI (date de dernière modification) · procédure de changement / configuration · résultat d'un outil de découverte", "Historique horodaté des affectations · motif de réouverture · SLA applicable et horodatages (suspensions) · procédure d'escalade · matrice de priorisation"]], [14, 43, 43])}
+<div class="q">Q3. Constat — uniquement là où l'écart est confirmé <span class="pts">1 pt</span></div>
+<div class="box"><b>Constat :</b> <u>La version de l'application APP-COM enregistrée dans la CMDB (5.2) ne correspond pas à la version réellement installée en production (5.4), démontrée par l'administrateur. La mise à niveau a été réalisée dans le cadre du changement autorisé CHG087, mais le CI n'a pas été mis à jour et aucun lien entre CHG087 et APP-COM n'est enregistré dans l'outil.</u><br><span class="sm"><b>Pourquoi celui-là :</b> critère clair (CMDB exacte, CI mis à jour après changement) + 3 preuves concordantes (extrait CMDB, démonstration en production, Change Record). Les tickets, eux, exigent encore la vérification du SLA et de la matrice → observations, pas constats.</span></div>
+<div class="q">Q4. Test d'audit : fiabilité de la CMDB et traçabilité des changements sur les CI <span class="pts">1 pt</span></div>
+{T(["Étape", "Contenu"], [
+ ["Objectif", "Vérifier que les CI reflètent la production et que chaque changement est lié aux CI qu'il modifie."],
+ ["Population / échantillon", "Changements <b>clôturés</b> sur les 3 derniers mois (dont CHG087) → échantillon de 20-25, en priorité sur les CI critiques."],
+ ["Procédure (2 sens)", "(1) <b>Change → CI</b> : pour chaque changement, vérifier le lien vers le(s) CI et que les attributs (version, statut) ont été mis à jour <b>après</b> la date de mise en production. (2) <b>CMDB → production</b> : pour un échantillon de CI critiques, comparer version / statut / localisation avec la console d'administration ou un outil de découverte (et l'inverse : composants en production absents de la CMDB)."],
+ ["Critère / résultat", "0 écart attendu sur les CI critiques ; calcul d'un <b>taux d'écart</b> (ex. 6 changements sur 25 sans lien CI) ; chaque écart documenté par capture / export."]], [22, 78])}
+""")
+
+add("X4", "X · Examen final 2026-27 corrigé", "Ex.3 NeoMarket — lire les données (brouillon) · Q1 pratiques", f"""
+<p class="sm"><b>Exigences :</b> PEC critique ≤ <b>10 min</b> · résolution critique ≤ <b>1 h 30</b> · dispo mensuelle <b>99,95 %</b> · accès privilégié = validation <b>hiérarchique + propriétaire</b> de l'application.</p>
+{T(["Ticket", "Prio.", "PEC", "Résolution", "Réouv.", "Réaff.", "Verdict"], [
+ ["INC701", "Critique", "8 min OK", "1 h 10 OK", "0", "1", "<b>Conforme</b> (point fort)"],
+ ["INC702", "Critique", "<span class='ko'>24 min</span> (+14)", "<span class='ko'>2 h 30</span> (+1 h)", "<b>1</b>", "<b>4</b>", "<b>Écart</b> double"],
+ ["INC703", "Haute", "15 min", "1 h 40", "0", "2", "Pas d'objectif « Haute » → à vérifier"],
+ ["INC704", "Critique", "<span class='ko'>18 min</span> (+8)", "<span class='ko'>1 h 55</span> (+25 min)", "0", "<b>3</b>", "<b>Écart</b> double"],
+ ["INC705", "Haute", "12 min", "1 h 25", "0", "1", "RAS"]], [11, 11, 16, 19, 8, 8, 27])}
+{T(["Bloc", "Fait", "Critère", "Nature"], [
+ ["Accès REQ051", "Accès <b>administrateur BDD de production</b> accordé ; validation hiérarchique Oui ; validation propriétaire « Non disponible »", "Double validation obligatoire", "<b>Écart confirmé</b> (aucune trace de la 2e validation)"],
+ ["Accès REQ052", "Reporting : 2 validations, accordé", "Idem", "<b>Conforme</b>"],
+ ["Monitoring", "Plusieurs alertes connexions BDD &gt; 95 % de la capacité ; 2 clôturées sans action documentée", "Alerte significative = action tracée", "<b>Constat</b> (traçabilité) ; capacité"],
+ ["Interruption", "40 min <b>ensuite</b>, en forte activité", "Impact métier", "Lien avec les alertes <b>à investiguer</b>"],
+ ["Disponibilité", "Annoncée 99,96 % ≥ 99,95 %", "99,95 % → max <b>21,6 min</b> / mois (30 j)", "40 min ⇒ ≈ <b>99,91 %</b> en 24/7 : calcul <b>à vérifier</b>"]], [15, 40, 22, 23])}
+<p class="xs">Calcul : 40 ÷ 43 200 = 0,093 % → 100 − 0,093 = <b>99,907 %</b> (31 j : 99,910 %). Pour afficher 99,96 % avec 40 min d'arrêt, il faudrait mesurer sur ≈ 100 000 min ou exclure des plages : demander la méthode.</p>
+<div class="q">Q1. Au moins six pratiques ITIL concernées <span class="pts">1,5 pt</span></div>
+{T(["Pratique", "Élément du cas"], [
+ ["<b>Incident Management</b>", "INC701-705 : délais, réouvertures, réaffectations"],
+ ["<b>Service Desk</b>", "Prise en charge et routage (3-4 réaffectations)"],
+ ["<b>Service Level Management</b>", "Objectifs 10 min / 1 h 30 / 99,95 % vs résultats"],
+ ["<b>Service Request Management</b>", "Demandes d'accès REQ051-052 et leurs validations"],
+ ["<b>Information Security Management</b>", "Accès administrateur BDD de production sans 2e validation"],
+ ["<b>Monitoring and Event Management</b>", "Alertes &gt; 95 % clôturées sans action"],
+ ["<b>Capacity and Performance Mgmt</b>", "Connexions BDD proches de la capacité prévue"],
+ ["<b>Availability Management</b>", "Interruption de 40 min, calcul de 99,96 %"],
+ ["<b>Problem Management</b>", "Alertes répétées + interruption sans analyse de cause"]], [38, 62])}
+""")
+
+add("X5", "X · Examen final 2026-27 corrigé", "Ex.3 — Q2 cinq observations (« une observation ≠ un constat »)", f"""
+<p class="xs muted">2,5 pts = 0,5 par observation : fait chiffré + critère + statut (confirmé / à vérifier). Le statut est ce que la consigne « Attention » vérifie.</p>
+{T(["#", "Observation", "Statut"], [
+ ["1", "<b>Incidents critiques hors délais</b> — sur 3 incidents critiques, 2 (INC702 : PEC 24 min, résolution 2 h 30 ; INC704 : 18 min, 1 h 55) dépassent à la fois les 10 min et 1 h 30 ; INC702 rouvert, réaffectations 4 et 3.", "<b>Écart confirmable</b> (chiffres vs exigences)"],
+ ["2", "<b>Accès privilégié sans double validation</b> — REQ051 (administrateur de la BDD de production) accordé alors que la validation du propriétaire est « non disponible » ; la règle exige les deux.", "<b>Écart confirmable</b> (règle explicite, trace absente)"],
+ ["3", "<b>Alertes de capacité non traitées</b> — plusieurs alertes de connexions BDD &gt; 95 %, dont 2 clôturées sans action documentée.", "Écart de <b>traçabilité</b> ; risque de capacité"],
+ ["4", "<b>Interruption de 40 min en forte activité</b> survenue après ces alertes — impact métier élevé pour un service critique ; aucune analyse de cause (Problem) mentionnée.", "Lien causal <b>à investiguer</b>"],
+ ["5", "<b>Disponibilité annoncée incohérente</b> — 99,96 % ≥ 99,95 % mais 40 min d'arrêt dépassent les 21,6 min tolérées sur un mois en 24/7 (≈ 99,91 %).", "Mode de calcul <b>à vérifier</b> ; si confirmé : objectif non atteint"]], [4, 72, 24])}
+{H("Ce qu'il ne faut PAS écrire")}
+{UL(["« INC703 est non conforme » → aucun objectif « Haute » n'est fixé : point à vérifier.",
+ "« Les alertes ont causé la panne » → chronologie seulement : à investiguer.",
+ "« La disponibilité est respectée » sans réserve → c'est le piège du calcul.",
+ "« Pas d'escalade » → l'énoncé ne dit rien de l'escalade cette fois : ne pas inventer de preuve.",
+ "« REQ052 non conforme » → il respecte la règle : c'est un <b>point fort</b> à citer."])}
+{BOX("Points forts à mentionner (objectivité, bonus)", "Exigences formalisées et mesurables · INC701 et INC705 traités rapidement · REQ052 conforme (double validation) · supervision en place qui détecte la saturation.", "g")}
+{KEY("Pour le rapport (Q3), choisis les 2 observations CONFIRMABLES : (1) incidents critiques hors délais, (2) accès privilégié REQ051.")}
+""")
+
+add("X6", "X · Examen final 2026-27 corrigé", "Ex.3 Q3 — rapport (1/2) : mission · périmètre · observation 1", f"""
+<div class="box"><div class="bt">Rapport d'audit — Gestion opérationnelle de la plateforme NeoMarket (extrait)</div>
+<p><b>1. Mission et objectif.</b> À la demande de la direction, une mission d'audit ciblée a été menée sur la plateforme de commerce électronique de NeoMarket, qui permet aux clients de consulter les produits, de commander et de payer, et qui est considérée comme un <b>service critique</b>. L'objectif est d'<b>évaluer si la gestion des incidents, des accès privilégiés, de la supervision et de la disponibilité permet de respecter les exigences internes</b> (PEC des incidents critiques ≤ 10 min, résolution ≤ 1 h 30, disponibilité mensuelle 99,95 %, double validation des accès privilégiés) et de maîtriser les risques d'interruption et d'accès non autorisé.</p>
+<p><b>2. Périmètre.</b> Incident Management / Service Desk (échantillon INC701 à INC705) · Service Request et Information Security Management (demandes d'accès REQ051 et REQ052) · Monitoring, Capacity &amp; Performance et Availability (alertes, interruption de 40 min, calcul de disponibilité) · Service Level Management. <b>Méthodologie :</b> analyse des tickets et de leurs horodatages, des demandes d'accès et de leurs validations, des journaux de supervision et du rapport de disponibilité. <b>Référentiel :</b> exigences internes ; ITIL comme bonnes pratiques.</p></div>
+<div class="box"><div class="bt">Observation retenue n°1 — Traitement des incidents critiques</div>
+<p><b>Critère :</b> un incident critique doit être pris en charge en 10 minutes maximum et résolu en 1 h 30 maximum.</p>
+<p><b>Preuves :</b> INC702 : PEC 24 min, résolution 2 h 30, 1 réouverture, 4 réaffectations. INC704 : PEC 18 min, résolution 1 h 55, 3 réaffectations. INC701 : 8 min / 1 h 10 (conforme).</p>
+<p><b>Constat :</b> <u>Sur les trois incidents critiques de l'échantillon, deux (INC702 et INC704) ont dépassé à la fois le délai de prise en charge de 10 minutes (+14 et +8 min) et le délai de résolution de 1 h 30 (+1 h et +25 min) ; ces deux incidents présentent aussi un nombre élevé de réaffectations (4 et 3).</u> <i>(Non-conformité majeure : service critique.)</i></p>
+<p><b>Risques :</b> indisponibilité prolongée des commandes et des paiements ; perte de chiffre d'affaires et de clients ; mobilisation tardive des équipes compétentes ; résolutions instables (réouverture).</p>
+<p><b>Recommandation R1 :</b> mettre en place une <b>alerte et une escalade automatiques</b> lorsque la prise en charge d'un incident critique dépasse 10 minutes ; revoir les <b>règles de catégorisation et d'affectation</b> pour limiter les réaffectations ; analyser mensuellement les incidents critiques hors délai et rouverts.</p></div>
+""")
+
+add("X7", "X · Examen final 2026-27 corrigé", "Ex.3 Q3 — rapport (2/2) : observation 2 · actions · conclusion", f"""
+<div class="box"><div class="bt">Observation retenue n°2 — Validation des accès privilégiés</div>
+<p><b>Critère :</b> toute demande d'accès privilégié doit être approuvée par le responsable hiérarchique <b>et</b> par le propriétaire de l'application avant d'être accordée.</p>
+<p><b>Preuves :</b> REQ051 (accès administrateur à la base de données de production) : validation hiérarchique « Oui », validation propriétaire « Non disponible », accès accordé. REQ052 (module de reporting) : deux validations, accès accordé.</p>
+<p><b>Constat :</b> <u>L'accès administrateur à la base de données de production (REQ051) a été accordé sans qu'une validation du propriétaire de l'application ne soit disponible, contrairement à la règle interne de double validation des accès privilégiés.</u> <i>(Non-conformité majeure : accès à privilèges élevés sur des données de production.)</i></p>
+<p><b>Risques :</b> accès non autorisé ou excessif aux données clients et de paiement ; modification ou suppression de données de production ; fraude ; non-conformité à la protection des données.</p>
+<p><b>Recommandation R2 :</b> <b>bloquer dans l'outil</b> l'octroi d'un accès privilégié tant que les deux validations ne sont pas enregistrées ; <b>revoir immédiatement</b> l'accès REQ051 (régulariser ou retirer) ; réaliser une <b>revue périodique</b> des comptes à privilèges.</p></div>
+{H("Actions prioritaires")}
+{T(["Action", "Priorité", "Responsable", "Échéance"], [
+ ["Régulariser ou retirer l'accès REQ051 ; revue de tous les accès administrateur", "Critique", "Propriétaire application / RSSI", "Immédiat"],
+ ["Blocage de l'octroi sans double validation", "Haute", "Responsable outil ITSM / RSSI", "≤ 1 mois"],
+ ["Escalade automatique des incidents critiques &gt; 10 min ; règles d'affectation", "Haute", "Incident Manager / Service Desk Manager", "≤ 1 mois"],
+ ["Action et commentaire obligatoires à la clôture d'une alerte ; Problem pour les alertes récurrentes ; plan de capacité BDD", "Haute", "Équipe supervision / Problem Manager", "Court terme"],
+ ["Vérifier la méthode de calcul de la disponibilité (40 min vs 99,96 %)", "Moyenne", "Service Level Manager", "Prochain rapport"]], [46, 11, 26, 17])}
+{H("Conclusion générale")}
+<div class="box"><p>NeoMarket dispose d'un cadre de gestion du service (exigences formalisées, outil de tickets, circuit de validation des accès, supervision). Toutefois, <b>le niveau de maîtrise reste insuffisant</b> pour un service critique : deux incidents critiques sur trois dépassent les délais de prise en charge et de résolution, et un accès administrateur à la base de production a été accordé sans la validation du propriétaire. La mise en œuvre <b>prioritaire</b> des recommandations R1 et R2, complétée par un traitement tracé des alertes de capacité, permettra de réduire les risques d'interruption et d'accès non autorisé ; un <b>suivi formalisé</b> du plan d'action est recommandé.</p>
+<p class="sm"><i>Le lien entre les alertes et l'interruption de 40 minutes ainsi que le calcul de la disponibilité nécessitent des vérifications complémentaires avant d'être qualifiés de constats.</i></p></div>
+""")
+
+# =================================================================== M mémo (documents non autorisés)
+add("M1", "M · Mémo à apprendre (sans documents)", "Décodeur Ex.1 : mot de l'énoncé → concept ITIL", f"""
+<p class="xs muted">Ex.1 = reconnaître le concept caché dans la situation. Apprends la colonne « signal ».</p>
+{T(["Signal dans la situation", "Concept à répondre"], [
+ ["« toutes les fonctionnalités… mais » lenteurs, pannes, failles, pas de reprise", "<b>Warranty</b> (dispo, capacité, continuité, sécurité)"],
+ ["« fonctionne parfaitement… mais » ne fait pas ce dont l'utilisateur a besoin", "<b>Utility</b> (fit for purpose)"],
+ ["Automatiser tout de suite un processus lourd / avec étapes inutiles", "<b>Optimize and automate</b> (optimiser d'abord)"],
+ ["Tout remplacer / repartir de zéro alors que des éléments fonctionnent", "<b>Start where you are</b>"],
+ ["Grand projet livré en une fois, sans retour intermédiaire", "<b>Progress iteratively with feedback</b>"],
+ ["Silos, équipes qui ne partagent pas l'information, décisions opaques", "<b>Collaborate and promote visibility</b>"],
+ ["Optimiser une équipe sans voir l'impact sur les autres / l'ensemble", "<b>Think and work holistically</b>"],
+ ["Procédures, validations, rapports qui n'apportent rien", "<b>Keep it simple and practical</b>"],
+ ["Activité/indicateur sans lien avec le besoin du client", "<b>Focus on value</b>"],
+ ["Rôles flous, compétences, culture, communication, utilisateurs non consultés", "Dimension <b>Organizations and People</b>"],
+ ["Outils, données, infrastructure, obsolescence, supervision absente, Cloud technique", "Dimension <b>Information and Technology</b>"],
+ ["Fournisseur, contrat, SLA externe, responsabilités avec un tiers, externalisation", "Dimension <b>Partners and Suppliers</b>"],
+ ["Processus, workflow, transferts entre équipes, étapes, coordination", "Dimension <b>Value Streams and Processes</b>"],
+ ["Besoins recueillis tard, relation avec les utilisateurs, communication", "SVC <b>Engage</b>"],
+ ["Vision, priorités, feuille de route absentes", "SVC <b>Plan</b>"],
+ ["Pas de retour d'expérience, mêmes erreurs répétées", "SVC <b>Improve</b>"],
+ ["Nouvelle version mal préparée, mise en service mal conçue", "SVC <b>Design and Transition</b>"],
+ ["Composants, licences, achats ou développements en retard", "SVC <b>Obtain/Build</b>"],
+ ["Incidents, demandes, exploitation au quotidien", "SVC <b>Deliver and Support</b>"],
+ ["« incident résolu » vs « l'utilisateur a pu reprendre son travail »", "<b>Output</b> vs <b>Outcome</b>"],
+ ["Celui qui définit les exigences / utilise / finance", "<b>Customer</b> / <b>User</b> / <b>Sponsor</b>"]], [60, 40])}
+""")
+
+add("M2", "M · Mémo à apprendre (sans documents)", "Listes par cœur · moyens mnémotechniques · priorité", f"""
+{T(["À réciter", "Liste", "Astuce"], [
+ ["<b>7 principes</b>", "Focus on value · Start where you are · Progress iteratively with feedback · Collaborate and promote visibility · Think and work holistically · Keep it simple and practical · Optimize and automate", "« <b>V</b>alue <b>S</b>tart <b>P</b>rogress <b>C</b>ollaborate <b>H</b>olistic <b>S</b>imple <b>O</b>ptimize » → <b>VSPCHSO</b>"],
+ ["<b>4 dimensions</b>", "Organizations and People · Information and Technology · Partners and Suppliers · Value Streams and Processes", "« <b>OPIT PSVS</b> » : les gens, la techno, les tiers, les flux"],
+ ["<b>6 activités SVC</b>", "Plan · Improve · Engage · Design and Transition · Obtain/Build · Deliver and Support", "« <b>PIE-DOD</b> »"],
+ ["<b>5 composantes SVS</b>", "Guiding Principles · Governance · Service Value Chain · Practices · Continual Improvement", "« <b>G G S P C</b> » ; entrée = demande/opportunité, sortie = valeur"],
+ ["<b>Warranty</b>", "Disponibilité · capacité · continuité · sécurité", "« <b>DCCS</b> »"],
+ ["<b>Gouvernance</b>", "Evaluate · Direct · Monitor", "<b>EDM</b>"],
+ ["<b>Chaîne d'audit</b>", "Critère → preuve → observation → constat → risque → recommandation → plan d'action", "« <b>C P O C R R P</b> »"],
+ ["<b>Types de change</b>", "Standard (préautorisé) · Normal (évalué, autorisé) · Emergency (accéléré, tracé)", ""],
+ ["<b>Types d'event</b>", "Informational · Warning · Exception", "« <b>I W E</b> » = normal · seuil approché · seuil dépassé"],
+ ["<b>Contrôles</b>", "Préventif · Détectif · Correctif", "P / D / C"]], [17, 55, 28])}
+{H("Matrice de priorité impact × urgence (repère usuel)")}
+{T(["Impact ↓ / Urgence →", "Élevée", "Moyenne", "Faible"], [["<b>Élevé</b>", "Critique (P1)", "Élevée (P2)", "Modérée (P3)"], ["<b>Moyen</b>", "Élevée (P2)", "Modérée (P3)", "Basse (P4)"], ["<b>Faible</b>", "Modérée (P3)", "Basse (P4)", "Planifiée (P5)"]], [28, 24, 24, 24])}
+<p class="xs">À l'examen, la matrice de l'entreprise n'est pas donnée : <b>compare</b> à ce repère mais écris « cohérence à vérifier avec la matrice de priorisation de l'organisation ».</p>
+{H("Seuils de disponibilité à connaître (mois de 30 j = 43 200 min)")}
+<p class="sm">99 % → 432 min · 99,5 % → 216 min · <b>99,9 % → 43,2 min</b> · <b>99,95 % → 21,6 min</b> · 99,99 % → 4,3 min. Formule : dispo = (temps convenu − arrêt) ÷ temps convenu.</p>
+""")
+
 
 # ------------------------------------------------------------------ B correction
 FLOW = """<div class="flow">
@@ -160,7 +263,87 @@ FLOW = """<div class="flow">
 </div>
 <p class="sm"><b>Retour :</b> Change réussi → mise à jour CMDB → clôture du Problem / Known Error → suivi : les incidents ne se reproduisent plus.</p>"""
 
-add("B1", "B · Correction de l'examen", "Ex.2 — Q1 flux + Q2 étapes attendues", f"""
+# =================================================================== L lexique — définitions clés (A → Z)
+L = "L · Lexique — définitions clés"
+add("L1", L, "Audit des SI — définitions clés (A → Z)", GLOSS([
+ ("Assurance raisonnable", "Finalité de l'audit : donner une confiance <b>élevée mais non absolue</b> que les risques sont maîtrisés, plus des axes d'amélioration."),
+ ("Audit des SI", "Démarche <b>structurée, indépendante et objective</b> d'évaluation du SI : maîtrise des risques, existence et efficacité des contrôles, conformité, fiabilité et performance des processus et services IT."),
+ ("Audit (4 types)", "<b>Organisationnel</b> (gouvernance, rôles, procédures) · <b>technique</b> (infrastructures) · <b>applicatif</b> (applications, données) · <b>de conformité</b> (lois, normes, règles internes)."),
+ ("Constat", "Situation observée <b>appuyée par des preuves</b> qui met en évidence un <b>écart attendu ↔ observé</b> ; factuel, précis, vérifiable, pertinent. Une observation ≠ un constat."),
+ ("Conformité", "Respect des exigences (normes, réglementation, politiques internes, contrats / SLA) ; on compare observé ↔ attendu pour relever les écarts."),
+ ("Contrôle", "Mesure qui réduit ou maîtrise un risque : <b>préventif</b> (empêcher), <b>détectif</b> (identifier vite), <b>correctif</b> (corriger). L'auditeur vérifie existence, pertinence, efficacité."),
+ ("COBIT", "Référentiel de <b>gouvernance et de contrôle</b> du SI."),
+ ("Criticité", "Niveau d'importance d'un écart ou d'un risque (probabilité × impact) servant à <b>prioriser</b> les recommandations."),
+ ("Échantillon", "Sous-ensemble d'éléments testés (ex. 20 tickets) ; on exprime toujours le résultat en <b>ratio</b> : « x sur n »."),
+ ("Écart", "Différence entre ce qui est attendu (procédure, SLA, norme) et ce qui est observé."),
+ ("ISO/IEC 20000", "Norme de <b>management des services IT</b> (certifiable)."),
+ ("ISO/IEC 27001", "Norme de <b>management de la sécurité de l'information</b> (SMSI, certifiable)."),
+ ("Observation", "Fait relevé dans les données (chiffre, ticket, log) ; devient un <b>constat</b> quand on lui associe l'attendu, la preuve et le risque."),
+ ("Périmètre", "Ce qui est audité (services, processus, période, sites) et ce qui ne l'est pas ; fixé à la planification."),
+ ("Phases de l'audit", "<b>Planification</b> (objectifs, périmètre, risques, plan) → <b>réalisation</b> (preuves, entretiens, tests) → <b>rapport</b> → suivi des recommandations."),
+ ("Plan d'action", "Réponse de la direction : action, <b>responsable</b>, <b>échéance</b>, indicateur de suivi."),
+ ("Preuve d'audit", "Élément <b>objectif et vérifiable</b> (document, log, observation, entretien, résultat de test), <b>suffisant et pertinent</b>."),
+ ("Rapport d'audit", "Contexte, objectifs et périmètre, méthodologie, constats, risques, recommandations, conclusion et plan d'action ; <b>factuel, objectif, précis, traçable, concis, orienté action</b>."),
+ ("Recommandation", "Action proposée pour corriger un écart et réduire le risque ; concrète, priorisée, réalisable."),
+ ("Référentiel", "Ensemble de bonnes pratiques ou d'exigences servant d'attendu : COBIT, ISO 27001, ISO 20000, ITIL."),
+ ("Risque", "Possibilité qu'un événement affecte l'atteinte des objectifs du SI ou la qualité d'un service ; évalué par <b>probabilité × impact</b>."),
+ ("Test d'audit", "Vérification que le contrôle prévu <b>fonctionne réellement</b> : population, échantillon, attendu, méthode, preuve, critère de conclusion (C10)."),
+ ("Traçabilité", "Capacité à retrouver qui a fait quoi, quand et pourquoi (tickets, logs, validations) ; sans elle, pas de preuve."),
+]))
+
+add("L2", L, "ITIL 4 — concepts clés (A → Z)", GLOSS([
+ ("4 dimensions", "<b>Organizations & People</b> · <b>Information & Technology</b> · <b>Partners & Suppliers</b> · <b>Value Streams & Processes</b> : vision holistique d'un service."),
+ ("7 principes directeurs", "Focus on value · Start where you are · Progress iteratively with feedback · Collaborate and promote visibility · Think and work holistically · Keep it simple and practical · Optimize and automate."),
+ ("Amélioration continue", "Modèle en 7 étapes : vision → où sommes-nous ? → où aller ? → comment ? → agir → avons-nous réussi ? → maintenir la dynamique."),
+ ("Co-création de valeur", "La valeur naît de l'<b>interaction</b> fournisseur ↔ consommateur (collaboration, feedback)."),
+ ("Customer / User / Sponsor", "<b>Customer</b> définit les exigences et répond des résultats · <b>User</b> utilise le service · <b>Sponsor</b> autorise le budget."),
+ ("Gouvernance", "Système par lequel l'organisation est <b>dirigée et contrôlée</b> : <b>Evaluate · Direct · Monitor</b>."),
+ ("ITIL", "Cadre de <b>bonnes pratiques</b> de gestion des services IT (ITSM) pour concevoir, fournir et améliorer des services de qualité ; ITIL 4 centré sur la valeur."),
+ ("Output", "Résultat <b>produit par une activité</b> (ex. incident résolu, connexion rétablie)."),
+ ("Outcome", "Résultat <b>obtenu par la partie prenante</b> (ex. l'utilisateur reprend son travail) ; ITIL privilégie l'outcome."),
+ ("PESTLE", "Facteurs externes : Politique, Économique, Social, Technologique, Légal, Environnemental."),
+ ("Pratique", "Ensemble de ressources organisationnelles pour réaliser un travail ; ITIL 4 : <b>34 pratiques</b> (14 générales, 17 de service, 3 techniques)."),
+ ("Processus", "Ensemble d'activités qui transforment des <b>entrées</b> en <b>sorties</b> (I → P → C, SIPOC)."),
+ ("Service", "Moyen de permettre la <b>co-création de valeur</b> en facilitant les résultats voulus par le client, <b>sans qu'il gère certains coûts et risques</b>."),
+ ("Service Management", "Capacités organisationnelles spécialisées pour créer de la valeur sous forme de services."),
+ ("Service Provider", "Organisation qui fournit le service ; relation = provision + consommation + gestion de la relation."),
+ ("Service Value Chain", "6 activités : <b>Plan · Improve · Engage · Design & Transition · Obtain/Build · Deliver & Support</b>."),
+ ("Service Value System", "5 composantes : principes directeurs, gouvernance, chaîne de valeur, pratiques, amélioration continue : transforme demande / opportunité en valeur."),
+ ("Utility", "« <b>Fit for purpose</b> » : ce que fait le service (répond au besoin)."),
+ ("Valeur", "Bénéfices, utilité, importance <b>perçus</b> par les parties prenantes : subjective et évolutive."),
+ ("Value stream", "Suite d'étapes qui crée un produit ou un service pour un consommateur (combinaison d'activités de la chaîne de valeur)."),
+ ("Warranty", "« <b>Fit for use</b> » : comment fonctionne le service : <b>disponibilité, capacité, continuité, sécurité</b>."),
+]))
+
+add("L3", L, "Pratiques ITIL et indicateurs — définitions (A → Z)", GLOSS([
+ ("Availability", "Capacité d'un service à fonctionner <b>quand c'est nécessaire</b> au niveau convenu : Dispo = (temps convenu − indispo) ÷ temps convenu × 100."),
+ ("BIA", "Business Impact Analysis : évalue l'impact métier d'une interruption pour fixer RTO / RPO."),
+ ("Capacity / Performance", "<b>Capacité</b> = charge supportable · <b>performance</b> = fonctionnement observé (temps de réponse, CPU, débit)."),
+ ("Change (changement)", "Ajout, modification ou suppression de <b>tout élément pouvant affecter un service</b> ; types : <b>standard</b> (pré-autorisé), <b>normal</b> (évalué, autorisé), <b>urgent</b>."),
+ ("Change authority (CAB)", "Personne ou groupe qui <b>autorise</b> un changement après évaluation des risques."),
+ ("CI / CMDB", "<b>CI</b> = composant à gérer pour fournir un service · <b>CMDB</b> = base qui enregistre les CI, leurs versions et relations."),
+ ("Continuité", "Maintenir ou rétablir un service à un niveau acceptable après une <b>interruption majeure</b> (plan de continuité testé)."),
+ ("Escalade", "<b>Fonctionnelle</b> (vers un niveau plus compétent) ou <b>hiérarchique</b> (vers un responsable) d'un incident."),
+ ("Event / Alert", "<b>Événement</b> = changement d'état significatif d'un CI ou service · <b>alerte</b> = événement qui demande une action."),
+ ("Incident", "<b>Interruption non planifiée</b> ou réduction de la qualité d'un service ; priorité : <b>restaurer</b> au plus vite."),
+ ("Incident majeur", "Incident à impact très élevé : procédure dédiée, communication renforcée, revue post-incident."),
+ ("Information Security", "Protéger <b>confidentialité, intégrité, disponibilité</b> (CIA) de l'information : accès, MFA, revue des droits."),
+ ("Known error / Workaround", "<b>Erreur connue</b> = problème analysé dont la cause est identifiée · <b>contournement</b> = moyen de réduire l'impact sans corriger la cause."),
+ ("KPI", "Indicateur clé mesurable (délai de prise en charge, taux de résolution, disponibilité) comparé à un objectif."),
+ ("MTBF / MTRS", "<b>MTBF</b> = temps moyen entre pannes (↑ fiable) · <b>MTRS</b> = temps moyen de rétablissement (↓ rapide)."),
+ ("OLA / UC", "<b>OLA</b> = accord interne entre équipes · <b>UC</b> (underpinning contract) = contrat avec un fournisseur externe ; ils soutiennent le SLA."),
+ ("Priorité", "<b>Impact × urgence</b> ; fixe l'ordre de traitement et les délais cibles."),
+ ("Problem", "<b>Cause</b> (ou cause potentielle) d'un ou plusieurs incidents ; on l'analyse pour éviter la récurrence."),
+ ("RTO / RPO", "<b>RTO</b> = durée max d'interruption acceptée · <b>RPO</b> = perte de données max acceptée (âge de la dernière sauvegarde)."),
+ ("Service Desk", "<b>Point de contact unique</b> entre utilisateurs et IT : enregistre, qualifie, oriente, communique."),
+ ("Service Request", "Demande <b>normale et prévue</b> d'un utilisateur (accès, information, matériel) ; ce n'est pas un incident."),
+ ("SIPOC", "Suppliers · Inputs · Process · Outputs · Customers : vue d'ensemble d'un processus."),
+ ("SLA", "Accord documenté fournisseur ↔ client qui fixe les <b>niveaux de service</b> attendus et leurs indicateurs."),
+ ("Supplier Management", "Maîtriser les fournisseurs : contrats, engagements, suivi de performance, dépendances."),
+]))
+
+
+add("B1", "B · Examen TravelNow corrigé", "Ex.2 — Q1 flux + Q2 étapes attendues", f"""
 <p class="sm muted">Énoncé : application de gestion des commandes · même panne 4 fois dans le mois · rétablie par redémarrage · aucune analyse de cause · aucun Problem Record · un administrateur modifie la config serveur en production · aucun Change Record, autorisation ni test · le service refonctionne.</p>
 <div class="q">Q1. Représenter le flux attendu Incident → Problem → Change <span class="pts">1,5 pt</span></div>
 {FLOW}
@@ -181,7 +364,7 @@ add("B1", "B · Correction de l'examen", "Ex.2 — Q1 flux + Q2 étapes attendue
  ["Vérification après changement", "Seulement « le service fonctionne de nouveau » — non documenté"]], [48, 52])}
 """)
 
-add("B2", "B · Correction de l'examen", "Ex.2 — Q3 risques · Q4 contrôles · Q5 preuves", f"""
+add("B2", "B · Examen TravelNow corrigé", "Ex.2 — Q3 risques · Q4 contrôles · Q5 preuves", f"""
 <div class="q">Q3. Deux risques liés aux insuffisances <span class="pts">1 pt</span></div>
 <div class="ans">{OL(["<b>Réapparition des incidents</b> : sans analyse de cause, la panne peut se reproduire (5e, 6e fois…) avec interruption du service de commandes et impact client.",
  "<b>Changement non maîtrisé en production</b> : modification non autorisée et non testée → nouvelle panne, effets de bord, <b>impossibilité de revenir en arrière</b>, et cause réelle toujours inconnue (on ne sait pas si la modification a corrigé la cause)."])}
@@ -198,7 +381,7 @@ add("B2", "B · Correction de l'examen", "Ex.2 — Q3 risques · Q4 contrôles �
 {KEY("Ajoute toujours : « Ce constat ne peut être retenu qu'après confirmation par des preuves suffisantes (logs, historique des tickets). »")}
 """)
 
-add("B3", "B · Correction de l'examen", "Ex.3 TravelNow — lire les données (brouillon)", f"""
+add("B3", "B · Examen TravelNow corrigé", "Ex.3 TravelNow — lire les données (brouillon)", f"""
 <p class="sm"><b>Objectifs :</b> dispo mensuelle 99,9 % · prise en charge (PEC) critique ≤ 15 min · résolution critique ≤ 2 h · RTO 2 h · RPO 30 min.</p>
 {H("Tableau d'analyse des incidents")}
 {T(["Ticket", "Prio.", "PEC", "Résol.", "Réouv.", "Réaff.", "Verdict"], [
@@ -218,7 +401,7 @@ add("B3", "B · Correction de l'examen", "Ex.3 TravelNow — lire les données (
 {KEY("Les 2 constats les plus solides pour Q3 : (1) incidents critiques / escalade (2) continuité RTO-RPO (chiffres incontestables).")}
 """)
 
-add("B4", "B · Correction de l'examen", "Ex.3 — Q1 pratiques ITIL · Q2 observations", f"""
+add("B4", "B · Examen TravelNow corrigé", "Ex.3 — Q1 pratiques ITIL · Q2 observations", f"""
 <div class="q">Q1. Au moins cinq pratiques ITIL concernées <span class="pts">1,5 pt</span> <span class="sm muted">— cite la pratique + l'élément du cas</span></div>
 {T(["Pratique ITIL", "Élément du cas qui la justifie"], [
  ["<b>Incident Management</b>", "INC301-305 : délais de PEC et de résolution, réouvertures, réaffectations"],
@@ -239,7 +422,7 @@ add("B4", "B · Correction de l'examen", "Ex.3 — Q1 pratiques ITIL · Q2 obser
 <p class="xs muted">Il en faut 4 : donne les 5 (la 5e couvre une éventuelle erreur). Point secondaire possible : INC303 (Haute) sans objectif défini → vérifier le SLA des incidents « Haute ».</p>
 """)
 
-add("B5", "B · Correction de l'examen", "Ex.3 Q3 — extrait de rapport (1/3) cadrage", f"""
+add("B5", "B · Examen TravelNow corrigé", "Ex.3 Q3 — extrait de rapport (1/3) cadrage", f"""
 <p class="sm muted">Q3 <span class="pts">6,5 pts</span> — Choisir 2 observations : <b>(1) Incidents critiques / escalade</b> et <b>(2) Continuité RTO/RPO</b> (preuves chiffrées, aucun lien causal à supposer).</p>
 <div class="box"><div class="bt">Rapport d'audit — Gestion opérationnelle de la plateforme TravelNow (extrait)</div>
 <p><b>1. Mission et objectif.</b> À la demande de la direction, une mission d'audit ciblée a été réalisée sur la plateforme web de TravelNow, qui permet aux clients de rechercher, réserver et payer des billets de transport et qui est considérée comme un <b>service critique</b>. L'objectif est d'<b>évaluer si la gestion opérationnelle du service — incidents, supervision et capacité, changements et continuité — permet de respecter les objectifs de service définis</b> (disponibilité 99,9 %, prise en charge des incidents critiques en 15 min, résolution en 2 h, RTO 2 h, RPO 30 min) et de maîtriser les risques d'interruption.</p>
@@ -257,7 +440,7 @@ add("B5", "B · Correction de l'examen", "Ex.3 Q3 — extrait de rapport (1/3) c
  "Change Record <b>existant</b> avec <b>autorisation tracée</b> dans l'outil ; test de reprise <b>effectivement réalisé</b>."])}
 """)
 
-add("B6", "B · Correction de l'examen", "Ex.3 Q3 — extrait de rapport (2/3) constats", f"""
+add("B6", "B · Examen TravelNow corrigé", "Ex.3 Q3 — extrait de rapport (2/3) constats", f"""
 <div class="box"><div class="bt">Observation retenue n°1 — Prise en charge et escalade des incidents critiques</div>
 <p><b>Critère :</b> un incident critique doit être pris en charge en 15 min maximum et résolu en 2 h maximum ; en cas de dépassement, il doit être escaladé vers le responsable d'astreinte.</p>
 <p><b>Preuves :</b> INC302 : PEC 28 min, résolution 3 h 20, 1 réouverture, 4 réaffectations. INC304 : PEC 32 min, résolution 4 h 00, 1 réouverture, 5 réaffectations. Aucune trace d'escalade dans leur historique. INC301 (10 min / 1 h 35) respecte les objectifs.</p>
@@ -272,7 +455,7 @@ add("B6", "B · Correction de l'examen", "Ex.3 Q3 — extrait de rapport (2/3) c
 <p><b>Recommandation R2 :</b> analyser les causes des écarts (durée de restauration, fréquence des sauvegardes) ; <b>augmenter la fréquence des sauvegardes</b> (≤ 30 min) ou mettre en place une réplication ; mettre à jour les procédures de reprise ; <b>retester</b> selon une périodicité définie et suivre les résultats jusqu'à conformité.</p></div>
 """)
 
-add("B7", "B · Correction de l'examen", "Ex.3 Q3 — extrait de rapport (3/3) actions + conclusion", f"""
+add("B7", "B · Examen TravelNow corrigé", "Ex.3 Q3 — extrait de rapport (3/3) actions + conclusion", f"""
 {H("Actions prioritaires")}
 {T(["Action", "Priorité", "Responsable", "Échéance"], [
  ["Escalade automatique des incidents critiques au-delà de 15 min", "Haute", "Incident Manager / Service Desk Manager", "Court terme (1 mois)"],
@@ -444,6 +627,39 @@ add("C8", "C · Méthode & fiches pratiques", "Fiche : Continuité · Banque ris
 <p class="sm"><b>P</b> : matrice de priorisation, approbation avant changement/accès, tests, rollback, seuils d'alerte, moindre privilège, MFA. <b>D</b> : supervision, alertes de délai SLA, revue des tickets rouverts/réaffectés, rapprochement CMDB ↔ réel, revue des accès, logs. <b>C</b> : escalade, workaround, restauration de sauvegarde, rollback, blocage de compte, plan d'action.</p>
 {H("Banque générique — Preuves")}
 <p class="sm">Tickets + horodatages + historiques · procédures / politiques · SLA · Problem Records + RCA · Change Records / RFC + autorisations + tests + rollback + PIR · CMDB / fiches CI · logs / alertes / tableaux de bord · rapports de disponibilité / capacité · BIA, PCA/PRA, résultats de tests de reprise, journaux de sauvegarde · comptes rendus de revue · entretiens · enquêtes de satisfaction.</p>
+""")
+
+# =================================================================== C9-C10 nouvelles fiches
+add("C9", "C · Méthode & fiches pratiques", "Fiches : Information Security · Supplier Management", f"""
+{PR("INFORMATION SECURITY MANAGEMENT — protéger l'information (confidentialité, intégrité, disponibilité)", [
+ ("Rôle", "Politiques de sécurité, gestion des accès et des identités, <b>moindre privilège</b>, <b>séparation des tâches</b>, journalisation, gestion des vulnérabilités, réponse aux incidents de sécurité."),
+ ("Accès privilégiés", "Comptes administrateur, accès aux bases de production : <b>double validation</b> (manager + propriétaire), durée limitée, comptes nominatifs, traçabilité des actions, <b>revue périodique</b> (ex. trimestrielle)."),
+ ("Auditer", "Validations avant octroi · droits accordés = droits approuvés · comptes orphelins (départs) · comptes génériques · revues d'accès réalisées · journaux des actions privilégiées"),
+ ("Preuves", "Tickets de demande d'accès et leurs approbations · extraction des comptes et droits de l'annuaire / BDD · liste RH des départs · rapports de revue d'accès · journaux"),
+ ("Risques", "Accès non autorisé, fraude, fuite ou altération de données, non-conformité (loi 09-08)"),
+ ("Reco type", "Bloquer l'octroi sans approbations tracées ; revue trimestrielle des privilèges ; processus de départ RH → IT")])}
+{PR("SUPPLIER MANAGEMENT — maîtriser les fournisseurs et leurs engagements", [
+ ("Rôle", "Sélectionner, contractualiser, suivre la performance et la relation avec les fournisseurs ; aligner leurs engagements (contrats de sous-traitance, UC) sur les SLA promis aux clients. Dimension <b>Partners and Suppliers</b>."),
+ ("Auditer", "Contrat existant et à jour · <b>responsabilités définies</b> (RACI) · niveaux de service mesurables (dispo, support, délais) · pénalités · revues de performance · plan de sortie / réversibilité · dépendance à un seul fournisseur"),
+ ("Preuves", "Contrat et SLA fournisseur · rapports de performance · comptes rendus de revues de service · registre des fournisseurs critiques · incidents liés au fournisseur"),
+ ("Risques", "Engagements client non tenus à cause d'un tiers · responsabilités floues lors d'un incident · dépendance (lock-in) · coûts non maîtrisés"),
+ ("Reco type", "Formaliser un SLA fournisseur cohérent avec le SLA client ; revues de service trimestrielles ; plan de réversibilité")])}
+{KEY("Ex.1 Cloud (examen 2026-27) : dimension Partners and Suppliers · preuve = contrat / SLA fournisseur.")}
+""")
+
+add("C10", "C · Méthode & fiches pratiques", "Concevoir un test d'audit (question « proposer un test »)", f"""
+<p class="sm"><b>Structure attendue (5 lignes) :</b> <b>objectif</b> · <b>population</b> et <b>échantillon</b> · <b>procédure</b> (quoi comparer à quoi) · <b>critère</b> de réussite · <b>preuve</b> conservée. Un bon test compare deux sources indépendantes.</p>
+{T(["Objet du test", "Population · échantillon", "Procédure (comparer…)", "Critère"], [
+ ["<b>CMDB / changes</b>", "Changes clôturés 3 mois · 20-25", "Change → CI lié et attributs mis à jour après la date de mise en prod ; CI → production (console, outil de découverte)", "0 écart sur CI critiques ; taux d'écart"],
+ ["<b>Changes</b>", "Changes en production sur la période · 20", "Change Record ↔ autorisation, test, rollback, PIR ; journaux de déploiement ↔ Change Records (changes non enregistrés ?)", "100 % autorisés ; tests et rollback pour les normaux"],
+ ["<b>Accès privilégiés</b>", "Comptes admin actifs · 100 % (souvent peu nombreux)", "Compte ↔ demande approuvée (2 validations) ; comptes ↔ liste RH des départs", "Aucun compte sans approbation ni compte orphelin"],
+ ["<b>Incidents</b>", "Incidents critiques du trimestre · 20", "Horodatages ↔ SLA (PEC, résolution) ; priorité ↔ matrice impact × urgence ; escalade tracée si dépassement", "Taux de respect ; priorités cohérentes"],
+ ["<b>Alertes</b>", "Alertes Warning/Exception du mois · 30", "Alerte ↔ commentaire / action / ticket ; alertes répétées ↔ Problem", "Toute alerte significative a une action tracée"],
+ ["<b>Sauvegardes / PRA</b>", "Journaux de sauvegarde · 1 mois ; dernier test de reprise", "Fréquence ↔ RPO ; durée de restauration testée ↔ RTO ; date du dernier test", "RPO/RTO atteints ; test &lt; 12 mois"],
+ ["<b>Disponibilité</b>", "Rapport mensuel + tickets d'interruption", "Recalculer la dispo à partir des interruptions ; vérifier plages et exclusions", "Écart de calcul expliqué"]], [16, 22, 42, 20])}
+{H("Techniques à nommer")}
+<p class="sm"><b>Inspection</b> de documents · <b>observation</b> · <b>entretien</b> · <b>rapprochement</b> (deux sources) · <b>réexécution</b> (refaire le calcul ou le contrôle) · <b>échantillonnage</b> (aléatoire ou ciblé sur le critique).</p>
+{KEY("Phrase type : « Sélectionner un échantillon de [n] [objets] sur [période] et vérifier, pour chacun, que [attribut] correspond à [source indépendante] ; tout écart sera documenté et quantifié. »")}
 """)
 
 # ------------------------------------------------------------------ D cours
@@ -795,8 +1011,101 @@ add("G3", "G · Questions probables", "Vrai / faux pièges + checklist de derni�
  "<span class='cb'></span> Aucune phrase de jugement sur les personnes."])}</div>
 """)
 
+# =================================================================== V sujet probable version 2
+add("V1", "V · Sujet probable — version 2", "Énoncé — Ex.1 (4 pts) · Ex.2 (6 pts)", f"""
+<p class="xs muted">Sujet d'entraînement généré à partir du moule de la prof (A3) : mêmes structure, barème et pièges, autres variantes. 2 h, sans documents : fais-le chronométré avant de lire V3-V5.</p>
+<div class="box"><div class="bt">Exercice 1 (4 points)</div>
+{OL(["Une application bancaire mobile est disponible 99,99 % du temps et très rapide, mais elle ne permet pas les virements internationaux que les clients réclament. Identifier la composante concernée entre Utility et Warranty et justifier. (1 pt)",
+ "La DSI veut remplacer entièrement son outil de gestion des tickets, alors que la base de connaissances et le portail utilisateurs sont très appréciés. Identifier le principe directeur à appliquer et expliquer. (1 pt)",
+ "Le Service Desk et l'équipe infrastructure travaillent séparément : les informations sur les incidents en cours ne sont pas partagées et les utilisateurs ne sont pas informés. Identifier un principe directeur et une dimension concernés. Justifier. (1 pt)",
+ "Les serveurs d'une application critique arrivent en fin de support constructeur et aucune supervision n'est en place. Identifier la dimension principalement concernée et citer une preuve que l'auditeur pourrait examiner. (1 pt)"])}</div>
+<div class="box"><div class="bt">Exercice 2 (6 points)</div>
+<p class="sm">Une entreprise utilise une application critique de paie. Procédure interne : <b>tout changement normal doit être autorisé par le CAB, testé et disposer d'un plan de retour arrière ; tout changement urgent doit être enregistré dans les 24 h</b>.</p>
+{T(["Change", "Type", "Autorisation", "Test", "Rollback", "CI lié", "Remarque"], [
+ ["CHG201", "Normal", "CAB", "Oui", "Oui", "Oui", "—"],
+ ["CHG202", "Normal", "CAB", "Non documenté", "Oui", "Non", "—"],
+ ["CHG203", "Urgent", "E-mail du DSI après mise en prod", "Non", "Non", "Non", "Enregistré 6 jours après la mise en production"],
+ ["CHG204", "Standard", "Préautorisé", "—", "Oui", "Oui", "Redémarrage planifié hebdomadaire"],
+ ["CHG205", "Normal", "CAB", "Oui", "Non", "Oui", "INC910 (paie bloquée) ouvert le lendemain"]], [10, 10, 22, 12, 10, 8, 28])}
+<p class="sm"><b>Information recueillie :</b> le responsable des changements indique que les changements urgents « sont validés oralement par le DSI et enregistrés quand l'équipe a le temps ».</p>
+{OL(["Identifier quatre observations ou points d'attention. (2 pts)",
+ "Choisir deux observations : risque associé, contrôle attendu, preuve complémentaire. (2 pts)",
+ "Formuler un constat d'audit uniquement pour un élément dont les preuves permettent de confirmer un écart. (1 pt)",
+ "Proposer un test d'audit permettant de vérifier que tous les changements mis en production sont enregistrés et autorisés. (1 pt)"])}</div>
+""")
+
+add("V2", "V · Sujet probable — version 2", "Énoncé — Ex.3 étude de cas LogiTrans (10 pts)", f"""
+<p class="sm"><b>Contexte :</b> LogiTrans exploite une plateforme de suivi des livraisons utilisée par ses chauffeurs et ses clients professionnels ; elle est considérée comme un <b>service critique</b>.</p>
+<p class="sm"><b>Exigences et règles internes :</b> prise en charge des incidents critiques : <b>15 min</b> maximum · résolution des incidents critiques : <b>2 h</b> maximum · disponibilité mensuelle : <b>99,9 %</b> · <b>RTO 2 h, RPO 1 h</b> · tout changement en production doit être <b>testé</b> et disposer d'un <b>plan de retour arrière</b>.</p>
+<p class="sm"><b>Incidents examinés :</b></p>
+{T(["Ticket", "Priorité", "Prise en charge", "Résolution", "Réouvertures", "Réaffectations"], [
+ ["INC801", "Critique", "12 min", "1 h 40", "0", "1"], ["INC802", "Critique", "35 min", "3 h 10", "1", "5"], ["INC803", "Haute", "25 min", "3 h 00", "0", "2"],
+ ["INC804", "Critique", "14 min", "2 h 25", "0", "3"], ["INC805", "Moyenne", "40 min", "6 h 00", "1", "2"]])}
+<p class="sm"><b>Changement :</b> CHG310 (modification de la configuration du serveur de cartographie) : Change Record présent, autorisé, tests réalisés, <b>aucun plan de retour arrière</b> ; mis en production un vendredi à 19 h. INC802 est survenu le samedi matin.</p>
+<p class="sm"><b>Continuité :</b> lors du dernier test de reprise, le service a été rétabli en <b>2 h 40</b> ; les données restaurées dataient de <b>45 min</b> avant l'arrêt simulé.</p>
+<p class="sm"><b>Monitoring et disponibilité :</b> des alertes « disque du serveur de base de données &gt; 90 % » ont été émises pendant 4 jours et acquittées sans commentaire ; un Problem a été ouvert mais est « en attente » depuis 3 semaines ; une interruption de <b>50 min</b> est survenue un lundi matin, au moment du départ des tournées ; la disponibilité mensuelle calculée est de <b>99,93 %</b>.</p>
+<div class="box"><div class="bt">Travail demandé</div>
+{OL(["Identifier au moins six pratiques ITIL concernées par cette situation. (1,5 pt)",
+ "Identifier cinq observations ou points d'attention pertinents. Attention : une observation ne constitue pas automatiquement un constat d'audit. (2,5 pts)",
+ "Choisir deux observations et rédiger un extrait structuré de rapport d'audit : mission et objectif · périmètre · pour chaque observation : critère, preuve, constat pouvant être confirmé, risque, recommandation · actions prioritaires · conclusion générale. (6 pts)"])}</div>
+{KEY("Pièges plantés (à repérer avant de lire le corrigé) : 1 délai OK sur 2 · une valeur de continuité conforme · un Problem qui existe · un incident « Moyenne » · un « le samedi » · une dispo ≥ 99,9 % douteuse.")}
+""")
+
+add("V3", "V · Sujet probable — version 2", "Corrigé — Ex.1 · Ex.2", f"""
+{T(["Ex.1", "Réponse et justification"], [
+ ["1", "<b>Utility</b> : le service fonctionne bien (warranty : disponibilité, performance) mais ne fait pas ce dont les clients ont besoin (fit for purpose)."],
+ ["2", "<b>Start where you are</b> : analyser l'existant, conserver ce qui fonctionne (base de connaissances, portail) au lieu de tout remplacer ; ne changer que ce qui ne crée pas de valeur."],
+ ["3", "<b>Collaborate and promote visibility</b> (partager l'information, impliquer, informer les utilisateurs) ; dimension <b>Organizations and People</b> (communication, rôles, culture de silos) — ou Value Streams and Processes (coordination entre équipes)."],
+ ["4", "<b>Information and Technology</b> (infrastructure obsolète, absence d'outil de supervision). Preuve : inventaire / CMDB avec dates de fin de support, contrats de maintenance, configuration de l'outil de supervision (ou son absence)."]], [6, 94])}
+<div class="q">Ex.2 — Q1 observations</div>
+{OL(["<b>CHG203</b> (urgent) : enregistré 6 jours après la mise en production (règle : 24 h), autorisation a posteriori par e-mail, ni test, ni rollback, ni CI lié — l'entretien confirme une pratique habituelle.",
+ "<b>CHG205</b> : changement normal sans plan de retour arrière (règle non respectée) ; INC910 le lendemain → lien <b>à investiguer</b>.",
+ "<b>CHG202</b> : test « non documenté » et aucun CI lié → absence de preuve du test : <b>à vérifier</b> ; traçabilité CI incomplète.",
+ "<b>Points conformes</b> : CHG201 complet ; CHG204 standard préautorisé (pas de CAB requis) → ne pas le citer comme écart."])}
+<div class="q">Q2 · Q3 · Q4</div>
+<p class="sm"><b>CHG203 —</b> risque : changement non maîtrisé sur la paie (erreurs de paie, impossibilité de revenir en arrière, pas de traçabilité) ; contrôle : procédure d'emergency change (validation par un ECAB ou une personne désignée, enregistrement ≤ 24 h, revue a posteriori) ; preuve : e-mail du DSI, journaux de déploiement, historique du Change Record. <b>CHG205 —</b> risque : incident sans retour arrière possible, arrêt de la paie ; contrôle : rollback obligatoire avant autorisation CAB (checklist) ; preuve : ticket INC910 et son analyse, journaux, PV du CAB.</p>
+<div class="box"><b>Constat (confirmé) :</b> <u>Le changement urgent CHG203 a été enregistré six jours après sa mise en production, au lieu de 24 heures selon la procédure interne, et ne comporte ni test, ni plan de retour arrière, ni lien avec un CI ; l'entretien avec le responsable des changements confirme que les changements urgents sont enregistrés a posteriori sans délai défini.</u></div>
+<p class="sm"><b>Test :</b> extraire des <b>journaux de déploiement</b> (outil de mise en production / serveurs) tous les déploiements du trimestre, puis rapprocher chaque déploiement d'un Change Record autorisé (date d'autorisation antérieure à la mise en production, sauf urgence enregistrée ≤ 24 h) ; inversement, vérifier que chaque change clôturé correspond à un déploiement. Critère : 100 % des déploiements rattachés à un change autorisé ; écarts quantifiés.</p>
+""")
+
+add("V4", "V · Sujet probable — version 2", "Corrigé — Ex.3 lecture · Q1 pratiques · Q2 observations", f"""
+{T(["Donnée", "Analyse", "Statut"], [
+ ["INC801", "12 min / 1 h 40 ≤ 15 min / 2 h", "Conforme"],
+ ["INC802", "35 min (+20) / 3 h 10 (+1 h 10) ; 1 réouverture, 5 réaffectations", "<b>Écart</b> double"],
+ ["INC804", "PEC 14 min OK · résolution 2 h 25 (+25 min)", "<b>Écart</b> résolution seule"],
+ ["INC803 / 805", "Haute / Moyenne : aucun objectif défini", "À vérifier"],
+ ["CHG310", "Autorisé, testé, <b>sans rollback</b> (règle) ; vendredi 19 h ; INC802 le samedi", "<b>Écart</b> confirmé ; lien à investiguer"],
+ ["Continuité", "2 h 40 &gt; RTO 2 h (+40 min) · 45 min ≤ RPO 1 h", "RTO <b>KO</b> · RPO <b>OK</b>"],
+ ["Alertes disque", "&gt; 90 % pendant 4 jours, acquittées sans commentaire", "Écart de traçabilité"],
+ ["Problem", "Ouvert (bien) mais « en attente » depuis 3 semaines", "Suivi insuffisant"],
+ ["Dispo", "50 min ⇒ ≈ 99,88 % en 24/7 ; 99,9 % tolère 43,2 min ; annoncé 99,93 %", "Calcul <b>à vérifier</b>"]], [16, 58, 26])}
+<p class="sm"><b>Q1 · pratiques (≥ 6) :</b> Incident Management · Service Desk · Service Level Management · Change Enablement · Service Continuity Management · Monitoring and Event Management · Problem Management · Capacity and Performance Management · Availability Management.</p>
+<div class="q">Q2 · cinq observations</div>
+{OL(["<b>Incidents critiques</b> : 2 sur 3 dépassent au moins un délai (INC802 les deux ; INC804 la résolution) ; INC802 rouvert et réaffecté 5 fois.",
+ "<b>Change sans retour arrière</b> : CHG310 mis en production sans plan de rollback, contrairement à la règle ; INC802 le lendemain (lien à investiguer).",
+ "<b>RTO non atteint</b> lors du dernier test (2 h 40 pour 2 h) ; le RPO est respecté (45 min pour 1 h).",
+ "<b>Alertes disque acquittées sans commentaire</b> et Problem en attente depuis 3 semaines → risque de saturation non traité.",
+ "<b>Interruption de 50 min</b> au départ des tournées et disponibilité annoncée (99,93 %) incohérente avec un calcul 24/7 (≈ 99,88 %) → méthode à vérifier ; impact métier élevé."])}
+{KEY("Variante clé : ici le RPO est CONFORME et un Problem EXISTE — le citer, c'est montrer que tu lis vraiment les données.")}
+""")
+
+add("V5", "V · Sujet probable — version 2", "Corrigé — Ex.3 Q3 rapport (condensé)", f"""
+<p class="sm"><b>Mission et objectif :</b> évaluer si la gestion des incidents, des changements, de la continuité et de la supervision de la plateforme critique de suivi des livraisons de LogiTrans permet de respecter les exigences internes (15 min / 2 h / 99,9 % / RTO 2 h – RPO 1 h / test et rollback obligatoires). <b>Périmètre :</b> INC801-805, CHG310, dernier test de reprise, alertes et Problem associés, rapport de disponibilité.</p>
+<div class="box"><div class="bt">Observation 1 — Changement sans plan de retour arrière</div>
+<p class="sm"><b>Critère :</b> tout changement en production doit être testé et disposer d'un plan de retour arrière. <b>Preuve :</b> Change Record CHG310 (autorisé, testé, rollback absent), mise en production vendredi 19 h. <b>Constat :</b> <u>Le changement CHG310 a été mis en production sans plan de retour arrière, contrairement à la règle interne.</u> (Le lien avec INC802 survenu le lendemain reste à investiguer.) <b>Risques :</b> incident prolongé sans possibilité de revenir à l'état stable ; indisponibilité du suivi des livraisons. <b>R1 :</b> rendre le plan de rollback <b>bloquant</b> pour l'autorisation CAB ; éviter les mises en production en fin de semaine sans astreinte ; analyser le lien CHG310 / INC802.</p></div>
+<div class="box"><div class="bt">Observation 2 — Objectif de reprise non atteint</div>
+<p class="sm"><b>Critère :</b> RTO 2 h, RPO 1 h. <b>Preuve :</b> rapport du dernier test de reprise : rétablissement en 2 h 40, données de 45 min avant l'arrêt. <b>Constat :</b> <u>Le dernier test de reprise n'a pas permis de respecter le RTO (2 h 40 au lieu de 2 h, soit 40 min de dépassement) ; le RPO a en revanche été respecté (45 min pour 1 h).</u> <b>Risques :</b> interruption prolongée après sinistre, tournées bloquées, pénalités clients. <b>R2 :</b> analyser les étapes de restauration les plus longues, automatiser la reprise, retester à une date fixée et suivre jusqu'à conformité.</p></div>
+{T(["Action prioritaire", "Priorité", "Responsable", "Échéance"], [
+ ["Rollback bloquant pour l'autorisation des changements", "Haute", "Change Manager / CAB", "≤ 1 mois"],
+ ["Réduire le temps de reprise, nouveau test", "Haute", "Responsable continuité", "≤ 3 mois"],
+ ["Escalade et règles d'affectation des incidents critiques", "Haute", "Incident Manager", "≤ 1 mois"],
+ ["Traitement tracé des alertes ; débloquer le Problem disque", "Haute", "Supervision / Problem Manager", "Immédiat"]], [48, 12, 24, 16])}
+<p class="sm"><b>Conclusion :</b> LogiTrans dispose d'un cadre (exigences, Change Records autorisés et testés, test de reprise réalisé, Problem ouvert), mais la maîtrise reste <b>partielle</b> pour un service critique : changement sans retour arrière, RTO non atteint, incidents critiques hors délais. Les actions prioritaires et un suivi formalisé sont nécessaires ; la cohérence du calcul de disponibilité et le lien CHG310 / INC802 doivent être vérifiés.</p>
+""")
+
 # ============================================================ index (keyword → codes)
 INDEX = [
+ ("Définitions / lexique", "L1-L3"), ("Glossaire", "L1-L3"),
  ("Analyse de cause (RCA)", "C4 B1"), ("Assurance raisonnable", "D1"), ("AssurPlus", "A1 D6"), ("Autorisation (change)", "C5 B4"),
  ("Availability Management", "C7"), ("BIA", "C8"), ("BPMN", "D7"), ("Calcul disponibilité", "D6 B3"),
  ("Capacity & Performance", "C7 F3"), ("Chaîne de raisonnement", "C1"), ("Change Enablement", "C5 B1"), ("Checklist copie", "G3"),
@@ -812,114 +1121,13 @@ INDEX = [
  ("Service Desk", "C3"), ("Service Level (SLA)", "C6"), ("Service Request", "C4 E2"), ("SIPOC", "D7 E3"),
  ("SVC (6 activités)", "D5"), ("SVS", "D5"), ("Temps (gestion)", "A1"), ("Ticket (rédiger)", "E2"),
  ("Tickets 20 (UCI)", "E4"), ("Types d'audit", "D1"), ("Types de changes", "C5 F4"), ("Types de constatations", "C1"),
- ("Utility / Warranty", "D3"), ("Vrai / faux", "G3"), ("Workaround", "C4 B2"),
+ ("Utility / Warranty", "D3 X1 M1"), ("Vrai / faux", "G3"), ("Workaround", "C4 B2"),
+ ("Examen final 2026-27", "X1-X7"), ("NeoMarket", "X4-X7"), ("Moule de la prof", "A2 A3"), ("Sujet probable v2", "V1-V5"),
+ ("Accès privilégié", "C9 X7 C10"), ("Double validation", "C9 X7"), ("Information Security", "C9"), ("Supplier Management", "C9 X1"),
+ ("Fournisseur Cloud", "X1 C9"), ("Test d'audit (concevoir)", "C10 X3"), ("Fiabilité CMDB", "X3 C10"), ("Observation vs constat", "X5 A3"),
+ ("Décodeur situation → concept", "M1"), ("Mémo par cœur", "M2"), ("Matrice de priorité", "M2 X2"), ("Mnémotechniques", "M2"),
+ ("Optimize and automate", "X1 M1"), ("Start where you are", "M1 V3"), ("Engage", "X1 M1"), ("LogiTrans", "V2 V4 V5"),
+ ("Changes (tableau)", "V1 V3"), ("Emergency change tardif", "V3"), ("RTO KO / RPO OK", "V4 V5"), ("Disponibilité piège", "A3 X4 V4"),
 ]
 
-
-# ============================================================ assemble
-def build():
-    panels = []
-    # cover
-    cover = f"""
-<div style="position:absolute;inset:0;padding:12mm 11mm;display:flex;flex-direction:column">
-<div style="display:flex;justify-content:space-between;font-size:7pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase">
-<span>Document autorisé · Examen final</span><span>2026 – 2027</span></div>
-<div style="margin-top:20mm;border-top:3pt solid #000;padding-top:4mm;font-size:9pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase">Module</div>
-<div style="font-size:46pt;font-weight:900;line-height:.92;letter-spacing:-.045em;margin-top:2mm">AUDIT<br>DES SI</div>
-<div style="display:inline-block;align-self:flex-start;font-size:40pt;font-weight:900;line-height:1;letter-spacing:-.03em;margin-top:3mm;background:#000;color:#fff;padding:1mm 4mm 2mm">ITIL</div>
-<div style="font-size:11pt;font-weight:600;margin-top:6mm;line-height:1.35">Aide-mémoire de l'examen · correction · méthode · études de cas</div>
-<div style="margin-top:8mm;display:grid;grid-template-columns:1fr 1fr;gap:2mm;font-size:8pt">
-<div style="border:1.2pt solid #000;padding:2mm"><b>5e année SDDI</b><br>Pr. Soukaïna MERZOUK</div>
-<div style="border:1.2pt solid #000;padding:2mm"><b>Durée 2 h</b><br>Ex.1 : 5 · Ex.2 : 5 · Ex.3 : 10</div></div>
-<div style="margin-top:auto;background:#000;color:#fff;padding:3mm 3.5mm;font-size:8.2pt;line-height:1.45">
-<b style="font-size:9pt">MODE D'EMPLOI EN EXAMEN</b><br>
-(1) Lis la question → (2) cherche le mot-clé dans l'<b>INDEX (page 3)</b> ou le <b>SOMMAIRE (page 2)</b> → (3) va au <b>code</b> en haut à droite de la page (ex. <b>B6</b>) → (4) adapte la réponse aux chiffres de ton énoncé.</div>
-<div style="margin-top:3mm;font-size:7.5pt;line-height:1.4"><b>A</b> Stratégie · <b>B</b> Correction de l'examen · <b>C</b> Méthode & fiches pratiques · <b>D</b> Cours condensé · <b>E</b> Corrigés des TD · <b>F</b> Études de cas probables · <b>G</b> Questions probables</div>
-</div>"""
-    panels.append(("", cover, True))
-    panels.append(("TOC", None, False))
-    panels.append(("IDX", None, False))
-    body_start = len(panels) + 1
-    for code, group, title, html in P:
-        panels.append((code, (group, title, html), False))
-    if len(panels) % 2:
-        notes = ('<div class="in" style="top:17.5mm">' + "".join('<div style="border-bottom:.4pt solid #999;height:7mm"></div>' for _ in range(24)) + "</div>")
-        panels.append(("NOTES", notes, False))
-    pageof = {}
-    for i, (code, _, _) in enumerate(panels):
-        if code and code not in ("TOC", "IDX", "NOTES"):
-            pageof[code] = i + 1
-
-    def toc_html():
-        out, last = [], None
-        for code, group, title, _ in P:
-            if group != last:
-                out.append(f'<span class="grp">{group}</span>')
-                last = group
-            out.append(f'<a href="#{code}"><span class="c">{code}</span><span>{title}</span><span class="n">{pageof[code]}</span></a>')
-        return f'<div class="toc">{"".join(out)}</div>'
-
-    def idx_html():
-        items, letter = [], None
-        for k, v in sorted(INDEX, key=lambda x: x[0].lower().replace("é", "e")):
-            L = k[0].upper()
-            if L != letter:
-                items.append(f'<div class="L"><span>{L}</span><span></span></div>')
-                letter = L
-            items.append(f"<div><span>{k}</span><b>{v}</b></div>")
-        return '<div class="idx">' + "".join(items) + "</div>"
-
-    html_panels = []
-    for i, (code, content, bare) in enumerate(panels):
-        n = i + 1
-        if bare:
-            html_panels.append(f'<div class="p">{content}</div>')
-            continue
-        if code == "TOC":
-            inner, title, tab = toc_html(), "Sommaire", "§"
-        elif code == "IDX":
-            inner, title, tab = '<p class="sm" style="margin-bottom:1.6mm">Mot-clé → <b>code de page</b> (en haut à droite de chaque page).</p>' + idx_html(), "Index rapide par mot-clé", "A–Z"
-        elif code == "NOTES":
-            html_panels.append(f'<div class="p"><div class="ptitle">Notes</div><div class="tab">N</div>{content}'
-                               f'<div class="foot"><span>Audit des SI — ITIL · aide-mémoire</span><b>{n}</b></div></div>')
-            continue
-        else:
-            group, title, inner = content
-            tab = code
-            title = f'<small>{group.split("·")[0].strip()}</small>{title}'
-        html_panels.append(
-            f'<div class="p" id="{code}"><div class="ptitle">{title}</div><div class="tab">{tab}</div>'
-            f'<div class="in">{inner}</div><div class="foot"><span>Audit des SI — ITIL · aide-mémoire examen</span><b>{n}</b></div></div>')
-    sheets = "".join(f'<section class="sheet">{html_panels[k]}{html_panels[k + 1]}</section>' for k in range(0, len(html_panels), 2))
-    doc = ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Audit des SI — ITIL · aide-mémoire</title>'
-           
-           f'<style>{CSS}</style></head><body>{sheets}</body></html>')
-    out = HERE / "itil.html"
-    out.write_text(doc, encoding="utf-8")
-    return out, len(panels)
-
-
-def render(src, shots=None):
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as pw:
-        b = pw.chromium.launch(channel="msedge")
-        pg = b.new_page(viewport={"width": 1123, "height": 794})
-        pg.goto(src.as_uri(), wait_until="networkidle")
-        pg.evaluate("document.fonts.ready")
-        over = pg.evaluate("""() => [...document.querySelectorAll('.p')].map((p,i)=>{const c=p.querySelector('.in');
-          return c && c.scrollHeight>c.clientHeight+1 ? (p.id||('#'+(i+1)))+': +'+(c.scrollHeight-c.clientHeight)+'px' : null}).filter(Boolean)""")
-        print("débordements :", over or "aucun")
-        if shots:
-            for i, el in enumerate(pg.query_selector_all(".sheet")):
-                el.screenshot(path=f"{shots}/s{i + 1:02d}.png")
-        pg.pdf(path=str(OUT), width="297mm", height="210mm", print_background=True, prefer_css_page_size=True,
-               margin=dict(top="0", bottom="0", left="0", right="0"), tagged=True)
-        b.close()
-    print("PDF :", OUT)
-
-
-if __name__ == "__main__":
-    import sys
-    s, n = build()
-    print(n, "pages A5 →", (n + 1) // 2, "feuilles A4")
-    render(s, sys.argv[1] if len(sys.argv) > 1 else None)
+DOC.index = INDEX
