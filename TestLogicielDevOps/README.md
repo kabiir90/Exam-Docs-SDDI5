@@ -15,4 +15,5 @@ Prof : **Pr Khalid El Fahssi**. L'examen est **théorique** ; la pratique (JUnit
 Aide-mémoire : `docs/tld.py` → `py make_pdf.py tld` → `pdf/TLD_Test_Logiciel_DevOps_Aide_Examen.pdf`
 (stratégie, cours expliqué pas à pas, DevOps, TD corrigés, étude de cas « train », lexique, examen probable corrigé).
 
-Aucun ancien examen fourni pour l'instant : en ajouter dans `Examens/` puis mettre à jour la partie A et V.
+Examen réel 2026-27 « Qualité logiciel et WorkFlow » (Pr Marah, même contenu : ISO 25010 + cas de test de connexion) :
+photo dans `Examens/`, corrigé dans la partie **R** (R1–R4) de `docs/tld.py`.

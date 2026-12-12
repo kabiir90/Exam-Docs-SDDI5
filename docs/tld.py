@@ -4,8 +4,9 @@
 Sources : supports du prof dans TestLogicielDevOps/ (cours1testlogiciel, cours pqp, cours 1 devops,
 TD1, TD PQP et plan de test « MediShop », étude de cas « réservation de train » + solution,
 TP JUnit / Selenium, TD3 mini-projet, TP CI/CD GitLab full stack). Parties P (TP corrigés) et
-K (3 études de cas d'application rédigées sur le modèle du prof). Aucun ancien examen fourni : la stratégie et le
-sujet probable sont déduits des supports. La pratique (JUnit, Selenium, CI/CD) est évaluée par le
+K (3 études de cas d'application rédigées sur le modèle du prof). Partie R : sujet réel 2026-27
+« Qualité logiciel et WorkFlow » (Pr Marah, autre intitulé, même contenu) corrigé, photo dans
+TestLogicielDevOps/Examens/. La stratégie et le sujet probable sont déduits des supports. La pratique (JUnit, Selenium, CI/CD) est évaluée par le
 projet / rapport ; l'examen visé ici est THÉORIQUE.
 """
 from pdfgen import BOX, COVER, Doc, GLOSS, H, KEY, OL, T, UL
@@ -21,8 +22,8 @@ DOC = Doc(
         subtitle="Stratégie du prof · cours expliqué pas à pas · TD et TP corrigés · 4 études de cas d'application corrigées · examen probable corrigé",
         boxes=("<b>5e année SDDI · parcours GL</b><br>Pr. Khalid EL FAHSSI", "<b>Sam. 19/12/2026 · 19h – 21h</b><br>Théorie à l'examen · pratique = projet + rapport"),
         howto_title="MODE D'EMPLOI (RÉVISION)",
-        howto="(1) Lis la stratégie <b>A</b> → (2) apprends le cours expliqué <b>E</b> (test) et <b>D</b> (DevOps) avec le lexique <b>L</b> → (3) refais les TD <b>X</b> et TP <b>P</b> sans regarder → (4) refais les études de cas <b>C</b> et <b>K</b> (scénarios, valeurs limites !) → (5) fais l'examen probable <b>V</b> en 2 h puis corrige-toi → (6) la veille : mémo <b>M</b>.",
-        legend="<b>A</b> Stratégie · <b>E</b> Test logiciel expliqué · <b>D</b> DevOps expliqué · <b>X</b> TD corrigés · <b>P</b> TP corrigés · <b>C</b> Étude de cas du prof · <b>K</b> Études de cas d'application · <b>L</b> Lexique · <b>V</b> Examen probable + corrigé · <b>M</b> Mémo",
+        howto="(1) Lis la stratégie <b>A</b> → (2) apprends le cours expliqué <b>E</b> (test) et <b>D</b> (DevOps) avec le lexique <b>L</b> → (3) refais les TD <b>X</b> et TP <b>P</b> sans regarder → (4) refais les études de cas <b>C</b> et <b>K</b> (scénarios, valeurs limites !) → (5) fais le sujet réel <b>R</b> puis l'examen probable <b>V</b> en 2 h puis corrige-toi → (6) la veille : mémo <b>M</b>.",
+        legend="<b>A</b> Stratégie · <b>E</b> Test logiciel expliqué · <b>D</b> DevOps expliqué · <b>X</b> TD corrigés · <b>P</b> TP corrigés · <b>C</b> Étude de cas du prof · <b>K</b> Études de cas d'application · <b>R</b> Examen réel 2026-27 corrigé · <b>L</b> Lexique · <b>V</b> Examen probable + corrigé · <b>M</b> Mémo",
     ),
     extra_css="""
 svg.dg{display:block;width:100%;height:auto;margin:.4mm 0 1.4mm}
@@ -930,6 +931,75 @@ add("K8", K, "Cas 3 « BiblioNet » — scénarios, intégration, régression", 
  "La distinction <b>unitaire</b> (méthode) / <b>intégration</b> (modules) / <b>interface</b> (parcours)."])}
 """)
 
+# =================================================================== R examen réel « Qualité logiciel et WorkFlow »
+R = "R · Examen réel 2026-27 « Qualité logiciel » corrigé"
+
+add("R1", R, "Le sujet réel (Pr Marah, S1 2026-27) · lecture · méthode", f"""
+<p class="sm">Sujet photographié par un camarade : <b>« Qualité logiciel et WorkFlow »</b>, SDDI5, examen 1er semestre 2026-27, 2 h, documents non autorisés, Pr <b>MARAH</b>, 1 page. Le prof et l'intitulé diffèrent de notre module (Pr El Fahssi), mais le contenu est <b>exactement</b> le nôtre : qualité + cas de test. Photo : <i>TestLogicielDevOps/Examens/</i>.</p>
+{H("Partie I — qualité logicielle")}
+<div class="box">Une société de services informatiques développe un logiciel de gestion de production. Après sa mise en place, les utilisateurs rencontrent les problèmes suivants :
+{OL(["L'application est très lente lorsqu'il y a 200 utilisateurs connectés.", "Certaines fonctionnalités ne fonctionnent pas correctement.", "Le code contient beaucoup de variables non utilisées.", "Chaque modification provoque parfois des erreurs dans d'autres fonctionnalités."])}
+<b>A.</b> Identifier les problèmes de qualité. <b>B.</b> Associer chaque problème à une caractéristique de qualité logicielle. <b>C.</b> Proposer une solution pour chaque problème.</div>
+{H("Partie II — cas de test")}
+<div class="box">On développe une application de connexion avec : e-mail, mot de passe, bouton Connexion. Proposer des cas de test pour chaque situation :
+{OL(["E-mail valide et mot de passe correct.", "E-mail invalide.", "Mot de passe incorrect.", "Champs vides.", "E-mail inexistant.", "Tentatives de connexion répétées."])}</div>
+{H("Ce que ce sujet nous apprend")}
+{UL(["<b>Court et appliqué</b> : 2 exercices, pas de QCM. Chaque réponse doit être <b>structurée en tableau</b>.",
+ "Partie I = le modèle <b>ISO 25010</b> (caractéristiques de qualité) → page R2. Toujours <b>problème → caractéristique (+ sous-caractéristique) → solution</b>.",
+ "Partie II = exactement l'exercice de connexion du cours (CT1 à CT6) et du TP Selenium (P3) : tableau à 7 colonnes, <b>plusieurs cas par situation</b>."])}
+{KEY("Barème non indiqué : compter ≈ 10 pts par partie. Ne jamais répondre en une ligne : définir la caractéristique, puis justifier avec le symptôme de l'énoncé.")}
+""")
+
+add("R2", R, "Les caractéristiques de qualité logicielle (ISO 25010)", f"""
+{CLAIR("La <b>qualité logicielle</b> est l'aptitude d'un logiciel à satisfaire les besoins exprimés et implicites. La norme <b>ISO/IEC 25010</b> (qui remplace l'ISO 9126) la découpe en <b>8 caractéristiques</b>, chacune avec des sous-caractéristiques mesurables.")}
+{T(["Caractéristique", "Définition simple", "Sous-caractéristiques", "Symptôme typique"], [
+ ["<b>Adéquation fonctionnelle</b>", "Le logiciel fait <b>ce qui est demandé</b>, correctement", "Complétude, <b>exactitude</b>, pertinence", "Une fonction donne un mauvais résultat"],
+ ["<b>Efficacité de performance</b> (rendement)", "Temps de réponse et ressources <b>raisonnables</b> sous la charge prévue", "Comportement temporel, utilisation des ressources, <b>capacité</b>", "Lent avec 200 utilisateurs"],
+ ["<b>Compatibilité</b>", "Fonctionne avec d'autres systèmes", "Coexistence, <b>interopérabilité</b>", "Échange impossible avec l'ERP"],
+ ["<b>Utilisabilité</b>", "Facile à apprendre et à utiliser", "Apprentissage, ergonomie, protection contre les erreurs, accessibilité", "Les utilisateurs se trompent de bouton"],
+ ["<b>Fiabilité</b>", "Fonctionne <b>sans panne</b> dans le temps", "Maturité, <b>disponibilité</b>, tolérance aux pannes, récupérabilité", "Plantages fréquents"],
+ ["<b>Sécurité</b>", "Protège les données et les accès", "Confidentialité, intégrité, non-répudiation, <b>authentification</b>, traçabilité", "Attaque par force brute"],
+ ["<b>Maintenabilité</b>", "Facile à <b>comprendre, modifier et tester</b>", "<b>Modularité</b>, réutilisabilité, <b>analysabilité</b>, <b>modifiabilité</b>, <b>testabilité</b>", "Code mort ; une modification casse ailleurs"],
+ ["<b>Portabilité</b>", "Facile à installer sur un autre environnement", "Adaptabilité, installabilité, remplaçabilité", "Ne tourne que sur un serveur précis"]], [20, 28, 30, 22], cls="t ct")}
+{T(["Terme lié", "Définition"], [
+ ["<b>Qualité externe</b>", "Vue par l'utilisateur à l'exécution (performance, fiabilité) → tests dynamiques"],
+ ["<b>Qualité interne</b>", "Vue dans le code (lisibilité, code mort, couplage) → analyse statique, revue de code"],
+ ["<b>Assurance qualité</b>", "Actions <b>préventives</b> sur le processus (PQP, normes de codage, revues)"],
+ ["<b>Contrôle qualité</b>", "Vérifications <b>sur le produit</b> (tests, inspections)"],
+ ["<b>Workflow</b> (flux de travail)", "Enchaînement automatisé des étapes et validations (ex. revue → tests CI → fusion → déploiement)"]], [24, 76])}
+{KEY("Phrase type : « Ce problème relève de la [caractéristique] (sous-caractéristique : [x]) car [symptôme de l'énoncé]. Solution : [action] vérifiée par [type de test]. »")}
+""")
+
+add("R3", R, "Corrigé Partie I — problèmes, caractéristiques, solutions", f"""
+{Q("A", "Identifier les problèmes de qualité")}
+{A("<p>(1) <b>Problème de performance</b> : temps de réponse dégradé sous une charge de 200 utilisateurs (montée en charge non maîtrisée). (2) <b>Problème de correction fonctionnelle</b> : des fonctions ne respectent pas leur spécification (défauts / défaillances). (3) <b>Problème de qualité du code</b> : code mort (variables déclarées jamais utilisées), signe d'un code peu soigné et difficile à lire. (4) <b>Problème de régression</b> : un changement casse d'autres fonctionnalités → fort <b>couplage</b> et absence de tests de non-régression.</p>")}
+{Q("B + C", "Caractéristique associée et solution (réponse en tableau)")}
+{T(["Problème", "Caractéristique (ISO 25010)", "Justification", "Solutions proposées"], [
+ ["1. Lent à 200 utilisateurs", "<b>Efficacité de performance</b> (comportement temporel, capacité)", "Le temps de réponse dépend de la charge : la capacité prévue n'est pas tenue", "Tests de <b>charge et de montée en charge</b> (JMeter) pour trouver le goulot · optimiser les requêtes (index, pas de requête par ligne) · cache · pool de connexions · ajouter des serveurs (scalabilité) · fixer un objectif mesurable (ex. &lt; 2 s à 200 utilisateurs)"],
+ ["2. Fonctionnalités incorrectes", "<b>Adéquation fonctionnelle</b> (exactitude / correction)", "Le résultat produit n'est pas celui de la spécification", "Revoir les <b>exigences</b> avec les utilisateurs · <b>tests fonctionnels</b> boîte noire (classes d'équivalence, valeurs limites) · tests d'<b>acceptation</b> (recette) · matrice exigences ↔ tests · fiches d'anomalie et corrections priorisées"],
+ ["3. Variables non utilisées", "<b>Maintenabilité</b> (analysabilité, modifiabilité)", "Le code mort rend le code plus long et plus difficile à comprendre ; il peut cacher un oubli (variable calculée mais jamais utilisée)", "<b>Analyse statique</b> (SonarQube, avertissements du compilateur, linter) · <b>revue de code</b> · <b>refactoring</b> (supprimer le code mort) · règles de codage dans le PQP · contrôle bloquant dans le pipeline CI"],
+ ["4. Une modification casse d'autres fonctions", "<b>Maintenabilité</b> (modularité, testabilité) ; effet visible sur la <b>fiabilité</b>", "Modules trop couplés et aucun filet de sécurité de tests", "<b>Tests de non-régression automatisés</b> (JUnit) lancés à chaque commit par l'<b>intégration continue</b> · tests unitaires sur chaque module · <b>analyse d'impact</b> avant modification · réduire le couplage (interfaces, modules) · gestion de versions et revue avant fusion"]], [16, 20, 24, 40], cls="t ct")}
+{KEY("Le lien avec le « WorkFlow » : intégrer analyse statique + tests unitaires + tests de régression dans le pipeline (commit → build → tests → revue → fusion) corrige durablement les problèmes 3 et 4.")}
+""")
+
+add("R4", R, "Corrigé Partie II — cas de test de la connexion", f"""
+<p class="sm"><b>Hypothèses à écrire</b> : compte existant <i>ali@estem.ma</i> / <i>Azerty@123</i> ; e-mail au format nom@domaine.ext ; blocage après <b>5 échecs</b> pendant 15 min (règle supposée, à confirmer).</p>
+{T(["ID", "Situation", "Données de test", "Étapes", "Résultat attendu", "Type"], [
+ ["CT1", "1. Valide + correct", "ali@estem.ma / Azerty@123", "Saisir, cliquer Connexion", "Accès à l'accueil, session ouverte, nom affiché", "Nominal"],
+ ["CT2a", "2. E-mail invalide", "aliestem.ma (sans @)", "Saisir + mot de passe valide, valider", "Message « format d'e-mail invalide », pas de connexion", "Erreur"],
+ ["CT2b", "2. E-mail invalide", "ali@ · @estem.ma · ali@estem", "Idem", "Même message ; aucun appel au serveur si contrôle côté client", "Erreur / limite"],
+ ["CT3", "3. Mot de passe incorrect", "ali@estem.ma / azerty@123 (casse)", "Saisir, valider", "Message générique « identifiants incorrects », champ mot de passe vidé, compteur d'échecs + 1", "Erreur"],
+ ["CT4a", "4. Champs vides", "e-mail vide / Azerty@123", "Valider", "« E-mail obligatoire », pas de connexion", "Erreur"],
+ ["CT4b", "4. Champs vides", "ali@estem.ma / mot de passe vide", "Valider", "« Mot de passe obligatoire »", "Erreur"],
+ ["CT4c", "4. Champs vides", "les deux vides (ou espaces seuls)", "Valider", "Les 2 messages ; bouton sans effet", "Erreur / limite"],
+ ["CT5", "5. E-mail inexistant", "inconnu@estem.ma / Azerty@123", "Saisir, valider", "<b>Même</b> message générique que CT3 (ne pas révéler que le compte n'existe pas)", "Erreur / sécurité"],
+ ["CT6a", "6. Tentatives répétées", "4 mauvais mots de passe puis le bon", "Valider 5 fois", "4 refus puis connexion réussie ; compteur remis à 0", "Limite (N−1)"],
+ ["CT6b", "6. Tentatives répétées", "5 mauvais mots de passe", "Valider 5 fois", "Compte bloqué 15 min (ou CAPTCHA), message clair, alerte / journal", "Limite (N) / sécurité"],
+ ["CT6c", "6. Tentatives répétées", "6e essai avec le bon mot de passe pendant le blocage", "Valider", "Refusé tant que le délai n'est pas écoulé ; accepté après 15 min", "Limite (N+1)"]], [7, 15, 21, 15, 31, 11], cls="t ct")}
+{T(["Préconditions communes", "Bonus apprécié"], [[UL(["Application déployée, page de connexion ouverte", "Compte de test actif, compteur d'échecs à 0"]),
+ UL(["Mot de passe masqué ; injection SQL <i>' OR 1=1 --</i> refusée", "Automatisable en Selenium (voir P3) ; taux de réussite = conformes ÷ exécutés"])]], [50, 50])}
+""")
+
 # =================================================================== L lexique
 L = "L · Lexique — définitions clés"
 add("L1", L, "Test logiciel (A → Z)", GLOSS([
@@ -1079,10 +1149,12 @@ DOC.index = [
  ("Critères d'arrêt", "E8 X4"), ("Cycle en V", "E5"), ("Définitions du test", "E1"), ("Déploiement continu", "D2"), ("DevOps (définition)", "D1"),
  ("Erreur / défaut / défaillance", "E2"), ("Étude de cas train", "C1-C4"), ("Examen probable", "V1-V3"), ("Fiche d'anomalie", "E9"), ("Git", "D4"),
  ("GitLab CI (pipeline)", "D4"), ("Intégration (test)", "E5"), ("Lexique", "L1 L2"), ("Livraison continue", "D2 D3"), ("MediShop (TD)", "X3 X4"),
- ("Oracle", "E3"), ("Performance (test)", "E6"), ("Pilote / souche", "E3"), ("Plan de tests", "E8 X5"), ("PQP", "E8 X3"),
+ ("Oracle", "E3"), ("Performance (test)", "E6 R3"), ("Pilote / souche", "E3"), ("Plan de tests", "E8 X5"), ("PQP", "E8 X3"),
  ("Priorité 1-6", "E9 X4"), ("Prix et TRAIN20", "C3"), ("Rapport de tests", "E9"), ("Régression", "E6 C4"), ("Runner", "D4"),
  ("Selenium", "E10 P3 P4"), ("Scénario de test (modèle)", "E11"), ("Gherkin (Étant donné…)", "E11"), ("JUnit (code corrigé)", "P1 P2 K7"),
  ("TP corrigés", "P1-P6"), ("Mini-projet étudiants (TD3)", "P5"), ("Pipeline : scénarios", "P6"), ("Virement BankEasy", "K1-K3"), ("FoodGo (livraison)", "K4-K6"),
  ("BiblioNet (bibliothèque)", "K7 K8"), ("Études de cas d'application", "K1-K8 C1-C4"), ("Fiche d'anomalie rédigée", "K3"), ("Statique / dynamique", "E4"), ("Stratégie du prof", "A1 A2"), ("Stress (test)", "E6"), ("Tachegest (plan)", "X5"),
  ("Taux de réussite", "E9 X4"), ("TD1", "X1 X2"), ("Unitaire (test)", "E5 E10"), ("Valeurs limites", "E7 C2"),
+ ("ISO 25010 (qualité)", "R2"), ("Connexion : cas de test", "R4 P3"),
+ ("Maintenabilité", "R2 R3"), ("Examen réel 2026-27", "R1-R4"),
 ]
