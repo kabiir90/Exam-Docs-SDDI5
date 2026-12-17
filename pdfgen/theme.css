@@ -61,9 +61,39 @@ table.t tr:nth-child(odd) td{background:#f4f4f4}
 .idx div{break-inside:avoid;display:flex;justify-content:space-between;border-bottom:.3pt dotted #bbb;padding:.25mm 0}
 .idx div b{font-weight:900}
 .idx .L{font-weight:900;font-size:8pt;border-bottom:1pt solid #000;margin-top:.8mm}
+.idx div.LG{display:block;border:0;padding:0;break-inside:avoid}
 .cb{display:inline-block;width:2.6mm;height:2.6mm;border:.8pt solid #000;vertical-align:-.3mm;margin-right:.8mm}
 li:has(.cb){list-style:none;margin-left:-4mm;padding:.3mm 0}
 .mark{font-weight:900;text-decoration:underline}
 .ok{font-weight:700}
 .ko{font-weight:900;text-decoration:underline}
 table.gl td{font-size:6.85pt;line-height:1.2;padding:.4mm 1.1mm;vertical-align:top}table.gl td:first-child{font-weight:800}
+
+/* ---- révision v2 : résumé de partie, sujet d'examen, méthode, calcul pas à pas, renvois ---- */
+.flow .st.dk{background:#000;color:#fff}
+.rsm,.pg,.mth,.clc{border:1.2pt solid #000;border-radius:1mm;padding:1.1mm 2mm;margin:0 0 1.6mm;font-size:7.6pt;line-height:1.3}
+.rsm{border-width:1.6pt}
+.pg{border-style:dashed}
+.mth{background:#f1f1f1}
+.rt{font-weight:900;font-size:6.8pt;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6mm}
+.rsm ol,.mth ol,.pg ul{margin:0;padding-left:4.2mm}
+.rsm li,.mth li,.pg li{margin:0 0 .3mm}
+.sujet{border:1.6pt double #000;border-width:3pt;border-style:double;padding:1.4mm 2.2mm;margin:0 0 1.6mm;font-size:7.7pt;line-height:1.32}
+.sujet .sh{display:flex;gap:2mm;align-items:center;font-weight:700;font-size:7.4pt;border-bottom:.8pt solid #000;padding-bottom:.8mm;margin-bottom:1mm}
+.sujet .sh span{background:#000;color:#fff;font-weight:900;letter-spacing:.1em;padding:.2mm 1.4mm;border-radius:.6mm}
+.sujet .sf{border-top:.6pt dashed #000;margin-top:1mm;padding-top:.6mm;font-size:6.8pt;font-style:italic}
+.clc table{width:100%;border-collapse:collapse}
+.clc th{width:26%;text-align:left;font-size:7pt;vertical-align:top;padding:.4mm 1mm .4mm 0;border-bottom:.4pt solid #bbb}
+.clc td{font-family:Consolas,"Courier New",monospace;font-size:7pt;padding:.4mm 0;border-bottom:.4pt solid #bbb}
+.ref{display:inline-block;font-weight:800;font-size:7pt;border:.8pt solid #000;border-radius:.8mm;padding:0 1.2mm;white-space:nowrap}
+
+/* ---- flow layout (Doc(flow=True)): panel header inside a page, multi-code tab */
+#src{position:absolute;left:-9999px;top:0;width:131.5mm}
+.ph{display:flex;align-items:center;gap:2mm;margin:2.8mm 0 1.6mm;padding-top:1.4mm;border-top:1.6pt solid #000}
+.in>.ph:first-child{margin-top:0;border-top:0;padding-top:0}
+.ph .pc{flex:none;background:#000;color:#fff;font-weight:900;font-size:10.5pt;letter-spacing:-.02em;padding:.5mm 1.8mm;border-radius:.9mm}
+.ph .pt{font-weight:700;font-size:9.6pt;line-height:1.15}
+.ph .pt small{font-weight:600;color:#444;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;margin-right:1.6mm}
+.ptitle.long{white-space:normal;font-size:8.8pt;line-height:1.08}
+.ptitle .cont{font-weight:600;color:#555;margin-left:1.2mm}
+.tab.multi{font-size:11pt}.tab.multi3{font-size:9pt}

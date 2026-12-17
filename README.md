@@ -21,7 +21,7 @@ build/                       HTML + captures intermédiaires (ignoré par git)
 
 | Date | Horaire | Module | Dossier | Aide-mémoire |
 |---|---|---|---|---|
-| Sam. 19/12/2026 | 14h00 – 16h00 | Méthodes Agiles : SCRUM | `MéthodesAgilesCRUM/` | `docs/scrum.py` |
+| Sam. 19/12/2026 | 14h00 – 16h00 | Méthodes Agiles : SCRUM | `MéthodesAgilesCRUM/` | `docs/scrum.py` + `docs/scrum_facile.py` (débutant, FR + arabe) |
 | Sam. 19/12/2026 | 16h30 – 18h30 | Gestion de Projet IT | `GestionProjetIT/` | `docs/gdp.py` |
 | Sam. 19/12/2026 | 19h00 – 21h00 | Test Logiciel et DevOps | `TestLogicielDevOps/` | `docs/tld.py` |
 | Dim. 20/12/2026 | 08h00 – 10h00 | Architecture Logicielle et Design Patterns | `ArchitectureLogicielleDesignPatterns/` | `docs/adp.py` |

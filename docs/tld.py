@@ -6,33 +6,43 @@ TD1, TD PQP et plan de test « MediShop », étude de cas « réservation de tra
 TP JUnit / Selenium, TD3 mini-projet, TP CI/CD GitLab full stack). Parties P (TP corrigés) et
 K (3 études de cas d'application rédigées sur le modèle du prof). Partie R : sujet réel 2026-27
 « Qualité logiciel et WorkFlow » (Pr Marah, autre intitulé, même contenu) corrigé, photo dans
-TestLogicielDevOps/Examens/. La stratégie et le sujet probable sont déduits des supports. La pratique (JUnit, Selenium, CI/CD) est évaluée par le
-projet / rapport ; l'examen visé ici est THÉORIQUE.
+TestLogicielDevOps/Examens/. Partie T : les 2 sujets réels 2025-26 du Pr El Fahssi (DS + examen final, photos
+dans TestLogicielDevOps/Examens/) corrigés ; ils montrent un examen PRATIQUE (cas de test + JUnit + Selenium,
+documents autorisés). La stratégie A et le sujet probable V ont été déduits des supports avant ces photos.
 """
-from pdfgen import BOX, COVER, Doc, GLOSS, H, KEY, OL, T, UL
+from pdfgen import BOX, CALC, COVER, Doc, FLOW, GLOSS, H, KEY, METHODE, OL, PIEGES, PR, REF, RESUME, SUJET, T, UL
 
 DOC = Doc(
     title="Test Logiciel et DevOps · aide-mémoire",
     footer="Test Logiciel et DevOps · aide-mémoire",
     pdf="TLD_Test_Logiciel_DevOps_Aide_Examen.pdf",
-    toc_panels=2,
+    toc_panels=3,
+    flow=True,
     cover=COVER(
         kicker="Révision · examen théorique", year="2026 – 2027",
         title="TEST<br>LOGICIEL<br>&amp; DEVOPS", badge="TLD", title_size="40", title_lh=".95", title_ls="-.03", badge_ls="-.02",
         subtitle="Stratégie du prof · cours expliqué pas à pas · TD et TP corrigés · 4 études de cas d'application corrigées · examen probable corrigé",
-        boxes=("<b>5e année SDDI · parcours GL</b><br>Pr. Khalid EL FAHSSI", "<b>Sam. 19/12/2026 · 19h – 21h</b><br>Théorie à l'examen · pratique = projet + rapport"),
+        boxes=("<b>5e année SDDI · parcours GL</b><br>Pr. Khalid EL FAHSSI", "<b>Sam. 19/12/2026 · 19h – 21h</b><br>Sujets 2025-26 : cas de test + JUnit + Selenium"),
         howto_title="MODE D'EMPLOI (RÉVISION)",
-        howto="(1) Lis la stratégie <b>A</b> → (2) apprends le cours expliqué <b>E</b> (test) et <b>D</b> (DevOps) avec le lexique <b>L</b> → (3) refais les TD <b>X</b> et TP <b>P</b> sans regarder → (4) refais les études de cas <b>C</b> et <b>K</b> (scénarios, valeurs limites !) → (5) fais le sujet réel <b>R</b> puis l'examen probable <b>V</b> en 2 h puis corrige-toi → (6) la veille : mémo <b>M</b>.",
-        legend="<b>A</b> Stratégie · <b>E</b> Test logiciel expliqué · <b>D</b> DevOps expliqué · <b>X</b> TD corrigés · <b>P</b> TP corrigés · <b>C</b> Étude de cas du prof · <b>K</b> Études de cas d'application · <b>R</b> Examen réel 2026-27 corrigé · <b>L</b> Lexique · <b>V</b> Examen probable + corrigé · <b>M</b> Mémo",
+        howto="<b>x0</b> = résumé de la partie (schéma, points clés, pièges) · <b>xS1, xS2…</b> = sujet sans réponse + méthode : <b>fais-le seul avant le corrigé</b>. (1) <b>A0</b> + <b>A</b> → (2) cours <b>E</b> (calculs <b>E12</b>) et <b>D</b>, lexique <b>L</b> → (3) chaque sujet <b>XS</b>, <b>PS</b> est suivi de son corrigé <b>X</b>, <b>P</b> → (4) <b>CS1</b>, <b>KS1-KS3</b> → (5) vrais sujets <b>TS1-TS3</b>, <b>RS1</b> en temps réel, puis <b>V</b> → (6) veille : <b>M</b>.",
+        legend="<b>A</b> Stratégie · <b>E</b> Test logiciel expliqué · <b>D</b> DevOps expliqué · <b>X</b> TD corrigés · <b>P</b> TP corrigés · <b>C</b> Étude de cas du prof · <b>K</b> Études de cas d'application · <b>T</b> Examens réels 2025-26 du prof corrigés · <b>R</b> Examen réel 2026-27 corrigé · <b>L</b> Lexique · <b>V</b> Examen probable + corrigé · <b>M</b> Mémo · <b>x0</b> résumé de la partie · <b>xS</b> sujet sans réponse (à faire avant le corrigé)",
     ),
     extra_css="""
 svg.dg{display:block;width:100%;height:auto;margin:.4mm 0 1.4mm}
 svg.dg text{font-family:"Segoe UI",Arial,sans-serif}
 .ans p{margin:.3mm 0}
-.idx{column-count:2;column-gap:4mm}
-.calc{font-family:Consolas,"Courier New",monospace;font-size:6.9pt;background:#efefef;padding:1mm 1.6mm;margin:0 0 1.6mm;line-height:1.3}
-pre.code{font-family:Consolas,"Courier New",monospace;font-size:6.2pt;line-height:1.2;background:#efefef;padding:1mm 1.4mm;margin:0 0 1.4mm;white-space:pre-wrap}
-table.ct td{font-size:6.6pt;line-height:1.18;padding:.35mm .9mm}
+.idx{column-count:2;column-gap:4mm;line-height:1.22}
+.calc{font-family:Consolas,"Courier New",monospace;font-size:7.1pt;background:#efefef;padding:1mm 1.6mm;margin:0 0 1.6mm;line-height:1.28}
+pre.code{font-family:Consolas,"Courier New",monospace;font-size:7.1pt;line-height:1.17;background:#efefef;padding:1mm 1.4mm;margin:0 0 1.4mm;white-space:pre-wrap}
+table.ct td{font-size:7.1pt;line-height:1.2;padding:.35mm .9mm}
+.xs{font-size:7.1pt}
+table.t th{font-size:7.1pt}
+table.gl td{font-size:7.1pt}
+.prac th{font-size:7.1pt}
+.flow .st{font-size:7.1pt}
+.flow .dec{font-size:7.1pt}
+.clc th,.clc td{font-size:7.1pt}
+.rt,.ref,.sujet .sf{font-size:7.1pt}
 """,
 )
 add = DOC.add
@@ -78,16 +88,16 @@ def _processus():
     b += _ar("M108,30 L148,30") + _ar("M250,30 L295,30")
     b += _rect(402, 76, 120, 26, ["VERDICT", "obtenu = attendu ?"], "#fff")
     b += _ar("M345,45 L380,62") + _ar("M460,45 L425,62")
-    b += _txt(402, 101, ["succès / échec → rapport"], 8.2)
-    b += _rect(200, 82, 120, 24, ["Interface", "int[] mon_tri(int[] v)"], "#fff", fs=8.2)
+    b += _txt(402, 101, ["succès / échec → rapport"], 9)
+    b += _rect(200, 82, 120, 24, ["Interface", "int[] mon_tri(int[] v)"], "#fff", fs=8.8)
     b += _ar("M200,45 L200,69")
     b += _rect(200, 124, 130, 24, ["MODULE À TESTER"], "#000", "#fff")
     b += _ar("M200,94 L200,111")
     for x in (80, 200, 320):
-        b += _rect(x, 166, 86, 22, ["Souche (stub)", "renvoie une valeur fixe"], "#fff", fs=7.8, dash=True)
+        b += _rect(x, 168, 112, 26, ["Souche (stub)", "renvoie une valeur fixe"], "#fff", fs=8.8, dash=True)
     b += _ar("M170,136 L95,154") + _ar("M200,136 L200,154") + _ar("M230,136 L305,154")
-    b += _txt(470, 150, ["Souches = remplacent", "les modules appelés", "pas encore prêts"], 8.2)
-    return _svg(520, 182, b)
+    b += _txt(462, 150, ["Souches = remplacent", "les modules appelés", "pas encore prêts"], 9)
+    return _svg(520, 186, b)
 
 
 def _cycle_v():
@@ -125,14 +135,14 @@ def _devops_loop():
 
 
 def _ci_arch():
-    b = _rect(70, 40, 120, 50, ["gitlab-vm", "GitLab : code,", "pipelines, interface"], "#e6e6e6", fs=8.2)
-    b += _rect(260, 40, 120, 50, ["build-vm", "GitLab Runner", "(shell / docker)"], "#000", "#fff", fs=8.2)
-    b += _rect(450, 40, 120, 50, ["prod-vm", "JAR · Nginx · APK", "service systemd"], "#fff", fs=8.2)
+    b = _rect(70, 40, 120, 50, ["gitlab-vm", "GitLab : code,", "pipelines, interface"], "#e6e6e6", fs=9)
+    b += _rect(260, 40, 120, 50, ["build-vm", "GitLab Runner", "(shell / docker)"], "#000", "#fff", fs=9)
+    b += _rect(450, 40, 120, 50, ["prod-vm", "JAR · Nginx · APK", "service systemd"], "#fff", fs=9)
     b += _ar("M130,32 L200,32", "1. push → job", 165, 26) + _ar("M200,50 L130,50", "", 0, 0)
-    b += _txt(165, 62, ["statut / artefacts"], 7.8)
+    b += _txt(165, 64, ["statut / artefacts"], 8.6)
     b += _ar("M320,40 L390,40", "3. scp + ssh", 355, 34)
-    b += _txt(355, 54, ["(clé SSH)"], 7.8)
-    b += _txt(260, 82, ["2. build → test → artefacts (.jar, dist/, .apk)"], 8.2)
+    b += _txt(355, 56, ["(clé SSH)"], 8.6)
+    b += _txt(260, 82, ["2. build → test → artefacts (.jar, dist/, .apk)"], 9)
     return _svg(520, 92, b)
 
 
@@ -150,8 +160,52 @@ def CLAIR(t):
     return BOX("En clair", t, "k")
 
 
+def SJ(head, body):
+    """Cadre « copie d'examen » : l'en-tête est groupé dans un seul bloc."""
+    return SUJET(f"<div>{head}</div>", body)
+
+
+def REFS(*codes, label="voir"):
+    """Ligne de renvois vers des pages (numéros calculés au montage)."""
+    return '<p class="sm">' + " ".join(REF(c, label) for c in codes) + "</p>"
+
+
+def _pyramide():
+    """Pyramide des niveaux de test : beaucoup de tests rapides en bas, peu de tests lents en haut."""
+    rows = [("ACCEPTATION", "le client valide (recette)", 150, "#fff", "#000"),
+            ("SYSTÈME", "performance, stress, utilisabilité", 230, "#e6e6e6", "#000"),
+            ("INTÉGRATION", "les modules ensemble", 310, "#fff", "#000"),
+            ("UNITAIRE", "une fonction · JUnit · boîte blanche", 390, "#000", "#fff")]
+    b = ""
+    for i, (t, c, w, fill, fg) in enumerate(rows):
+        b += _rect(200, 18 + i * 30, w, 27, [t, c], fill, fg, fs=9)
+    b += _ar("M420,108 L420,14", "", 0, 0)
+    b += _txt(470, 22, ["peu de tests", "lents, coûteux"], 9) + _txt(470, 100, ["beaucoup de tests", "rapides, automatisés"], 9)
+    b += _txt(470, 61, ["+ RÉGRESSION", "rejouée à chaque", "modification"], 9, True)
+    return _svg(520, 124, b)
+
+
 # =================================================================== A stratégie
 S = "A · Stratégie du prof"
+add("A0", S, "Résumé A : l'examen du 19/12 en un coup d'œil", f"""
+{CLAIR("Les 2 vrais sujets du prof (2025-26) sont <b>pratiques</b> : un <b>tableau de cas de test</b>, une <b>classe JUnit</b>, et en final un test <b>Selenium</b>. 2 h, documents autorisés. Une seule méthode suffit pour tout.")}
+{H("La méthode unique (à appliquer à chaque exercice)")}
+{FLOW([("1. Lire", "surligner chaque règle et chaque NOMBRE"), ("2. Classes", "valides / invalides pour chaque champ"), ("3. Limites", "min−1 · min · max · max+1"), ("4. Tableau", "ID · données · attendu · type"), ("5. Code", "JUnit puis Selenium")], dark=(2,))}
+{RESUME(["Un cas de test = <b>7 colonnes</b> : ID · description · préconditions · données · étapes · résultat attendu · type.",
+ "Chaque nombre de l'énoncé (1 à 6, ≥ 300, 8 caractères, 16 chiffres) donne des <b>valeurs limites des deux côtés</b>.",
+ "Un cas invalide ne teste <b>qu'une seule erreur</b> ; les autres champs restent valides.",
+ "JUnit : <b>@BeforeEach</b>, un test par cas, assertTrue / assertFalse / assertEquals (+ delta) / <b>assertThrows</b>, et le cas <b>null</b>.",
+ "Calcul : toujours <b>formule → remplacement → résultat</b> (2 × 200 × 0,80 = 320 DH).",
+ "Taux de réussite = conformes ÷ exécutés × 100 ; priorité d'anomalie 1-6 ; décision go / no-go justifiée.",
+ "Écrire ses <b>hypothèses</b> (date du jour, règle floue) rapporte des points."])}
+{PIEGES(["Écrire « &gt; » au lieu de « ≥ » : vérifier si la borne est <b>incluse</b> ou <b>exclue</b>.",
+ "Comparer des double sans <b>delta</b> (98.60000000000001 ≠ 98.6).",
+ "Oublier les cas <b>vide</b>, <b>null</b>, texte, négatif, décimal.",
+ "Un script Selenium <b>sans assertion</b> n'est pas un test."])}
+{REFS("A1", "A2", "T1", "E12", "M1")}
+{KEY("Règle → classes → limites → tableau → code. Si tu bloques, reviens à cette ligne.")}
+""")
+
 add("A1", S, "Analyse des supports : ce que le prof a vraiment enseigné", f"""
 {T(["Support", "Contenu", "Poids pour l'examen théorique"], [
  ["<b>Cours 1 Test logiciel</b> (42 diapos)", "Bugs célèbres · 3 définitions (IEEE, AFCIQ, Myers) · chaîne erreur → défaut → défaillance · classes de défaut · objectifs · processus (pilote, souche, oracle) · 5 classifications · niveaux · principes · 2 exercices", "<b>Très fort</b> : cœur des questions de cours"],
@@ -171,7 +225,7 @@ add("A2", S, "Forme probable de l'examen · barème · méthode de réponse", f"
  ["III. Exercices type TD1", "Erreur/défaut/défaillance d'un code · classer des situations · type de test", "≈ 3", "15 min"],
  ["IV. <b>Étude de cas d'application</b>", "Une application (réservation, banque, e-commerce…) : <b>scénarios de test</b>, cas de test avec <b>limites</b>, plan de test, tests JUnit / Selenium écrits, résultats → taux, priorités, livraison", "<b>≈ 8</b>", "55 min"],
  ["V. DevOps", "Boucle, CI/CD, pipeline, rôle du runner, avantages", "≈ 2", "10 min · relecture 10 min"]], [22, 50, 13, 15])}
-{BOX("Formes possibles de l'étude de cas (à préparer avec C, K, P)", "Écrire des <b>scénarios</b> (étapes + résultat attendu) · des <b>cas de test</b> (7 colonnes) · un <b>plan de test</b> · des tests <b>JUnit</b> sur papier (assertEquals / assertThrows) · un scénario <b>Selenium</b> (locators + vérification) · analyser une <b>campagne</b> (taux, priorité 1-6, fiche d'anomalie, go / no-go).", "d")}
+{BOX("Formes possibles de l'étude de cas (à préparer avec C, K, P)", UL(["Écrire des <b>scénarios</b> (étapes + résultat attendu) · des <b>cas de test</b> (7 colonnes) · un <b>plan de test</b>", "Des tests <b>JUnit</b> sur papier (assertEquals / assertThrows) · un scénario <b>Selenium</b> (locators = façon de trouver un élément, + vérification)", "Analyser une <b>campagne</b> (taux, priorité 1-6, fiche d'anomalie, go / no-go)"]), "d")}
 {H("Ses règles fixes (vues dans les TD et la solution)")}
 {OL(["<b>Tableau de cas de test</b> toujours avec : ID · description · préconditions · données de test · étapes · résultat attendu · type.",
  "<b>Valeurs limites</b> : pour une règle « 1 à 9 », tester 0, 1, 2, 8, 9, 10 ; pour « 18 à 25 inclus », 17, 18, 25, 26 ; pour « ≥ 300 », 299/300/301.",
@@ -186,6 +240,24 @@ add("A2", S, "Forme probable de l'examen · barème · méthode de réponse", f"
 
 # =================================================================== E test logiciel expliqué
 E = "E · Test logiciel expliqué pas à pas"
+
+add("E0", E, "Résumé E : le test logiciel sur une page", f"""
+{H("Schéma 1 — d'où vient un bug, et qui le trouve")}
+{FLOW([("Erreur", "un humain se trompe"), ("Défaut", "le code est faux"), ("Défaillance", "l'utilisateur voit un mauvais résultat"), ("Test", "révèle la défaillance"), ("Débogage", "remonte au défaut")], dark=(1,))}
+{H("Schéma 2 — les niveaux de test (pyramide)")}
+{_pyramide()}
+{H("Schéma 3 — concevoir des cas de test")}
+{FLOW([("Règle", "lire la spécification"), ("Classes", "groupes de valeurs traitées pareil"), ("Limites", "les bords de chaque groupe"), ("Cas de test", "tableau 7 colonnes"), ("Code", "JUnit / Selenium")], dark=(2,))}
+{RESUME(["<b>Tester</b> = exécuter pour trouver des défauts (Myers) et comparer <b>attendu / obtenu</b> (IEEE).",
+ "<b>Erreur</b> (humain) → <b>défaut</b> (code) → <b>défaillance</b> (visible). Jamais dans l'autre sens.",
+ "<b>Pilote</b> appelle le module, <b>souche</b> remplace un module appelé, <b>oracle</b> donne l'attendu → <b>verdict</b>.",
+ "Boîte <b>noire</b> = spécification ; boîte <b>blanche</b> = code (if, boucles, couverture).",
+ "Niveaux : unitaire → intégration → système (non fonctionnel) → acceptation ; <b>régression</b> après chaque modification.",
+ "PQP = stratégie du projet · plan de tests = une campagne · rapport = résultats · priorité <b>1-6</b>.",
+ "JUnit teste le code ; Selenium pilote le navigateur ; un scénario = étapes + résultat attendu à chaque étape."])}
+{PIEGES(["Test <b>système</b> = non fonctionnel (performance, stress), pas « tout le système fonctionne ».", "Pilote ≠ souche : le pilote <b>appelle</b>, la souche <b>est appelée</b>."])}
+{REFS("E2", "E5", "E7", "E12")}
+""")
 
 add("E1", E, "Pourquoi tester ? Définitions officielles", f"""
 {CLAIR("<b>Tester</b>, c'est faire tourner (ou relire) le logiciel pour vérifier qu'il fait ce qui est écrit dans les spécifications, et surtout pour <b>trouver les erreurs avant l'utilisateur</b>.")}
@@ -362,8 +434,52 @@ add("E11", E, "Écrire un scénario de test (cas, scénario, fiche)", f"""
 {KEY("Chaque étape = UNE action + UN résultat observable. Pas de « vérifier que ça marche » : écrire CE QU'ON DOIT VOIR (message, montant, statut).")}
 """)
 
+add("E12", E, "Calculs du testeur : limites, nombre de cas, couverture", f"""
+{CLAIR("Quatre calculs reviennent toujours. Écris-les <b>en entier</b> sur la copie : formule → remplacement → résultat → conclusion.")}
+{CALC([("Règle", "passagers de 1 à 9 inclus → min = 1, max = 9"),
+ ("Formule", "min−1 · min · min+1 · max−1 · max · max+1"),
+ ("Remplacer", "1−1 · 1 · 1+1 · 9−1 · 9 · 9+1"),
+ ("Résultat", "0 · 1 · 2 · 8 · 9 · 10 → valides : 1, 2, 8, 9 · invalides : 0, 10"),
+ ("Borne d'un seul côté", "« ≥ 300 » → 299 (refus) · 300 (accepté) · 301 (accepté)")], "Calcul 1 — valeurs limites d'une plage [min ; max]")}
+{CALC([("Classes", "calculer_prix : prix → 1 valide (&gt; 0) + 1 invalide (≤ 0) · quantité → 1 valide (1-100) + 2 invalides (&lt; 1, &gt; 100)"),
+ ("Règle", "1 cas avec TOUTES les classes valides + 1 cas par classe invalide"),
+ ("Calculer", "1 + (1 + 2) = 4 cas minimum"),
+ ("+ limites", "quantité 1 et 100 (valides), prix −10 (erreur) → 7 cas, comme le corrigé X2")], "Calcul 2 — combien de cas de test ? (classes d'équivalence)")}
+{H("Calcul 3 — table de décision : n conditions → 2<sup>n</sup> règles")}
+<p class="sm">TRAIN20 a 3 conditions → 2<sup>3</sup> = <b>8</b> combinaisons. V = vrai, F = faux. Une seule colonne donne la promo.</p>
+{T(["Condition", "R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8"], [
+ ["C1 : ≥ 2 passagers", "V", "V", "V", "V", "F", "F", "F", "F"],
+ ["C2 : montant ≥ 300 DH", "V", "V", "F", "F", "V", "V", "F", "F"],
+ ["C3 : ni étudiant ni senior", "V", "F", "V", "F", "V", "F", "V", "F"],
+ ["<b>Action : −20 % ?</b>", "<b>OUI</b>", "non", "non", "non", "non", "non", "non", "non"]], [28, 9, 9, 9, 9, 9, 9, 9, 9], cls="t ct")}
+{CALC([("Code", "boolean verifierAge(int age) { return age &gt;= 18; } → 1 décision = 2 branches (vrai / faux)"),
+ ("Formule", "couverture = éléments exécutés ÷ éléments total × 100"),
+ ("Test 20 seul", "instructions : 1 ÷ 1 = 100 % · branches : 1 ÷ 2 × 100 = 50 %"),
+ ("+ test 15", "branches : 2 ÷ 2 × 100 = 100 %"),
+ ("Conclure", "100 % des instructions ne suffit pas : viser 100 % des branches (boîte blanche)")], "Calcul 4 — couverture de code")}
+{KEY("Le jour J : chaque nombre de l'énoncé → calcul 1 ; chaque champ → calcul 2 ; plusieurs conditions combinées → calcul 3.")}
+""")
+
 # =================================================================== D DevOps expliqué
 D = "D · DevOps expliqué pas à pas"
+
+add("D0", D, "Résumé D : DevOps et CI/CD sur une page", f"""
+{H("Schéma — le chemin d'une modification jusqu'à la production")}
+{FLOW([("1 Commit", "git push"), ("2 Unitaires", "build + tests (CI)"), ("3 Acceptation", "boîte noire"), ("4 Perf.", "charge"), ("5 Exploratoires", "experts, manuels"), ("6 Prod", "déploiement")], dark=(0, 5), per_row=6)}
+{T(["", "Intégration continue", "Livraison continue", "Déploiement continu"], [
+ ["Quoi ?", "Build + tests à <b>chaque</b> modification", "CI + tout prêt à partir", "Tout part seul en production"],
+ ["Mise en prod", "Non", "<b>Bouton humain</b> (when: manual)", "<b>Automatique</b>"]], [16, 28, 28, 28])}
+{H("GitLab CI en une ligne")}
+{FLOW([("push", "le code arrive"), ("fichier CI", "<i>.gitlab-ci.yml</i> décrit le pipeline"), ("stages", "build → test → deploy"), ("runner", "exécute les jobs"), ("artefacts", ".jar · dist/ · .apk")], dark=(3,))}
+{RESUME(["DevOps = <b>collaboration + automatisation + amélioration continue</b>.",
+ "Dev veut <b>livrer vite</b>, Ops veut la <b>stabilité</b> → l'automatisation les réconcilie.",
+ "4 piliers <b>CAMS</b> : Culture · Automatisation · Mesure · Partage.",
+ "Boucle 8 phases : Plan · Code · Build · Test · Release · Deploy · Operate · Monitor (+ feedback).",
+ "CI = 4 pratiques : build quotidien · tests quotidiens · commits quotidiens · observation des changements.",
+ "Les tests du cours (unitaire, acceptation, performance, régression) sont les <b>filtres</b> du pipeline."])}
+{PIEGES(["Livraison continue ≠ déploiement continu (le bouton humain fait la différence).", "<b>-DskipTests</b> : les tests ne tournent pas, la CI ne protège plus rien.", "Le <b>runner</b> n'est pas GitLab : c'est l'agent (build-vm) qui exécute les jobs."])}
+{REFS("D2", "D3", "D4", "P6")}
+""")
 
 add("D1", D, "Culture DevOps : définition, Dev vs Ops, CAMS", f"""
 {CLAIR("Avant, les <b>développeurs</b> (Dev) voulaient livrer vite et les <b>exploitants</b> (Ops) voulaient que rien ne bouge. <b>DevOps</b> les fait travailler ensemble et <b>automatise</b> le chemin du code jusqu'à la production.")}
@@ -425,6 +541,76 @@ add("D4", D, "Git et pipeline CI/CD GitLab : la théorie du TP", f"""
 # =================================================================== X TD corrigés
 X = "X · TD corrigés (théorie)"
 
+add("X0", X, "Résumé X : les TD et la technique de chaque exercice", f"""
+{CLAIR("Chaque exercice de TD correspond à <b>une technique</b>. Reconnais la technique, applique-la, et la réponse vient toute seule.")}
+{T(["Exercice", "Technique à utiliser", "Cours", "Corrigé"], [
+ ["TD1 ex. 1 connexion", "Un cas par message + chaque champ vide seul, puis tous vides", "E7", "X1"],
+ ["TD1 ex. 2 nombre pair", "Chaîne erreur → défaut → défaillance", "E2", "X1"],
+ ["TD1 ex. 3 noire / blanche", "Mots-clés : code / if / boucle → blanche ; spécification → noire", "E4", "X1"],
+ ["TD1 ex. 4 calculer_prix", "Classes d'équivalence + valeurs limites", "E12", "X2"],
+ ["TD1 ex. 5 type de test", "À quelle <b>échelle</b> ? fonction / modules / tout / charge / après correction", "E5", "X2"],
+ ["Cours calculer_age", "Fixer une <b>date de référence</b>, puis limites (anniversaire)", "E7", "X2"],
+ ["MediShop ex. 1-3", "PQP : rôle, objectifs, responsabilités, outils", "E8", "X3"],
+ ["MediShop ex. 4-8", "Priorité par le risque · calcul · taux · priorité 1-6 · go / no-go", "E9", "X4"],
+ ["Tachegest", "Plan de test : 9 rubriques + tableau de cas", "E8", "X5"]], [24, 52, 10, 14], cls="t ct")}
+{CALC([("Formule", "taux de réussite = tests conformes ÷ tests exécutés × 100"),
+ ("Remplacer", "mini-projet P5 : 13 conformes sur 15 exécutés → 13 ÷ 15 × 100"),
+ ("Calculer", "13 ÷ 15 = 0,8667 → × 100 = 86,7 %"),
+ ("Conclure", "comparer au seuil du PQP (ex. 95 %) + vérifier les anomalies critiques ouvertes")], "Calcul type — taux de réussite d'une campagne")}
+{RESUME(["Erreur = humain · défaut = code · défaillance = visible.", "Cas de test toujours en <b>tableau</b> avec un <b>type</b> (nominal, limite, erreur).",
+ "Livrable seulement si taux ≥ seuil <b>ET</b> 0 anomalie critique ouverte.", "Priorité : ce qui touche l'<b>argent</b> ou la <b>sécurité</b> passe en premier."])}
+{KEY("Fais XS1, XS2 et XS3 seul (sujets sans réponse), PUIS corrige-toi avec X1 à X5.")}
+""")
+
+add("XS1", X, "Sujet TD1 — 5 exercices + calculer_age (sans réponse)", f"""
+{SJ("TD1 Test logiciel · ≈ 45 min · documents autorisés", '''
+<p><b>Exercice 1.</b> Une application possède une fonction de connexion avec : nom d'utilisateur, mot de passe. Règles :<br>(1) les deux informations sont correctes → « Connexion réussie » ;<br>(2) une information est incorrecte → « Identifiants incorrects » ;<br>(3) un champ est vide → « Champs obligatoires ».<br><i>Écrire les cas de test.</i></p>
+<p><b>Exercice 2.</b> Un développeur doit programmer une fonction qui indique si un nombre est pair. Il écrit : <b>si nombre % 2 == 1 afficher "Nombre pair"</b>. Pour 4, le programme affiche « Nombre pair ». Pour 3, il affiche aussi « Nombre pair ».<br>(1) Quelle est l'erreur ? (2) Quel est le défaut ? (3) Quelle est la défaillance ?</p>
+<p><b>Exercice 3.</b> Boîte noire ou boîte blanche ?<br>A. Le testeur vérifie qu'une page de connexion affiche le bon message si le mot de passe est incorrect.<br>B. Le développeur vérifie que toutes les instructions if d'une fonction ont été exécutées au moins une fois.<br>C. Le testeur vérifie qu'un moteur de recherche retourne les résultats attendus sans regarder le code source.<br>D. Le développeur analyse les boucles et les conditions du code.</p>
+<p><b>Exercice 4.</b> Fonction <b>calculer_prix(prix, quantité)</b>. Spécification : prix &gt; 0 ; quantité entre 1 et 100 ; retourne prix × quantité. <i>Créer 5 cas de test.</i></p>
+<p><b>Exercice 5.</b> Associer chaque situation à un type (unitaire, intégration, fonctionnel, performance, régression) :<br>1. tester une seule fonction calculerTotal()<br>2. le module de paiement communique avec le module de commande<br>3. l'application complète respecte les exigences fonctionnelles<br>4. le système supporte 10 000 utilisateurs simultanés<br>5. après une correction, les anciennes fonctionnalités marchent toujours.</p>
+<p><b>Exercice du cours.</b> <b>calculer_age("YYYY-MM-DD")</b> renvoie l'âge en années. <i>Proposer les cas de test (valides, limites, erreurs).</i></p>''')}
+{METHODE(["<b>Ex. 1</b> : croise « correct / incorrect » pour chaque champ, puis « vide » pour chaque champ seul et les deux ensemble. Mets une colonne <b>Type</b>.",
+ "<b>Ex. 2</b> : erreur = ce que l'<b>humain</b> a mal pensé · défaut = la <b>ligne de code</b> fausse · défaillance = ce qu'on <b>voit</b> pour 3 (regarde aussi ce qui se passe pour 4).",
+ "<b>Ex. 3</b> : le mot « code, if, boucle » → blanche ; « message, résultat, sans le code » → noire (E4).",
+ "<b>Ex. 4</b> : calcul 1 et 2 de la page E12 : limites de la quantité (0, 1, 100, 101) et prix 0 / négatif. Écris le résultat calculé (prix × quantité).",
+ "<b>Ex. 5</b> : demande-toi « à quelle échelle ? » : une fonction, deux modules, tout le logiciel, la charge, après une correction (E5).",
+ "<b>calculer_age</b> : écris d'abord une <b>date de référence</b> ; teste l'anniversaire aujourd'hui / demain, né aujourd'hui, date future, mauvais format, 30 février, 29 février."])}
+{REFS("X1", "X2", label="corrigé")}
+""")
+
+add("XS2", X, "Sujet TD PQP « MediShop » — exercices 1 à 5", f"""
+{SJ("TD PQP et plan de test · ≈ 60 min (ex. 1-8) · documents autorisés", '''
+<p>La société <b>MediShop</b> développe une application web de vente de produits pharmaceutiques et de parapharmacie. Les clients pourront créer un compte, consulter le catalogue, ajouter des produits au panier, calculer le montant de leur commande, payer en ligne et consulter leur historique. Une première version est disponible.</p>
+<p>Avant la mise en production, le chef de projet demande à l'équipe qualité : un <b>PQP</b>, un <b>plan de tests</b> détaillé, des <b>fiches de tests</b>, des <b>critères</b> pour décider si l'application peut être livrée. Tests en <b>préproduction</b>, base de données de test, <b>paiement simulé</b>.</p>
+<p><b>Exercice 1.</b><br>(1) Définir le rôle du PQP dans MediShop.<br>(2) Citer quatre objectifs du PQP.<br>(3) Préciser les responsabilités : chef de projet · responsable qualité · testeurs · développeurs · responsable métier.</p>
+<p><b>Exercice 2.</b> Type de test le plus adapté (unitaire, intégration, validation, sécurité, non-régression) :<br>· le calcul de deux prix est correct<br>· le paiement transmet le résultat à la commande<br>· un client peut faire un achat complet<br>· un client ne peut pas consulter le compte d'un autre<br>· la suppression d'un produit fonctionne toujours après une correction.</p>
+<p><b>Exercice 3.</b><br>(1) Proposer quatre outils de test et leur rôle.<br>(2) Citer trois critères de qualité à respecter avant la livraison.</p>
+<p><b>Exercice 4.</b> Fonctionnalités : F1 création de compte · F2 connexion · F3 catalogue · F4 ajout / suppression au panier · F5 calcul du total · F6 paiement en ligne · F7 confirmation de commande · F8 historique.<br>(1) Classer par priorité avant la mise en production.<br>(2) Justifier les trois premières.</p>
+<p><b>Exercice 5.</b> Produit A 120 DH · produit B 80 DH · produit C 50 DH. Le client achète <b>2 A et 1 B</b>.<br>(1) Calculer le montant total attendu (hors frais).<br>(2) Proposer les données pour une connexion réussie et une connexion échouée.<br>(3) Décrire l'environnement matériel et logiciel de la campagne.</p>''')}
+{METHODE(["<b>Ex. 1</b> : PQP = niveau <b>projet</b>. Reprends les 5 points du cours (organisation, responsabilités, types de tests par niveau, outils, moyens et délais) et applique-les à MediShop (E8).",
+ "<b>Ex. 2</b> : une fonction → unitaire ; deux modules → intégration ; tout le parcours → validation ; accès interdit → sécurité ; « après une correction » → non-régression.",
+ "<b>Ex. 3</b> : un outil par besoin (unitaire, interface web, charge, API, suivi des bugs, CI).",
+ "<b>Ex. 4</b> : classe par <b>risque</b> : argent du client, accès aux données de santé, puis le reste.",
+ "<b>Ex. 5</b> : formule Σ (quantité × prix unitaire), écris chaque produit puis la somme ; pour la connexion, un cas valide + 3 cas d'échec."])}
+{REFS("X3", "X4", label="corrigé")}
+""")
+
+add("XS3", X, "Sujet MediShop ex. 7-8 et plan « Tachegest »", f"""
+{SJ("TD PQP (suite) + exercice du cours PQP · ≈ 35 min · documents autorisés", '''
+<p><b>Exercice 7.</b> Après l'exécution des tests, le responsable qualité obtient :</p>''' + T(["ID", "Fonctionnalité", "Résultat attendu", "Résultat obtenu"], [
+ ["T01", "Création de compte", "Compte créé", "Conforme"], ["T02", "Connexion", "Accès autorisé", "Conforme"], ["T03", "Ajout au panier", "Produit ajouté", "Produit non ajouté"],
+ ["T04", "Calcul du total", "Total correct", "Total incorrect"], ["T05", "Paiement", "Paiement confirmé", "Conforme"], ["T06", "Confirmation de commande", "Une commande enregistrée", "Deux commandes enregistrées"],
+ ["T07", "Historique", "Commandes affichées", "Conforme"], ["T08", "Suppression du panier", "Produit supprimé", "Conforme"]], [8, 30, 30, 32], cls="t") + '''
+<p>(1) Identifier les tests réussis et échoués. (2) Calculer le taux de réussite. (3) Identifier les anomalies. (4) Attribuer une priorité : 1 Critique · 2 Majeure · 3 Moyenne · 4 Mineure · 5 Faible · 6 Cosmétique.</p>
+<p><b>Exercice 8.</b> Proposer au moins <b>cinq critères</b> pour déclarer la campagne terminée. L'application peut-elle être livrée avec ces résultats ? Justifier.</p>
+<p><b>Exercice du cours (PQP).</b> Rédiger un <b>plan de test</b> pour les fonctionnalités de base de l'application de gestion de tâches <b>« Tachegest »</b> : créer, modifier, supprimer une tâche, priorité, date limite, consultation et tri.</p>''')}
+{METHODE(["<b>Ex. 7</b> : compte les « Conforme » ; taux = conformes ÷ exécutés × 100 (X0). Pour chaque échec : quel est le <b>risque</b> pour le client (achat bloqué ? mauvais montant ? double débit ?) → priorité.",
+ "<b>Ex. 8</b> : critères d'arrêt du cours (E8) + seuil de taux + anomalies critiques. Décision = compare TES chiffres à TES critères.",
+ "<b>Tachegest</b> : rubriques objectif · périmètre · approche · environnement · rôles · critères d'entrée · critères d'arrêt · livrables · risques, puis un tableau de cas (nominal, vide, date passée, tri, liste vide, régression)."])}
+{REFS("X4", "X5", label="corrigé")}
+""")
+
 add("X1", X, "TD1 — exercices 1 à 3 corrigés", f"""
 {Q("Ex. 1", "Cas de test de la connexion (2 champs ; 3 messages)")}
 {T(["ID", "Description", "Données de test", "Résultat attendu", "Type"], [
@@ -458,7 +644,7 @@ add("X2", X, "TD1 — exercices 4 et 5 · exercice du cours calculer_age", f"""
 
 add("X3", X, "TD PQP MediShop — exercices 1 à 3", f"""
 {Q("1.1", "Rôle du PQP dans MediShop")}
-{A("Document de référence qui définit <b>comment la qualité est garantie</b> avant la mise en production : organisation de l'équipe de tests, responsabilités, types et objectifs de tests par niveau, outils, moyens et délais. Pour MediShop (santé + paiement), il cadre les tests en préproduction et les critères de livraison.")}
+{A("<p><b>Document de référence qui définit comment la qualité est garantie avant la mise en production.</b></p><p>Contenu : organisation de l'équipe de tests · responsabilités · types et objectifs de tests par niveau · outils · moyens et délais.</p><p>Pour MediShop (santé + paiement), il cadre les tests en préproduction et les critères de livraison.</p>")}
 {Q("1.2", "Quatre objectifs du PQP")}
 {A("Définir l'organisation (équipe de tests) · fixer les responsabilités · définir types et objectifs de tests par niveau · choisir les outils · fixer moyens et délais (en citer 4).")}
 {Q("1.3", "Responsabilités")}
@@ -514,6 +700,44 @@ add("X5", X, "Exercice du cours : plan de test « Tachegest »", f"""
 
 # =================================================================== C étude de cas
 C = "C · Étude de cas « réservation de train »"
+
+add("C0", C, "Résumé C : l'étude de cas « train » en schéma", f"""
+{CLAIR("Le sujet donne <b>7 règles</b>. Pour chaque règle on écrit les mêmes familles de cas, puis on <b>combine</b> les règles qui se touchent (prix + promo + type de billet).")}
+{FLOW([("Nominal", "1 cas normal par règle"), ("Limites", "chaque borne, des 2 côtés"), ("Erreurs", "vide, texte, code faux"), ("Combinaisons", "promo × enfant / étudiant / senior"), ("Régression", "paiement, double clic, bout-en-bout")], dark=(1,))}
+{T(["Règle", "Nombres à surligner", "Valeurs limites"], [
+ ["Date", "aujourd'hui autorisé · max J+90", "hier · aujourd'hui · J+90 · J+91"], ["Passagers", "1 à 9", "0 · 1 · 2 · 8 · 9 · 10"],
+ ["Étudiant · senior · enfant", "18-25 inclus · ≥ 60 · &lt; 12", "17/18/25/26 · 59/60/61 · 11/12"], ["TRAIN20", "≥ 2 passagers · ≥ 300 DH", "1/2 passagers · 299/300/301 DH"]], [26, 36, 38], cls="t ct")}
+{CALC([("Ordre", "(1) prix de chaque passager → (2) somme → (3) TRAIN20 si ≥ 2 passagers, ≥ 300 DH, ni étudiant ni senior"),
+ ("Données", "PR11 : 1 enfant + 1 adulte + TRAIN20"),
+ ("(1) Par passager", "enfant 200 × 0,50 = 100 DH · adulte 200 DH"),
+ ("(2) Somme", "100 + 200 = 300 DH → 300 ≥ 300 : seuil atteint"),
+ ("(3) Promo", "2 passagers, pas d'étudiant ni de senior → 300 × 0,80 = 240 DH")], "Calcul type — prix d'une réservation")}
+{RESUME(["Écrire une <b>date de référence</b> (13/09/2026) → J+90 = 12/12/2026.", "Réductions <b>par passager</b> ; TRAIN20 sur le total.",
+ "TRAIN20 <b>non cumulable</b> avec étudiant / senior, mais cumulable avec enfant.", "Réservation confirmée <b>seulement</b> si le paiement est accepté.",
+ "15-20 cas bien choisis suffisent ; finir par les <b>points à clarifier</b>."])}
+{PIEGES(["Seuil « ≥ 300 » : 300 est <b>inclus</b>.", "Oublier que J+91 est refusé et aujourd'hui accepté.", "Cumuler TRAIN20 avec un billet étudiant ou senior."])}
+{REFS("C1", "C2", "C3", "C4", "E12")}
+""")
+
+add("CS1", C, "Sujet « réservation de billets de train » (sans réponse)", f"""
+{SJ("Étude de cas du prof · ≈ 55 min · documents autorisés", '''
+<p>On doit tester une fonctionnalité de <b>réservation de billets de train</b>. L'utilisateur saisit : une gare de départ, une gare d'arrivée, une date de voyage, le nombre de passagers, un code promotionnel éventuel, le type de billet.</p>
+<p><b>1. Gare</b> : départ et arrivée obligatoires et différentes.</p>
+<p><b>2. Date</b> : obligatoire ; impossible de réserver pour une date passée ; au maximum <b>90 jours</b> à l'avance ; réservation pour aujourd'hui autorisée.</p>
+<p><b>3. Passagers</b> : minimum <b>1</b>, maximum <b>9</b> ; au-delà de 9, réservation refusée.</p>
+<p><b>4. Type de billet</b> : Standard (tout le monde) · Étudiant (entre <b>18 et 25 ans inclus</b>) · Senior (<b>60 ans</b> minimum).</p>
+<p><b>5. Prix</b> : Standard <b>200 DH</b>.<br>Réductions : étudiant −30 % · senior −40 % · enfant de moins de 12 ans −50 %.<br>La réduction enfant peut être combinée avec le code promotionnel ; les réductions étudiant et senior ne le peuvent pas.</p>
+<p><b>6. Code TRAIN20</b> : −20 %.<br>Valable uniquement pour au moins <b>2 passagers</b> et si le montant avant promotion est <b>≥ 300 DH</b> ; non cumulable avec étudiant / senior ; un code inexistant génère une erreur ; un code vide = aucune promotion.</p>
+<p><b>7. Paiement</b> : carte bancaire acceptée · PayPal accepté · solde insuffisant : refusé. La réservation n'est confirmée que si le paiement est accepté.</p>
+<p><b>Question.</b> Construis les cas de test de cette fonctionnalité.<br>Pour chaque cas : 1. ID · 2. description · 3. préconditions · 4. données de test · 5. étapes · 6. résultat attendu · 7. type (nominal, limite, erreur…).<br>Couvre : les cas nominaux, les valeurs limites, les valeurs invalides, les <b>combinaisons de règles</b>, les cas de <b>régression</b> potentiels.</p>''')}
+{METHODE(["Commence par tes <b>hypothèses</b> : date du jour choisie, âge connu de chaque passager, deux gares d'exemple.",
+ "Règle par règle : 1 nominal + les limites (tableau de C0) + les erreurs (vide, texte, décimal, négatif).",
+ "Prix : pour chaque cas, écris le <b>calcul</b> dans la colonne « résultat attendu » (ordre de calcul de C0).",
+ "TRAIN20 : 3 conditions → fais la <b>table de décision</b> (E12, calcul 3), puis teste le seuil 299 / 300 / 301.",
+ "Paiement : accepté, refusé, refus puis réessai, double clic → combien de réservations ?",
+ "Termine par 2 <b>ambiguïtés</b> du texte à clarifier avec le métier."])}
+{REFS("C2", "C3", "C4", label="corrigé")}
+""")
 
 add("C1", C, "Énoncé condensé · hypothèses · méthode", f"""
 {CLAIR("On doit écrire les cas de test d'un formulaire de réservation : gares, date, passagers, type de billet, prix, code promo, paiement. La clé : <b>chaque règle → nominal + limites + erreurs</b>, puis les <b>combinaisons</b>.")}
@@ -615,8 +839,14 @@ J_COMPTE = """class CompteBancaireTest {
     @BeforeEach void init() { compte = new CompteBancaire(100); }
 
     @Test void creation()  { assertEquals(100, compte.getSolde(), 0.001); }
-    @Test void depot()     { compte.deposer(50);  assertEquals(150, compte.getSolde(), 0.001); }
-    @Test void retrait()   { compte.retirer(30);  assertEquals(70,  compte.getSolde(), 0.001); }
+    @Test void depot() {
+        compte.deposer(50);
+        assertEquals(150, compte.getSolde(), 0.001);
+    }
+    @Test void retrait() {
+        compte.retirer(30);
+        assertEquals(70, compte.getSolde(), 0.001);
+    }
     @Test void depotNegatif() {
         assertThrows(IllegalArgumentException.class, () -> compte.deposer(-10));
     }
@@ -637,7 +867,8 @@ J_LOGIN_SEL = """@BeforeEach void setUp()    { driver = new ChromeDriver();
     driver.findElement(By.id("username")).sendKeys("tomsmith");
     driver.findElement(By.id("password")).sendKeys("SuperSecretPassword!");
     driver.findElement(By.cssSelector("button[type='submit']")).click();
-    WebElement msg = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("flash")));
+    WebElement msg = wait.until(
+            ExpectedConditions.visibilityOfElementLocated(By.id("flash")));
     assertTrue(msg.getText().contains("You logged into a secure area!"));
 }"""
 
@@ -646,6 +877,52 @@ def CODE(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     return f'<pre class="code">{s}</pre>'
 
+
+add("P0", P, "Résumé P : JUnit, Selenium et pipeline en schémas", f"""
+{H("Schéma 1 — un test JUnit (Arrange · Act · Assert)")}
+{FLOW([("@BeforeEach", "créer l'objet neuf"), ("Arrange", "préparer les données"), ("Act", "appeler la méthode"), ("Assert", "comparer à l'attendu"), ("Verdict", "vert ou rouge")], dark=(3,))}
+{H("Schéma 2 — un test Selenium")}
+{FLOW([("driver.get", "ouvrir la page"), ("findElement", "By.id / name / css"), ("Agir", "sendKeys · click"), ("Attendre", "WebDriverWait"), ("Vérifier", "assert sur texte / état"), ("quit", "@AfterEach")], dark=(4,), per_row=6)}
+{T(["Je veux vérifier…", "Assertion JUnit 5"], [
+ ["un résultat exact (int, String)", "assertEquals(attendu, obtenu)"], ["un résultat décimal (double)", "assertEquals(attendu, obtenu, <b>0.001</b>)"],
+ ["une validation vrai / faux", "assertTrue(…) · assertFalse(…)"], ["qu'une erreur est levée", "assertThrows(IllegalArgumentException.class, () -&gt; …)"],
+ ["plusieurs données d'un coup", '@ParameterizedTest + @CsvSource({"2,3,5", "0,0,0"})']], [40, 60], cls="t ct")}
+{RESUME(["Un test = <b>un</b> comportement ; tests <b>indépendants</b> (objet neuf avant chaque test).", "Toujours tester : nominal · <b>limite</b> · invalide · <b>null</b> · exception.",
+ "Selenium : locator stable (id &gt; name &gt; css &gt; xpath), <b>attente explicite</b>, assertion finale, driver.quit().",
+ "Pipeline : build → test → deploy ; un test rouge <b>bloque</b> le déploiement."])}
+{PIEGES(["Thread.sleep() au lieu de WebDriverWait (tests instables).", "double sans delta.", "Cliquer une case sans lire son état (click() l'inverse).", "-DskipTests dans le pipeline."])}
+{REFS("P1", "P2", "P3", "P4", "P5", "P6")}
+""")
+
+add("PS1", P, "Sujet TP JUnit — 6 classes à tester (sans réponse)", f"""
+{SJ("TP 1 JUnit 5 + TP « test unitaire » · à écrire sur papier · ≈ 60 min", T(["Classe et code donné", "Travail demandé"], [
+ ["<b>Calculatrice</b> : int addition, soustraction, multiplication, division(int a, int b) ; division lève une exception si b == 0", "Tester addition(5, 3), soustraction(10, 4), multiplication(5, 2), division(10, 2) et la division par zéro (@Test, assertEquals, assertThrows). Ajouter un @ParameterizedTest pour plusieurs additions."],
+ ["<b>Utilisateur</b> : boolean verifierAge(int age) { return age &gt;= 18; }", "Un test pour 20, 18, 15, 0, −5 (attendu true, true, false, false, false). Question : pourquoi tester la valeur limite 18 ?"],
+ ["<b>Authentification</b> : login(username, password) { return username.equals(&quot;admin&quot;) &amp;&amp; password.equals(&quot;1234&quot;); }", "Tester admin / 1234 · utilisateur incorrect · mot de passe incorrect · les deux incorrects. Que se passe-t-il si username vaut <b>null</b> ? Corriger la classe."],
+ ["<b>Etudiant</b> : double calculerMoyenne(n1, n2, n3) = (n1 + n2 + n3) / 3", "Tester 10, 15, 20 (→ 15) · trois 0 · trois 15 · des notes décimales. Proposer une règle (notes 0 à 20) et ses tests."],
+ ["<b>CompteBancaire</b>(double soldeInitial) : deposer(m) et retirer(m) lèvent IllegalArgumentException si m ≤ 0 ; retirer aussi si m &gt; solde", "Création avec 100 · dépôt de 50 → 150 · retrait de 30 → 70 · dépôt négatif · retrait &gt; solde · retrait de 0."],
+ ["<b>UserValidator</b> : isValidEmail = non null, contient « @ » et « . » ; isValidPassword = non null et longueur ≥ 8", "Email : test@gmail.com · abc.com · null. Mot de passe : &quot;password123&quot; · &quot;abc&quot; · null."]], [44, 56], cls="t"))}
+{METHODE(["Pour chaque classe : @BeforeEach qui crée l'objet, puis <b>un @Test par ligne</b> du travail demandé.",
+ "Choisis l'assertion avec le tableau de P0 : résultat exact, double (delta), vrai / faux, exception.",
+ "verifierAge : imagine que le développeur écrit « &gt; » au lieu de « &gt;= » : quel test échoue ?",
+ "login avec null : quelle méthode est appelée sur null ? Inverse l'appel (&quot;admin&quot;.equals(…)).",
+ "CompteBancaire : l'exception se teste avec une lambda : () -&gt; compte.retirer(…).",
+ "UserValidator : cherche aussi la <b>limite</b> 7 / 8 caractères et un email faux qui passe quand même."])}
+{REFS("P1", "P2", label="corrigé")}
+""")
+
+add("PS2", P, "Sujet TP Selenium, TD3 et TP CI/CD (sans réponse)", f"""
+{SJ("TP 2 Selenium · TD 3 mini-projet · TP CI/CD GitLab · ≈ 60 min", '''
+<p><b>A. TP Selenium (the-internet.herokuapp.com).</b><br>Ex. 5 : page /login, se connecter avec tomsmith / SuperSecretPassword!, puis avec un mauvais mot de passe ; vérifier le message.<br>Ex. 6 : page des 2 cases à cocher : cocher la 1re, décocher la 2e.<br>Ex. 7 : liste déroulante : choisir Option 1 puis Option 2.<br>Ex. 8 : envoyer le fichier test.txt et vérifier son nom.<br>Questions : pourquoi lire l'état d'une case avant de cliquer ? pourquoi sendKeys pour l'upload ? pourquoi WebDriverWait ?</p>
+<p><b>B. TP Selenium 2.</b> Remplir et soumettre le formulaire de testpages (basic-html-form) et de demoqa (automation-practice-form) et vérifier la confirmation. Sur duckduckgo : chercher « Selenium » et vérifier que les résultats contiennent le mot ; tester une recherche vide.</p>
+<p><b>C. TD 3 mini-projet « gestion des étudiants ».</b> Formulaire : nom, prénom, email, âge.<br>Partie A : tests JUnit de verifierEmail, verifierAge, calculerMoyenne, ajouterEtudiant.<br>Partie B : scénarios Selenium (ajout valide, email invalide, champ vide, doublon, âge invalide).<br>Partie C : synthèse (taux, anomalies).</p>
+<p><b>D. TP CI/CD GitLab.</b> 3 machines : gitlab-vm, build-vm (runner), prod-vm.<br>(1) Écrire les scénarios de vérification du pipeline (code correct, test en échec, erreur de compilation, runner absent, clé SSH absente, déploiement manuel, smoke test, panne en production).<br>(2) Que pose « mvnw clean package -DskipTests » ? (3) Rôle des artefacts ?<br>(4) Pourquoi when: manual ? (5) Pourquoi un utilisateur « deployer » limité ?<br>(6) Pourquoi séparer build-vm et prod-vm ?</p>''')}
+{METHODE(["<b>A-B</b> : pour chaque page, écris le scénario en 4 temps : ouvrir → trouver (locator) → agir → <b>vérifier</b> (texte, isSelected, option choisie). Un nominal + un cas d'erreur.",
+ "<b>A, questions</b> : pense à ce que fait click() sur une case <b>déjà</b> cochée, à la fenêtre de fichiers du système, au chargement asynchrone.",
+ "<b>C</b> : limites de l'âge, email sans @, liste vide pour la moyenne, doublon d'email ; synthèse = taux (X0) + 1 ligne par anomalie avec priorité.",
+ "<b>D</b> : pour chaque situation, écris ce que GitLab <b>affiche</b> (vert, rouge, pending, deploy non exécuté…). Questions : relis D4 (runner, artefact, when: manual, moindre privilège)."])}
+{REFS("P3", "P4", "P5", "P6", label="corrigé")}
+""")
 
 add("P1", P, "TP JUnit — calculatrice et vérification de l'âge", f"""
 {CLAIR("Un test JUnit = <b>préparer</b> l'objet → <b>appeler</b> la méthode → <b>vérifier</b> le résultat avec une assertion (schéma « Arrange · Act · Assert »). Un test = un comportement précis.")}
@@ -657,7 +934,7 @@ add("P1", P, "TP JUnit — calculatrice et vérification de l'âge", f"""
 {H("Exercice 2 — verifierAge(age) : return age &gt;= 18")}
 {T(["Âge", "Attendu", "Obtenu", "Verdict", "Type"], [["20", "true", "true", "Succès", "Nominal"], ["18", "true", "true", "Succès", "<b>Limite</b>"], ["15", "false", "false", "Succès", "Nominal"],
  ["0", "false", "false", "Succès", "Limite"], ["−5", "false", "false", "Succès", "Invalide"]], [14, 16, 16, 16, 38], cls="t ct")}
-{A("<b>Pourquoi tester 18 ?</b> C'est la <b>valeur limite</b> : si le développeur écrit <b>&gt; 18</b> au lieu de <b>&gt;= 18</b>, seuls les tests à 18 échouent ; 20 et 15 passent quand même. <b>Remarque</b> : −5 renvoie false sans erreur ; un âge négatif est une donnée invalide → proposer de lever IllegalArgumentException.")}
+{A("<p><b>Pourquoi tester 18 ? C'est la valeur limite.</b></p><p>Si le développeur écrit <b>&gt; 18</b> au lieu de <b>&gt;= 18</b>, seuls les tests à 18 échouent ; 20 et 15 passent quand même.</p><p><b>Remarque</b> : −5 renvoie false sans erreur ; un âge négatif est une donnée invalide → proposer de lever IllegalArgumentException.</p>")}
 """)
 
 add("P2", P, "TP JUnit — authentification, moyenne, compte, validateur", f"""
@@ -668,12 +945,19 @@ add("P2", P, "TP JUnit — authentification, moyenne, compte, validateur", f"""
 {H("Exercice 4 — calculerMoyenne(n1, n2, n3)")}
 {T(["Notes", "Attendu", "Remarque"], [["10, 15, 20", "15", "Nominal"], ["0, 0, 0", "0", "Limite basse"], ["15, 15, 15", "15", "Notes égales"], ["12,5 · 13,75 · 14", "13,4167", "assertEquals(13.4167, m, 0.001) : <b>delta</b> obligatoire"],
  ["−1 ou 20,5", "IllegalArgumentException", "Après la règle « notes entre 0 et 20 »"], ["0 et 20", "acceptées", "Bornes incluses"]], [26, 28, 46], cls="t ct")}
-{H("TP « test unitaire » — CompteBancaire (solde initial 100)")}
-{CODE(J_COMPTE)}
 {H("UserValidator")}
 {T(["Méthode", "Entrée", "Attendu"], [["isValidEmail", "test@gmail.com", "true"], ["isValidEmail", "abc.com · null", "false · false"], ["isValidPassword", "\"password123\"", "true"],
  ["isValidPassword", "\"abc\" · null", "false · false"], ["isValidPassword (limite)", "7 caractères · 8 caractères", "false · true"]], [30, 40, 30], cls="t ct")}
 {KEY("Limite de la validation : « a@.b » passe aussi (contient @ et .). Un bon testeur le signale : tests et spécification à compléter.")}
+""")
+
+add("P2B", P, "TP JUnit (suite) — CompteBancaire", f"""
+{H("TP « test unitaire » — CompteBancaire (solde initial 100)")}
+{T(["Test", "Action", "Attendu", "Assertion"], [["creation", "nouveau compte (100)", "solde = 100", "assertEquals"], ["depot", "deposer(50)", "solde = 150", "assertEquals"],
+ ["retrait", "retirer(30)", "solde = 70", "assertEquals"], ["depotNegatif", "deposer(−10)", "IllegalArgumentException", "assertThrows"],
+ ["retraitTropGrand", "retirer(150) &gt; solde", "IllegalArgumentException", "assertThrows"], ["retraitZero", "retirer(0)", "IllegalArgumentException", "assertThrows"]], [24, 28, 28, 20], cls="t ct")}
+{CODE(J_COMPTE)}
+{KEY("@BeforeEach recrée un compte à 100 avant CHAQUE test : les tests sont indépendants. Un double se compare avec un delta (0.001).")}
 """)
 
 add("P3", P, "TP Selenium — connexion, cases à cocher, liste, upload", f"""
@@ -767,6 +1051,83 @@ J_BIBLIO = """class BibliothequeTest {
     }
 }"""
 
+add("K0", K, "Résumé K : 3 études de cas, une seule méthode", f"""
+{CLAIR("BankEasy, FoodGo et BiblioNet ont la <b>même forme</b> que l'étude de cas « train » et le TD MediShop : règles avec des nombres → niveaux de test → scénarios → cas de test → résultats de campagne.")}
+{FLOW([("Surligner", "chaque NOMBRE de l'énoncé"), ("Niveaux", "unitaire, intégration, système, sécurité, acceptation"), ("Scénarios", "étapes + état final"), ("Cas de test", "limites des 2 côtés"), ("Campagne", "taux · priorité · fiche · décision")], dark=(3,))}
+{T(["Cas", "Nombres à surligner", "Piège caché"], [
+ ["BankEasy (virement)", "10 · 20 000 · 50 000 DH · 24 h · 0,5 % · 5 / 50 DH · OTP 6 chiffres, 3 min, 3 erreurs · 35 caractères", "Frais <b>bornés</b> entre 5 et 50 DH ; solde ≥ montant <b>+ frais</b>"],
+ ["FoodGo (repas)", "11:00-22:59 · 50 DH · 1-10 articles · 10 km · 15 DH · 200 DH · −10 % · 500 DH", "Gratuité calculée <b>après</b> le coupon"],
+ ["BiblioNet (livres)", "3 emprunts · 14 + 7 jours · 2 DH / jour · plafond 50 DH · 30 jours", "Pénalité <b>plafonnée</b> ; retard négatif = erreur"]], [20, 50, 30], cls="t ct")}
+{CALC([("Règle", "frais externes = 0,5 % du montant, minimum 5 DH, maximum 50 DH"),
+ ("Formule", "frais = montant × 0,005, puis ramener entre 5 et 50"),
+ ("Remplacer", "virement externe de 4 000 DH → 4 000 × 0,005"),
+ ("Calculer", "= 20 DH ; 5 ≤ 20 ≤ 50 → on garde 20 DH"),
+ ("Conclure", "total débité = 4 000 + 20 = 4 020 DH (le solde doit couvrir 4 020)")], "Calcul type — un pourcentage avec minimum et maximum")}
+{RESUME(["Chaque nombre = au moins 2 cas limites (juste dedans, juste dehors).", "Un scénario finit par une vérification d'<b>état</b> (solde, statut, compteur).",
+ "Argent faux, double débit, faille de sécurité → priorité <b>critique</b>.", "Décision : NON livrable s'il reste une anomalie critique, même avec un bon taux."])}
+{KEY("Fais KS1, KS2, KS3 au brouillon avant d'ouvrir K2-K3, K5-K6, K7-K8.")}
+""")
+
+add("KS1", K, "Sujet « BankEasy » — virement en ligne (sans réponse)", f"""
+{SJ("Étude de cas d'application · 50 min · 20 points", '''
+<p>La banque <b>BankEasy</b> ajoute le <b>virement en ligne</b> à son application web et mobile. Avant la mise en production, l'équipe qualité doit concevoir les tests.</p>''' + T(["N°", "Règle métier"], [
+ ["R1", "Montant d'un virement : de <b>10 DH à 20 000 DH</b> inclus"], ["R2", "Plafond journalier cumulé : <b>50 000 DH</b> par client"],
+ ["R3", "Bénéficiaire enregistré et activé : utilisable <b>24 h</b> après son ajout"],
+ ["R4", "Frais : interne gratuit ; externe <b>0,5 %</b> du montant, minimum <b>5 DH</b>, maximum <b>50 DH</b>"], ["R5", "Le solde doit couvrir <b>montant + frais</b>"],
+ ["R6", "Code OTP de <b>6 chiffres</b> par SMS, valable <b>3 min</b> ; <b>3 erreurs</b> → virement annulé, accès bloqué 30 min"],
+ ["R7", "Motif facultatif, <b>35 caractères</b> maximum"], ["R8", "Débit <b>une seule fois</b>, après validation de l'OTP ; reçu affiché"]], [8, 92], cls="t") + '''
+<p><b>Q1 (3 pts)</b> Niveau ou type de test de : calcul des frais · échange application ↔ service SMS · 2 000 virements par minute · virement sans OTP · validation par la direction.<br>
+<b>Q2 (5 pts)</b> 3 scénarios : nominal, alternatif (OTP erroné puis correct), erreur (solde insuffisant).<br>
+<b>Q3 (7 pts)</b> Au moins 15 cas de test (ID, description, données, résultat attendu, type) : limites, erreurs, combinaisons.<br>
+<b>Q4 (5 pts)</b> 30 tests, 24 conformes. Anomalies :<br>· frais de 100 DH sur 20 000 DH · pas de blocage après 3 OTP faux<br>· bénéficiaire ajouté il y a 2 h accepté · 10 DH refusé<br>· « Virment » sur le bouton · historique en 6 s (exigé 3 s).<br>Taux, priorités (1-6), fiche d'anomalie, décision.</p>''')}
+{METHODE(["<b>Q1</b> : une fonction → ? · deux composants → ? · charge → ? · contournement d'un contrôle → ? · le client valide → ? (E5, E6).",
+ "<b>Q2</b> : préconditions (solde, bénéficiaire &gt; 24 h) puis étapes action → résultat ; calcule les frais (K0) ; finis par solde + historique.",
+ "<b>Q3</b> : pour chaque nombre de R1-R7, la valeur pile et juste à côté (9,99 / 10 ; 23 h 59 / 24 h ; 3 min / 3 min 01 s ; 35 / 36 caractères).",
+ "<b>Q4</b> : taux = conformes ÷ exécutés × 100 ; argent faux ou sécurité → critique ; libellé → cosmétique ; fiche = étapes, attendu, obtenu, cas lié."])}
+{REFS("K2", "K3", label="corrigé")}
+""")
+
+add("KS2", K, "Sujet « FoodGo » — commande de repas (sans réponse)", f"""
+{SJ("Étude de cas d'application · 50 min · 20 points", '''
+<p><b>FoodGo</b> est une application mobile et web de commande de repas livrés à domicile. Elle communique avec les restaurants, un service de paiement et un service de cartographie (distance). Une version bêta est prête pour la recette.</p>''' + T(["N°", "Règle métier"], [
+ ["R1", "Commandes acceptées de <b>11:00 à 22:59</b> (23:00 refusé)"], ["R2", "Panier minimum <b>50 DH</b> ; quantité de <b>1 à 10</b> par article"],
+ ["R3", "Livraison si distance <b>≤ 10 km</b> ; frais <b>15 DH</b>, gratuits si panier <b>≥ 200 DH</b> (panier calculé <b>après</b> coupon)"],
+ ["R4", "Coupon <b>BIENVENUE10</b> : −10 % sur le panier, 1re commande du compte uniquement ; code inconnu = erreur"],
+ ["R5", "Paiement par carte (tout montant) ou <b>espèces si total ≤ 500 DH</b>"], ["R6", "Plat indisponible : impossible de l'ajouter au panier"],
+ ["R7", "Après paiement accepté, commande envoyée au restaurant : statut « En préparation »"]], [8, 92], cls="t") + '''
+<p><b>Q1 (4 pts)</b> Plan de test résumé : objectif, périmètre, niveaux de test, environnement, critères d'arrêt.<br>
+<b>Q2 (4 pts)</b> 3 scénarios : nominal bout-en-bout, alternatif (coupon + espèces), erreur (paiement refusé).<br>
+<b>Q3 (6 pts)</b> Cas de test des calculs et des limites (au moins 15).<br>
+<b>Q4 (2 pts)</b> Tests d'intégration et suite de non-régression à prévoir.<br>
+<b>Q5 (4 pts)</b> 40 tests, 33 conformes. Anomalies :<br>· frais facturés pour un panier de 200 DH · gratuité calculée avant le coupon<br>· commande acceptée à 23:00 · double débit sur double clic<br>· 11 articles acceptés · statut jamais « En préparation » · icône mal alignée.<br>Taux, priorités, décision.</p>''')}
+{METHODE(["<b>Q1</b> : reprends les rubriques du plan Tachegest (X5) ; les niveaux vont de l'unitaire à l'acceptation (bêta).",
+ "<b>Q2-Q3</b> : calcule dans l'ordre <b>panier → coupon → test du seuil 200 → frais</b>. Essaie un panier juste au-dessus de 200 avec le coupon : que devient-il ?",
+ "<b>Q3</b> : limites de l'heure (10:59 / 11:00 / 22:59 / 23:00), du panier, des quantités, de la distance, des espèces (500 / 500,01).",
+ "<b>Q4</b> : un test d'intégration par service externe (paiement, carte, restaurant). <b>Q5</b> : même méthode que KS1 Q4."])}
+{REFS("K5", "K6", label="corrigé")}
+""")
+
+add("KS3", K, "Sujet « BiblioNet » — emprunts en ligne (sans réponse)", f"""
+{SJ("Étude de cas d'application · ≈ 40 min · barème indicatif 20 points", '''
+<p>La médiathèque <b>BiblioNet</b> gère les emprunts en ligne. Le développeur fournit les méthodes <b>calculerPenalite(joursRetard)</b>, <b>peutEmprunter(adherent)</b> et <b>dateRetour(dateEmprunt, prolonge)</b>.</p>''' + T(["N°", "Règle métier"], [
+ ["R1", "Abonnement valide obligatoire (valable jusqu'au soir de sa date de fin)"], ["R2", "Au maximum <b>3 emprunts</b> en cours"],
+ ["R3", "Durée <b>14 jours</b> ; <b>une</b> prolongation de 7 jours si le livre n'est pas réservé"],
+ ["R4", "Pénalité <b>2 DH par jour</b> de retard, <b>plafonnée à 50 DH</b> ; retard négatif = erreur"],
+ ["R5", "Un adhérent qui a un livre en retard ne peut plus emprunter ; retard &gt; 30 jours → compte suspendu"]], [8, 92], cls="t") + '''
+<p><b>Q1 (6 pts)</b> Cas de test unitaires des 3 méthodes (entrée, attendu, type).<br>
+<b>Q2 (5 pts)</b> Classe JUnit 5 de calculerPenalite (valeurs limites + exception).<br>
+<b>Q3 (5 pts)</b> Scénarios d'interface (Selenium ou manuels).<br>
+<b>Q4 (4 pts)</b> Tests d'intégration et suite de régression.</p>''')}
+{CALC([("Formule", "pénalité = min(2 × jours, 50) ; jours &lt; 0 → exception"),
+ ("Trouver la borne", "2 × jours = 50 → jours = 50 ÷ 2 = 25"),
+ ("Valeurs à tester", "−1 · 0 · 1 · 24 · 25 · 26 · un grand nombre"),
+ ("À toi", "calcule l'attendu de chaque valeur avec la formule, puis compare au corrigé")], "Méthode de calcul — trouver où le plafond commence")}
+{METHODE(["<b>Q1</b> : peutEmprunter → limites 2 / 3 emprunts, abonnement fini hier / aujourd'hui, un livre en retard ; dateRetour → avec et sans prolongation (compte les jours sur un calendrier).",
+ "<b>Q2</b> : @ParameterizedTest + @CsvSource pour les valeurs ci-dessus ; assertThrows pour −1.",
+ "<b>Q3-Q4</b> : un scénario par règle (limite de 3, retard, prolongation, livre réservé) ; intégration = emprunts ↔ catalogue, réservations, e-mail, paiement."])}
+{REFS("K7", "K8", label="corrigé")}
+""")
+
 # ---------------------------------------------------------------- cas 1 : virement bancaire
 add("K1", K, "Cas 1 « BankEasy » — virement en ligne : énoncé", f"""
 <p class="sm">Même forme que l'étude de cas « train » et le TD MediShop. Durée conseillée : 45-50 min.</p>
@@ -785,7 +1146,7 @@ add("K1", K, "Cas 1 « BankEasy » — virement en ligne : énoncé", f"""
 {OL(["Pour chaque élément, indiquer le niveau ou le type de test : calcul des frais · échange application ↔ service SMS · 2 000 virements par minute · tentative de virement sans OTP · validation par la direction. (3 pts)",
  "Rédiger 3 scénarios de test : nominal, alternatif (OTP erroné puis correct), erreur (solde insuffisant). (5 pts)",
  "Construire au moins 15 cas de test couvrant valeurs limites, erreurs et combinaisons (ID, description, données, résultat attendu, type). (7 pts)",
- "Campagne : 30 tests, 24 conformes. Anomalies : frais de 100 DH sur 20 000 DH · pas de blocage après 3 OTP faux · bénéficiaire ajouté il y a 2 h accepté · 10 DH refusé · « Virment » sur le bouton · historique en 6 s (exigé 3 s). Calculer le taux, prioriser (1-6), rédiger une fiche d'anomalie, décider. (5 pts)"])}
+ "Campagne : 30 tests, 24 conformes. Anomalies :<br>· frais de 100 DH sur 20 000 DH · pas de blocage après 3 OTP faux<br>· bénéficiaire ajouté il y a 2 h accepté · 10 DH refusé<br>· « Virment » sur le bouton · historique en 6 s (exigé 3 s).<br>Calculer le taux, prioriser (1-6), rédiger une fiche d'anomalie, décider. (5 pts)"])}
 {KEY("Lire l'énoncé en surlignant chaque NOMBRE : 10, 20 000, 50 000, 24 h, 0,5 %, 5, 50, 6 chiffres, 3 min, 3 erreurs, 35. Chaque nombre = au moins 2 cas limites.")}
 """)
 
@@ -847,7 +1208,7 @@ add("K4", K, "Cas 2 « FoodGo » — commande de repas : énoncé", f"""
  "Écrire 3 scénarios : nominal bout-en-bout, alternatif (coupon + espèces), erreur (paiement refusé). (4 pts)",
  "Construire les cas de test des calculs et des limites (au moins 15). (6 pts)",
  "Citer les tests d'intégration et la suite de non-régression à prévoir. (2 pts)",
- "Campagne : 40 tests, 33 conformes. Anomalies : frais facturés pour un panier de 200 DH · livraison gratuite calculée avant le coupon · commande acceptée à 23:00 · double débit sur double clic · 11 articles acceptés · statut jamais passé à « En préparation » · icône mal alignée. Taux, priorités, décision. (4 pts)"])}
+ "Campagne : 40 tests, 33 conformes. Anomalies :<br>· frais facturés pour un panier de 200 DH · livraison gratuite calculée avant le coupon<br>· commande acceptée à 23:00 · double débit sur double clic<br>· 11 articles acceptés · statut jamais passé à « En préparation » · icône mal alignée.<br>Taux, priorités, décision. (4 pts)"])}
 {KEY("Piège caché : R3 calcule la gratuité APRÈS le coupon. 220 DH avec coupon = 198 DH → frais payants. Le prof adore ce genre de combinaison (comme TRAIN20).")}
 """)
 
@@ -884,7 +1245,7 @@ add("K6", K, "Cas 2 « FoodGo » — corrigé Q3, Q4 et Q5", f"""
  ["F14", "Espèces, total 500,01", "&gt; 500", "Refusé, carte proposée", "Limite"], ["F15", "Plat indisponible", "R6", "Bouton « ajouter » inactif", "Erreur"],
  ["F16", "Double clic « Payer »", "R7", "Un seul débit, une seule commande", "Régression"]], [8, 30, 24, 26, 12], cls="t ct")}
 {Q("4", "Intégration et non-régression", "2 pts")}
-{A("<b>Intégration</b> : application ↔ paiement (accepté, refusé, délai dépassé) · application ↔ cartographie (distance) · application ↔ restaurant (statut « En préparation »). <b>Non-régression</b> : F02, F04, F05, F08, F12, F14, F16 + SC-01, rejoués automatiquement à chaque version (CI).")}
+{A("<p><b>Intégration</b> :</p>" + UL(["application ↔ paiement (accepté, refusé, délai dépassé)", "application ↔ cartographie (distance)", "application ↔ restaurant (statut « En préparation »)"]) + "<p><b>Non-régression</b> : F02, F04, F05, F08, F12, F14, F16 + SC-01, rejoués automatiquement à chaque version (CI).</p>")}
 {Q("5", "Résultats", "4 pts")}
 <div class="calc">Taux = 33 ÷ 40 × 100 = 82,5 %   ·   7 anomalies</div>
 {T(["Anomalie", "Priorité"], [["Double débit sur double clic", "<b>2 Critique</b>"], ["Statut jamais « En préparation » (restaurant non notifié)", "<b>2 Critique</b>"],
@@ -931,11 +1292,411 @@ add("K8", K, "Cas 3 « BiblioNet » — scénarios, intégration, régression", 
  "La distinction <b>unitaire</b> (méthode) / <b>intégration</b> (modules) / <b>interface</b> (parcours)."])}
 """)
 
+# =================================================================== T examens réels 2025-26 du Pr El Fahssi
+T_ = "T · Examens réels 2025-26 du Pr El Fahssi corrigés"
+
+J_TEMP = """import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+class TemperatureConverterTest {
+    private static final double DELTA = 0.001;   // tolérance : calculs en double
+    private TemperatureConverter conv;
+
+    @BeforeEach void setUp() { conv = new TemperatureConverter(); }
+
+    // ---- Celsius -> Fahrenheit : F = C * 9/5 + 32
+    @Test void zeroCelsius()  { assertEquals(32.0,  conv.celsiusToFahrenheit(0),   DELTA); }
+    @Test void eauBout()      { assertEquals(212.0, conv.celsiusToFahrenheit(100), DELTA); }
+    @Test void corpsHumain()  { assertEquals(98.6,  conv.celsiusToFahrenheit(37),  DELTA); }
+    @Test void moins40()      { assertEquals(-40.0, conv.celsiusToFahrenheit(-40), DELTA); }
+    @Test void decimal()      { assertEquals(77.9,  conv.celsiusToFahrenheit(25.5),DELTA); }
+
+    // ---- Fahrenheit -> Celsius : C = (F - 32) * 5/9
+    @Test void trenteDeuxF()  { assertEquals(0.0,   conv.fahrenheitToCelsius(32),  DELTA); }
+    @Test void deuxCentDouze(){ assertEquals(100.0, conv.fahrenheitToCelsius(212), DELTA); }
+    @Test void zeroF()        { assertEquals(-17.778, conv.fahrenheitToCelsius(0), DELTA); }
+    @Test void moins40F()     { assertEquals(-40.0, conv.fahrenheitToCelsius(-40), DELTA); }
+
+    // ---- Aller-retour : C -> F -> C redonne la valeur de départ
+    @Test void allerRetour() {
+        double c = 21.3;
+        assertEquals(c, conv.fahrenheitToCelsius(conv.celsiusToFahrenheit(c)), DELTA);
+    }
+
+    // ---- Version paramétrée (bonus) : une ligne = un cas de test
+    @ParameterizedTest
+    @CsvSource({"0,32", "100,212", "37,98.6", "-40,-40", "-273.15,-459.67"})
+    void tableCtoF(double celsius, double attendu) {
+        assertEquals(attendu, conv.celsiusToFahrenheit(celsius), DELTA);
+    }
+}"""
+
+J_RESA = """import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+class ReservationServiceTest {
+    private ReservationService service;
+
+    @BeforeEach void setUp() { service = new ReservationService(); }
+
+    // 1. Valeurs limites du nombre de places (règle : 1 à 6)
+    @Test void places1_limiteMin()  { assertTrue(service.isSeatNumberValid(1)); }
+    @Test void places3_nominal()    { assertTrue(service.isSeatNumberValid(3)); }
+    @Test void places6_limiteMax()  { assertTrue(service.isSeatNumberValid(6)); }
+    @Test void places0_sousMin()    { assertFalse(service.isSeatNumberValid(0)); }
+    @Test void places7_surMax()     { assertFalse(service.isSeatNumberValid(7)); }
+    @Test void placesNegatif()      { assertFalse(service.isSeatNumberValid(-2)); }
+
+    // 2. Numéro de carte : valide / invalide / null (règle : 16 chiffres)
+    @Test void carte16Chiffres() {
+        assertTrue(service.isCardNumberValid("4111111111111111")); }
+    @Test void carte15Chiffres() {
+        assertFalse(service.isCardNumberValid("411111111111111")); }
+    @Test void carte17Chiffres() {
+        assertFalse(service.isCardNumberValid("41111111111111112")); }
+    @Test void carteAvecLettres() {
+        assertFalse(service.isCardNumberValid("4111ABCD11111111")); }
+    @Test void carteAvecEspaces() {
+        assertFalse(service.isCardNumberValid("4111 1111 1111 1111")); }
+    @Test void carteVide()        { assertFalse(service.isCardNumberValid("")); }
+    @Test void carteNull()        { assertFalse(service.isCardNumberValid(null)); }
+
+    // 3. Calcul du prix total = price * seats
+    @Test void prixTotal() {
+        assertEquals(150.0, service.calculateTotalPrice(50.0, 3), 0.001);
+    }
+    @Test void prixTotalUnePlace() {
+        assertEquals(45.5, service.calculateTotalPrice(45.5, 1), 0.001);
+    }
+    @Test void prixTotalSixPlaces() {
+        assertTrue(service.calculateTotalPrice(40.0, 6) == 240.0); // variante assertTrue
+    }
+
+    // 4. Cas d'erreur avec exception
+    @Test void prixZero() {
+        assertThrows(IllegalArgumentException.class,
+                     () -> service.calculateTotalPrice(0, 2));
+    }
+    @Test void prixNegatif() {
+        assertThrows(IllegalArgumentException.class,
+                     () -> service.calculateTotalPrice(-10, 2));
+    }
+    @Test void zeroPlace() {
+        assertThrows(IllegalArgumentException.class,
+                     () -> service.calculateTotalPrice(50, 0));
+    }
+}"""
+
+J_FORM = """import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+class FormulaireTest {
+    private static final String URL = "http://www.formulaire.local";
+    private WebDriver driver;
+
+    @BeforeEach void setUp()    { driver = new ChromeDriver(); driver.get(URL); }
+    @AfterEach  void tearDown() { if (driver != null) driver.quit(); }
+
+    private WebElement user()   { return driver.findElement(By.id("username")); }
+    private WebElement pass()   { return driver.findElement(By.id("pass")); }
+    private WebElement submit() {
+        return driver.findElement(By.cssSelector("input[type='submit']"));
+    }
+    // validation HTML5 du navigateur : true si le champ respecte required / minlength
+    private boolean valide(WebElement e) {
+        return (Boolean) ((JavascriptExecutor) driver)
+                .executeScript("return arguments[0].checkValidity();", e);
+    }
+
+    @Test void TF1_champsPresents() {
+        assertTrue(user().isDisplayed());
+        assertTrue(pass().isDisplayed());
+        assertEquals("password", pass().getAttribute("type"));      // saisie masquée
+        assertEquals("Sign in", submit().getAttribute("value"));
+    }
+    @Test void TF2_motDePasseVide_bloque() {
+        user().sendKeys("ali");
+        submit().click();
+        assertFalse(valide(pass()));                                // required
+        assertFalse(pass().getAttribute("validationMessage").isEmpty());
+    }
+    @Test void TF3_7caracteres_refuse() {                          // limite min - 1
+        pass().sendKeys("Abc1234");
+        assertFalse(valide(pass()));
+    }
+    @Test void TF4_8caracteres_accepte() {                         // limite min
+        pass().sendKeys("Abc12345");
+        assertTrue(valide(pass()));
+    }
+    @Test void TF6_formulaireValide() {
+        user().sendKeys("ali");
+        pass().sendKeys("Azerty@2026");
+        assertTrue(valide(user()) && valide(pass()));            // prêt à l'envoi
+        submit().click();
+    }
+    @Test void TF7_usernameVide_nonControle() {  // pas d'attribut required
+        pass().sendKeys("Azerty@2026");
+        assertTrue(valide(user()));   // passe → anomalie à signaler
+    }
+}"""
+
+S_TEMP = """public class TemperatureConverter {
+    // Convertit des degrés Celsius en Fahrenheit
+    public double celsiusToFahrenheit(double celsius) {
+        return (celsius * 9 / 5) + 32;
+    }
+    // Convertit des degrés Fahrenheit en Celsius
+    public double fahrenheitToCelsius(double fahrenheit) {
+        return (fahrenheit - 32) * 5 / 9;
+    }
+}"""
+
+S_RESA = """public class ReservationService {
+    public boolean isSeatNumberValid(int seats) {
+        return seats >= 1 && seats <= 6;
+    }
+    public boolean isCardNumberValid(String cardNumber) {
+        return cardNumber != null && cardNumber.matches("\\\\d{16}");
+    }
+    public double calculateTotalPrice(double price, int seats) {
+        if (price <= 0 || seats < 1) {
+            throw new IllegalArgumentException();
+        }
+        return price * seats;
+    }
+}"""
+
+S_HTML = """<div>
+  <label for="username">Username:</label>
+  <input type="text" id="username" name="username" />
+</div>
+<div>
+  <label for="pass">Password (8 characters minimum):</label>
+  <input type="password" id="pass" name="password" minlength="8" required />
+</div>
+<input type="submit" value="Sign in" />"""
+
+add("T0", T_, "Résumé T : les 2 vrais sujets du Pr El Fahssi", f"""
+{CLAIR("DS et examen final 2025-26 : <b>même recette</b>. Un formulaire avec des règles → un tableau de cas de test ; une classe Java → une classe JUnit 5 ; (final) un formulaire HTML → des tests Selenium.")}
+{FLOW([("Règles", "le tableau du sujet"), ("Classes", "valides / invalides"), ("Limites", "2 côtés de chaque borne"), ("Tableau", "ID · titre · données · attendu"), ("JUnit", "assertTrue / False / Equals / Throws"), ("Selenium", "By.id + vérification")], dark=(2,), per_row=6)}
+{CALC([("Formule", "F = C × 9/5 + 32   ·   C = (F − 32) × 5/9"),
+ ("Exemple C → F", "C = 20 → 20 × 9 = 180 → 180 ÷ 5 = 36 → 36 + 32 = <b>68 °F</b>"),
+ ("Exemple F → C", "F = 50 → 50 − 32 = 18 → 18 × 5 = 90 → 90 ÷ 9 = <b>10 °C</b>"),
+ ("Dans le test", "assertEquals(68.0, conv.celsiusToFahrenheit(20), 0.001) — l'attendu vient de TON calcul (oracle)")], "Calcul 1 — préparer l'oracle de TemperatureConverter")}
+{CALC([("Code donné", "if (price &lt;= 0 || seats &lt; 1) throw … ; return price * seats;"),
+ ("Appel", "calculateTotalPrice(50, 7)"),
+ ("Tester le if", "50 &lt;= 0 ? non · 7 &lt; 1 ? non → pas d'exception"),
+ ("Résultat", "50 × 7 = <b>350</b>"),
+ ("Conclure", "7 places sont acceptées alors que la règle dit 1 à 6 → défaut à signaler")], "Calcul 2 — exécuter le code à la main pour trouver un défaut")}
+{RESUME(["DS = recherche de vols (7 champs) + JUnit de TemperatureConverter.", "Final = cinéma (≥ 8 cas) + JUnit de ReservationService + Selenium d'un formulaire HTML.",
+ "Un cas invalide = <b>une</b> erreur, les autres champs valides ; écrire la date du jour supposée.", "double → <b>delta 0.001</b> ; String → tester <b>null</b> et vide ; exception → assertThrows.",
+ "HTML5 required / minlength : le navigateur bloque l'envoi → checkValidity()."])}
+{KEY("Fais TS1 (DS) puis TS2-TS3 (final) en 2 h chacun, documents ouverts, AVANT de lire T2-T7.")}
+""")
+
+add("TS1", T_, "Sujet réel — Devoir surveillé S1 2025-26 (sans réponse)", f"""
+{SJ("Devoir surveillé 1er semestre 2025-2026 · Test logiciel et DevOps · 2 h 00 · 5e année · Pr El Fahssi · <b>Documents autorisés</b>", '''
+<p><b>Exercice I.</b> Une compagnie aérienne souhaite valider le <b>module de recherche de vols</b> avant sa mise en production. L'application web propose un formulaire avec les champs suivants :</p>''' + T(["Champ", "Type / règle fonctionnelle"], [
+ ["Ville de départ", "Doit être choisie dans une liste déroulante (ex. Casablanca, Paris, Madrid, Londres…). Champ obligatoire."],
+ ["Ville d'arrivée", "Doit être choisie dans la liste déroulante. Ne peut pas être identique à la ville de départ. Champ obligatoire."],
+ ["Date de départ", "Format JJ/MM/AAAA. Doit être ≥ à la date du jour (pas de vol dans le passé). Champ obligatoire."],
+ ["Date de retour", "Optionnelle. Si saisie, elle doit être <b>postérieure à la date de départ</b>."],
+ ["Nombre de passagers", "Valeur entière comprise entre 1 et 9 inclus. Champ obligatoire."],
+ ["Classe", "Choix obligatoire parmi : Economique, Affaires, Première."],
+ ["Bouton « Rechercher »", "Actif seulement si tous les champs obligatoires sont remplis et valides."]], [24, 76], cls="t") + '''
+<p><b>1.</b> Proposer un <b>jeu de cas de test</b> couvrant toutes les classes et les limites. Pour chaque cas, indiquer : <b>ID</b> du test (ex. TC01), le <b>titre</b>, les <b>données d'entrée</b>, le <b>résultat attendu</b>.</p>
+<p><b>Exercice II.</b> Écrire des tests unitaires JUnit qui comparent les résultats d'une méthode de conversion à une valeur attendue, <b>de la classe TemperatureConverter.java</b>.</p>''' + CODE(S_TEMP))}
+{METHODE(["<b>I</b> : fais d'abord le tableau <b>classes valides / invalides / limites</b> pour chaque champ, puis transforme chaque case en un TC.",
+ "<b>I</b> : écris une hypothèse « date du jour J = … » ; limites : J−1 / J pour le départ, départ / départ + 1 pour le retour, 0 / 1 / 9 / 10 passagers.",
+ "<b>I</b> : n'oublie pas le bouton (inactif si un champ obligatoire manque) et la ville d'arrivée = départ.",
+ "<b>II</b> : calcule tes valeurs attendues avec les formules (calcul 1 de T0) : choisis 0, 100, une valeur décimale, un négatif ; pense à l'aller-retour C → F → C.",
+ "<b>II</b> : @BeforeEach, delta pour les double, un @Test par valeur (ou @ParameterizedTest)."])}
+{REFS("T2", "T3", "T4", label="corrigé")}
+""")
+
+add("TS2", T_, "Sujet réel — Examen final S1 2025-26, ex. 1 et 2", f"""
+{SJ("Examen final 1er semestre 2025-2026 · Test logiciel et Devops · 2 h 00 · SDDI 5 · Pr El Fahssi · <b>Documents autorisés</b>", '''
+<p><b>Exercice 1.</b> Une application de <b>réservation de billets de cinéma</b> permet à un utilisateur de réserver des places en ligne.</p>
+<p><b>Fonctionnalités</b> : choix du film · choix de la séance (date + heure) · nombre de places (1 à 6) · paiement par carte bancaire.</p>
+<p><b>Règles de gestion</b> : un film doit être sélectionné · une séance doit être disponible · le nombre de places doit être compris entre <b>1 et 6</b> · le paiement est accepté uniquement si la carte est valide · si une règle n'est pas respectée → message d'erreur · si tout est correct → confirmation de réservation.</p>
+<p><b>1.</b> Identifier : les <b>cas nominaux</b> · les <b>cas d'erreur</b> · les <b>cas limites</b>.<br><b>2.</b> Rédiger <b>au moins 8 cas de test</b> dans le tableau : | ID | Scénario | Données d'entrée | Résultat attendu | Type de test |</p>
+<p><b>Exercice 2.</b> On vous donne la classe suivante :</p>''' + CODE(S_RESA) + '''
+<p><b>1.</b> Créer une classe de test <b>JUnit 5</b>.<br><b>2.</b> Tester : les valeurs limites pour le nombre de places · un numéro de carte valide / invalide / null · le calcul du prix total · les cas d'erreur avec exception. Utiliser : assertTrue, assertFalse · assertThrows.</p>''')}
+{METHODE(["<b>Ex. 1</b> : fais 3 colonnes nominal / erreur / limite avant le tableau. Limites : places 0 · 1 · 6 · 7 ; carte 15 · 16 · 17 chiffres ; séance presque pleine.",
+ "<b>Ex. 1</b> : chaque ligne du tableau ne change qu'une donnée ; colonne « type » toujours remplie.",
+ "<b>Ex. 2</b> : lis chaque méthode et cherche sa <b>règle</b> (≥ 1 et ≤ 6 ; 16 chiffres ; prix &gt; 0 et places ≥ 1). Teste chaque côté de chaque règle.",
+ "<b>Ex. 2</b> : isCardNumberValid(null) plante-t-il ? Regarde l'ordre des conditions avec &amp;&amp;. Exécute à la main calculateTotalPrice avec 7 places (T0)."])}
+{REFS("T5", "T6", label="corrigé")}
+""")
+
+add("TS3", T_, "Sujet réel — Examen final, ex. 3 (tests du formulaire)", f"""
+{SJ("Examen final 2025-26 (suite) · page 2", '''
+<p><b>Exercice 3.</b></p>''' + CODE(S_HTML) + '''
+<p><b>Écrire des tests automatisés pour valider ce formulaire.</b> (Lien : www.formulaire.local)</p>''')}
+{METHODE(["Liste les règles cachées dans le HTML (id, type=password, minlength=8, required, value) ; pour chacune, un test. Limite : 7 et 8 caractères.",
+ "Structure @BeforeEach (driver + get) · @Test · @AfterEach (quit). Ajoute <i>http://</i> devant l'adresse.",
+ "Le champ username a-t-il un <b>required</b> ? Y a-t-il une balise &lt;form&gt; ? Que dois-tu signaler ?",
+ "Le navigateur bloque l'envoi sans texte d'erreur dans la page : comment lire la validation HTML5 ? (checkValidity, E10 / P4)."])}
+{REFS("T7", label="corrigé")}
+""")
+
+add("T1", T_, "Les 2 sujets réels 2025-26 · ce qu'ils nous apprennent", f"""
+<p class="sm">Photos d'un camarade (<i>TestLogicielDevOps/Examens/</i>) : <b>notre</b> prof, Pr <b>El Fahssi</b>, SDDI 5, 2 h, <b>documents autorisés</b>.</p>
+{T(["Sujet", "Exercices", "Corrigé"], [
+ ["<b>Devoir surveillé</b> S1 2025-26", "I. Module de <b>recherche de vols</b> (formulaire de 7 champs) : proposer un <b>jeu de cas de test</b> couvrant toutes les classes et limites (ID, titre, données d'entrée, résultat attendu)<br>II. Tests unitaires <b>JUnit</b> de la classe <b>TemperatureConverter</b>", "T2-T4"],
+ ["<b>Examen final</b> S1 2025-26", "1. <b>Réservation de billets de cinéma</b> : identifier cas nominaux, d'erreur, limites ; rédiger <b>≥ 8 cas de test</b> en tableau<br>2. Classe de test <b>JUnit 5</b> pour <b>ReservationService</b> (assertTrue, assertFalse, assertThrows)<br>3. Tests automatisés (<b>Selenium</b>) d'un formulaire de connexion HTML", "T5-T7B"]], [20, 68, 12])}
+{H("Leçons pour le 19/12")}
+{UL(["L'examen est <b>pratique</b> : 1 tableau de cas de test + 1 classe JUnit + (en final) 1 test Selenium. Pas de QCM, pas de question de DevOps dans ces deux sujets.",
+ "Le schéma est <b>toujours le même</b> : règles de gestion → classes valides / invalides → <b>valeurs limites</b> → tableau → code de test.",
+ "Les règles cachent des <b>bornes</b> à tester des deux côtés : « 1 à 6 », « 1 et 9 inclus », « ≥ date du jour », « postérieure à », « minlength 8 », « 16 chiffres ».",
+ "En JUnit, il attend : <b>@BeforeEach</b>, un test par cas, <b>assertTrue / assertFalse</b> pour les validations, <b>assertEquals avec delta</b> pour les double, <b>assertThrows</b> pour les exceptions, et le cas <b>null</b>.",
+ "Documents autorisés : imprime P1-P4 (code JUnit / Selenium) et T2-T7 ; le temps manque pour chercher, connais le gabarit par cœur."])}
+{KEY("Ces deux sujets réels corrigent la partie A : la partie V « examen théorique » reste utile pour les questions de cours, mais entraîne-toi d'abord sur T, P et K.")}
+""")
+
+add("T2", T_, "DS — Ex. I recherche de vols : classes et valeurs limites", f"""
+<div class="box"><b>Formulaire</b>{UL(["<b>ville de départ</b> (liste, obligatoire) · <b>ville d'arrivée</b> (liste, obligatoire, ≠ départ)", "<b>date de départ</b> (JJ/MM/AAAA, ≥ date du jour, obligatoire) · <b>date de retour</b> (optionnelle, <b>postérieure</b> au départ)", "<b>passagers</b> (entier 1 à 9 inclus, obligatoire) · <b>classe</b> (Économique, Affaires, Première, obligatoire)", "bouton <b>Rechercher</b> actif seulement si les champs obligatoires sont remplis et valides"])}</div>
+<p class="sm"><b>Hypothèses à écrire</b> : date du jour J = 15/01/2026 ; « postérieure » = strictement après (le retour le même jour est refusé) ; un champ invalide laisse le bouton <b>inactif</b> et affiche un message.</p>
+{T(["Champ", "Classes valides", "Classes invalides", "Valeurs limites à tester"], [
+ ["Ville de départ", "Une ville de la liste", "Vide (non choisie)", "—"],
+ ["Ville d'arrivée", "Une ville ≠ départ", "Vide · <b>identique</b> au départ", "départ = arrivée"],
+ ["Date de départ", "Format JJ/MM/AAAA, ≥ J", "Vide · date passée · format faux · date inexistante", "<b>J−1</b> (refus) · <b>J</b> (accepté) · J+1"],
+ ["Date de retour", "Vide (aller simple) · &gt; départ", "≤ départ · format faux", "<b>départ</b> (refus) · <b>départ + 1</b> (accepté)"],
+ ["Passagers", "Entier de 1 à 9", "0 · 10 · négatif · décimal · texte · vide", "<b>0 · 1 · 2 · 8 · 9 · 10</b>"],
+ ["Classe", "Économique · Affaires · Première", "Vide", "—"],
+ ["Bouton", "Actif si tout est valide", "Inactif sinon", "—"]], [17, 27, 30, 26], cls="t ct")}
+{KEY("Méthode du prof : 1 classe valide par champ + 1 cas par classe invalide + les deux côtés de chaque borne. Un cas invalide ne teste qu'UNE erreur à la fois (les autres champs restent valides).")}
+""")
+
+add("T3", T_, "DS — Ex. I jeu de cas de test · Ex. II JUnit TemperatureConverter", f"""
+<p class="xs">Données valides par défaut : Casablanca → Paris, départ 20/01/2026, retour vide, 2 passagers, Économique. Chaque ligne ne change qu'une donnée.</p>
+{T(["ID", "Titre", "Données d'entrée", "Résultat attendu"], [
+ ["TC01", "Aller simple nominal", "valeurs par défaut", "Bouton actif, liste des vols"],
+ ["TC02", "Aller-retour nominal", "retour 27/01/2026", "Vols aller et retour"],
+ ["TC03", "Départ = aujourd'hui", "départ 15/01/2026 (J)", "Accepté (limite)"],
+ ["TC04", "Départ dans le passé", "départ 14/01/2026 (J−1)", "Message d'erreur, bouton inactif"],
+ ["TC05", "Format de date faux", "2026-01-20 · 31/02/2026", "« Format JJ/MM/AAAA / date invalide »"],
+ ["TC06", "Retour le jour du départ", "retour = 20/01/2026", "Refus : doit être postérieure (limite)"],
+ ["TC07", "Retour le lendemain", "retour 21/01/2026", "Accepté (limite)"],
+ ["TC08", "Retour avant le départ", "retour 18/01/2026", "Message d'erreur"],
+ ["TC09", "Arrivée = départ", "Casablanca → Casablanca", "Ville non proposée / erreur"],
+ ["TC10", "Ville de départ vide", "départ non choisi", "Bouton inactif, champ signalé"],
+ ["TC11", "Passagers mini", "1 · puis 9", "Acceptés (limites)"],
+ ["TC12", "Passagers hors bornes", "0 · puis 10", "Refusés, bouton inactif"],
+ ["TC13", "Passagers non entier", "2,5 · abc · −1 · vide", "Refusés"],
+ ["TC14", "Classe non choisie", "classe vide", "Bouton inactif"],
+ ["TC15", "Autres classes", "Affaires · Première", "Acceptées"]], [8, 26, 30, 36], cls="t ct")}
+{H("Ex. II — tests JUnit de TemperatureConverter")}
+{UL(["Formules : <b>F = C × 9/5 + 32</b> · <b>C = (F − 32) × 5/9</b>.", "Valeurs repères : 0 °C = 32 °F · 100 °C = 212 °F · 37 °C = 98,6 °F · <b>−40 = −40</b> (les deux échelles se croisent).", "Toujours un <b>delta</b> (marge de tolérance) avec des double : 37 × 9 / 5 + 32 donne 98.60000000000001."])}
+{REFS("T4", label="classe de test complète")}
+""")
+
+add("T4", T_, "DS — Ex. II la classe de test complète (JUnit 5)", f"""
+{CODE(J_TEMP)}
+{T(["Choix", "Pourquoi"], [["<b>DELTA</b> = 0,001", "Comparer des double avec == échoue à cause des arrondis"], ["0 · 100 · 37", "Valeurs connues du cours de physique : oracle facile à justifier"],
+ ["−40 · −273,15", "Négatifs et cas particulier (égalité des échelles, zéro absolu)"], ["Aller-retour", "Vérifie que les 2 méthodes sont <b>inverses</b> l'une de l'autre"]], [24, 76])}
+""")
+
+add("T5", T_, "Final — Ex. 1 réservation de cinéma : cas et tableau", f"""
+<div class="box"><b>Fonctions</b> : choix du film · choix de la séance (date + heure) · nombre de places (1 à 6) · paiement par carte.<br><b>Règles</b> : film sélectionné · séance disponible · places entre <b>1 et 6</b> · paiement accepté seulement si la carte est valide.<br>Règle non respectée → message d'erreur · tout correct → confirmation.</div>
+{T(["1. Cas nominaux", "Cas d'erreur", "Cas limites"], [[UL(["Film + séance dispo + 2 places + carte valide → confirmation", "Réserver 1 ou 6 places (bornes valides)"]),
+ UL(["Aucun film · aucune séance", "Séance complète / passée", "0 ou 7 places, négatif, vide", "Carte invalide (15 chiffres, lettres) ou vide", "Paiement refusé par la banque"]),
+ UL(["Places : <b>0 · 1 · 6 · 7</b>", "Carte : <b>15 · 16 · 17</b> chiffres", "Séance avec exactement <b>N</b> places restantes et demande de N / N+1"])]], [33, 34, 33])}
+{T(["ID", "Scénario", "Données d'entrée", "Résultat attendu", "Type"], [
+ ["CT01", "Réservation complète", "Film « Dune », 20/01 20 h, 2 places, carte 4111…1111 (16 chiffres)", "Paiement accepté, confirmation + récapitulatif", "Nominal"],
+ ["CT02", "Une seule place", "idem, 1 place", "Confirmation", "Limite (min)"],
+ ["CT03", "Six places", "idem, 6 places", "Confirmation", "Limite (max)"],
+ ["CT04", "Zéro place", "0 place", "« Nombre de places entre 1 et 6 »", "Limite / erreur"],
+ ["CT05", "Sept places", "7 places", "Même message, pas de paiement", "Limite / erreur"],
+ ["CT06", "Pas de film", "film non sélectionné", "« Sélectionnez un film »", "Erreur"],
+ ["CT07", "Séance indisponible", "séance complète ou passée", "« Séance non disponible »", "Erreur"],
+ ["CT08", "Carte 15 chiffres", "411111111111111", "« Carte invalide », pas de débit", "Limite / erreur"],
+ ["CT09", "Carte avec lettres", "4111ABCD11111111", "« Carte invalide »", "Erreur"],
+ ["CT10", "Carte vide", "champ carte vide (null)", "« Carte obligatoire »", "Erreur"],
+ ["CT11", "Places &gt; restantes", "3 places restantes, demande 4", "Refus, places restantes affichées", "Limite"],
+ ["CT12", "Places non numériques", "« deux » · 2,5", "Saisie refusée", "Erreur"]], [8, 18, 30, 30, 14], cls="t ct")}
+""")
+
+add("T6", T_, "Final — Ex. 2 JUnit 5 de ReservationService", f"""
+<div class="calc">isSeatNumberValid(int seats)       → seats &gt;= 1 &amp;&amp; seats &lt;= 6<br>isCardNumberValid(String cardNumber) → cardNumber != null &amp;&amp; cardNumber.matches("\\\\d{{16}}")<br>calculateTotalPrice(double price, int seats) → si price &lt;= 0 || seats &lt; 1 : IllegalArgumentException ; sinon price * seats</div>
+{CODE(J_RESA)}
+""")
+
+add("T6B", T_, "Final — Ex. 2 JUnit 5 (suite) : remarques et assertions", f"""
+{H("2 remarques qui rapportent des points")}
+{A("<p><b>1. isCardNumberValid(null) ne plante pas → assertFalse suffit.</b></p><p>Le test <b>!= null &amp;&amp;</b> court-circuite (s'arrête avant la suite) : matches() n'est jamais appelé sur null.</p>")}
+{A("<p><b>2. Défaut probable : calculateTotalPrice(50, 7) renvoie 350 sans exception.</b></p><p>La règle « 1 à 6 places » n'est pas vérifiée dans le calcul.</p><p>→ Le signaler (fiche d'anomalie) ou appeler isSeatNumberValid avant le calcul.</p>")}
+{H("Quelle assertion pour quelle règle ?")}
+{T(["Règle du sujet", "Assertion", "Tests de T6"], [
+ ["Places 1 à 6 (vrai / faux)", "assertTrue · assertFalse", "places1, places3, places6 · places0, places7, placesNegatif"],
+ ["Carte 16 chiffres (vrai / faux / null)", "assertTrue · assertFalse", "carte16Chiffres · 15, 17, lettres, espaces, vide, null"],
+ ["Prix total = prix × places", "assertEquals (avec delta 0.001) · variante assertTrue(x == 240.0)", "prixTotal, prixTotalUnePlace · prixTotalSixPlaces (variante)"],
+ ["Prix ≤ 0 ou places &lt; 1 → erreur", "assertThrows", "prixZero, prixNegatif, zeroPlace"]], [34, 26, 40])}
+{KEY("Une règle = deux côtés à tester (valide ET invalide). Un double = toujours un delta.")}
+""")
+
+add("T7", T_, "Final — Ex. 3 tests automatisés du formulaire (Selenium)", f"""
+{T(["ID", "Cas", "Donnée", "Attendu"], [["TF1", "Champs présents, mot de passe masqué", "—", "type = password, bouton « Sign in »"], ["TF2", "Mot de passe vide", "« »", "Bloqué (required)"],
+ ["TF3 · TF4", "Limites minlength = 8", "7 · 8 caractères", "Refus · accepté"], ["TF6", "Formulaire valide", "ali / Azerty@2026", "Les 2 champs valides"], ["TF7", "Nom vide", "« »", "<b>Accepté</b> : pas de required → anomalie"]], [14, 34, 22, 30], cls="t ct")}
+{H("À écrire sur la copie")}
+{UL(["<b>checkValidity()</b> (vérifie la validation HTML5 du navigateur : required, minlength) : le navigateur bloque l'envoi <b>sans</b> message dans la page, donc on ne peut pas lire un texte d'erreur.",
+ "Ajouter <i>http://</i> à l'adresse du sujet : driver.get(\"http://www.formulaire.local\").",
+ "<b>À signaler</b> : le HTML donné n'a pas de balise <i>&lt;form&gt;</i>, donc « Sign in » n'envoie rien.",
+ "Hypothèse à écrire : le code réel entoure les champs d'un formulaire."])}
+{H("Lire le code Selenium (T7B)")}
+{T(["Instruction", "En clair"], [
+ ["new ChromeDriver() · driver.get(URL)", "ouvrir Chrome · aller à la page"],
+ ["driver.findElement(By.id(\"pass\"))", "trouver le champ dont l'id est « pass »"],
+ ["By.cssSelector(\"input[type='submit']\")", "trouver le bouton d'envoi"],
+ ["sendKeys(\"Abc1234\") · click()", "taper le texte · cliquer"],
+ ["isDisplayed() · getAttribute(\"type\")", "visible ? · lire un attribut HTML"],
+ ["@BeforeEach · @AfterEach + driver.quit()", "avant chaque test : ouvrir · après : fermer Chrome"]], [46, 54])}
+{REFS("T7B", label="code complet")}
+""")
+
+add("T7B", T_, "Final — Ex. 3 Selenium (suite) : la classe de test", f"""
+{CODE(J_FORM)}
+{KEY("TF7 passe alors que le nom est vide : ce n'est pas un échec du test, c'est une ANOMALIE du formulaire à signaler.")}
+""")
+
 # =================================================================== R examen réel « Qualité logiciel et WorkFlow »
 R = "R · Examen réel 2026-27 « Qualité logiciel » corrigé"
 
+add("R0", R, "Résumé R : qualité logicielle et cas de test", f"""
+{CLAIR("Ce sujet (autre prof, même contenu) a 2 parties : relier des <b>problèmes</b> à des <b>caractéristiques de qualité</b> (ISO 25010) et proposer des solutions ; puis écrire des <b>cas de test de connexion</b>.")}
+{H("Schéma — répondre à la Partie I (une ligne par problème)")}
+{FLOW([("Symptôme", "la phrase de l'énoncé"), ("Problème", "lui donner un nom"), ("Caractéristique", "ISO 25010 + sous-caractéristique"), ("Solution", "action concrète"), ("Vérification", "quel test le prouve")], dark=(2,))}
+{T(["Les 8 caractéristiques ISO 25010", "Question à se poser"], [
+ ["Adéquation fonctionnelle", "Fait-il ce qui est demandé, juste ?"], ["Efficacité de performance", "Est-il assez rapide sous la charge ?"],
+ ["Compatibilité", "Marche-t-il avec les autres systèmes ?"], ["Utilisabilité", "Est-il facile à utiliser ?"], ["Fiabilité", "Marche-t-il sans panne ?"],
+ ["Sécurité", "Protège-t-il données et accès ?"], ["Maintenabilité", "Est-il facile à lire, modifier, tester ?"], ["Portabilité", "S'installe-t-il ailleurs ?"]], [40, 60], cls="t ct")}
+{RESUME(["Toujours la chaîne <b>problème → caractéristique (+ sous-car.) → justification → solution</b>.", "Répondre en <b>tableau</b>, jamais en une ligne.",
+ "Partie II = le cas de connexion du TD1 / R4 : plusieurs cas par situation, avec données et résultat attendu.", "Pour « tentatives répétées », poser une règle (N essais) et tester N−1, N, N+1."])}
+{PIEGES(["Confondre <b>fiabilité</b> (pannes) et <b>maintenabilité</b> (facilité à modifier).", "Révéler qu'un e-mail n'existe pas : le message doit être le même que pour un mauvais mot de passe."])}
+{REFS("R2", "R3", "R4")}
+""")
+
+add("RS1", R, "Sujet réel « Qualité logiciel et WorkFlow » 2026-27", f"""
+{SJ("Examen 1er semestre 2026-27 · Qualité logiciel et WorkFlow · SDDI5 · 2 h · <b>documents non autorisés</b> · Pr Marah", '''
+<p><b>Partie I.</b> Une société de services informatiques développe un logiciel de gestion de production. Après sa mise en place, les utilisateurs rencontrent les problèmes suivants :</p>
+<ol><li>L'application est très lente lorsqu'il y a 200 utilisateurs connectés.</li><li>Certaines fonctionnalités ne fonctionnent pas correctement.</li><li>Le code contient beaucoup de variables non utilisées.</li><li>Chaque modification provoque parfois des erreurs dans d'autres fonctionnalités.</li></ol>
+<p><b>A.</b> Identifier les problèmes de qualité. <b>B.</b> Associer chaque problème à une caractéristique de qualité logicielle. <b>C.</b> Proposer une solution pour chaque problème.</p>
+<p><b>Partie II.</b> On développe une application de connexion avec : e-mail, mot de passe, bouton Connexion. Proposer des cas de test pour chaque situation :</p>
+<ol><li>E-mail valide et mot de passe correct.</li><li>E-mail invalide.</li><li>Mot de passe incorrect.</li><li>Champs vides.</li><li>E-mail inexistant.</li><li>Tentatives de connexion répétées.</li></ol>''')}
+{METHODE(["<b>I.A</b> : donne un <b>nom</b> à chaque problème (ex. « problème de … ») en reprenant les mots de l'énoncé.",
+ "<b>I.B</b> : pour chaque symptôme, pose la question du tableau de R0 qui « répond non » ; ajoute la sous-caractéristique (R2).",
+ "<b>I.C</b> : une solution = une <b>action</b> + l'<b>outil ou le test</b> qui la vérifie (test de charge, analyse statique, tests de non-régression en CI…).",
+ "<b>II</b> : tableau ID · situation · données · étapes · résultat attendu · type. Plusieurs cas par situation (e-mail sans @, sans domaine ; chaque champ vide puis les deux).",
+ "<b>II.6</b> : écris ta règle supposée (blocage après N échecs) et teste N−1, N, N+1. <b>II.5</b> : quel message, pour ne pas aider un pirate ?"])}
+{REFS("R3", "R4", label="corrigé")}
+""")
+
 add("R1", R, "Le sujet réel (Pr Marah, S1 2026-27) · lecture · méthode", f"""
-<p class="sm">Sujet photographié par un camarade : <b>« Qualité logiciel et WorkFlow »</b>, SDDI5, examen 1er semestre 2026-27, 2 h, documents non autorisés, Pr <b>MARAH</b>, 1 page. Le prof et l'intitulé diffèrent de notre module (Pr El Fahssi), mais le contenu est <b>exactement</b> le nôtre : qualité + cas de test. Photo : <i>TestLogicielDevOps/Examens/</i>.</p>
+{UL(["Sujet photographié par un camarade : <b>« Qualité logiciel et WorkFlow »</b>, SDDI5, examen 1er semestre 2026-27, 2 h, documents non autorisés, Pr <b>MARAH</b>, 1 page.", "Le prof et l'intitulé diffèrent de notre module (Pr El Fahssi), mais le contenu est <b>exactement</b> le nôtre : qualité + cas de test.", "Photo : <i>TestLogicielDevOps/Examens/</i>."])}
 {H("Partie I — qualité logicielle")}
 <div class="box">Une société de services informatiques développe un logiciel de gestion de production. Après sa mise en place, les utilisateurs rencontrent les problèmes suivants :
 {OL(["L'application est très lente lorsqu'il y a 200 utilisateurs connectés.", "Certaines fonctionnalités ne fonctionnent pas correctement.", "Le code contient beaucoup de variables non utilisées.", "Chaque modification provoque parfois des erreurs dans d'autres fonctionnalités."])}
@@ -972,13 +1733,31 @@ add("R2", R, "Les caractéristiques de qualité logicielle (ISO 25010)", f"""
 
 add("R3", R, "Corrigé Partie I — problèmes, caractéristiques, solutions", f"""
 {Q("A", "Identifier les problèmes de qualité")}
-{A("<p>(1) <b>Problème de performance</b> : temps de réponse dégradé sous une charge de 200 utilisateurs (montée en charge non maîtrisée). (2) <b>Problème de correction fonctionnelle</b> : des fonctions ne respectent pas leur spécification (défauts / défaillances). (3) <b>Problème de qualité du code</b> : code mort (variables déclarées jamais utilisées), signe d'un code peu soigné et difficile à lire. (4) <b>Problème de régression</b> : un changement casse d'autres fonctionnalités → fort <b>couplage</b> et absence de tests de non-régression.</p>")}
-{Q("B + C", "Caractéristique associée et solution (réponse en tableau)")}
-{T(["Problème", "Caractéristique (ISO 25010)", "Justification", "Solutions proposées"], [
- ["1. Lent à 200 utilisateurs", "<b>Efficacité de performance</b> (comportement temporel, capacité)", "Le temps de réponse dépend de la charge : la capacité prévue n'est pas tenue", "Tests de <b>charge et de montée en charge</b> (JMeter) pour trouver le goulot · optimiser les requêtes (index, pas de requête par ligne) · cache · pool de connexions · ajouter des serveurs (scalabilité) · fixer un objectif mesurable (ex. &lt; 2 s à 200 utilisateurs)"],
- ["2. Fonctionnalités incorrectes", "<b>Adéquation fonctionnelle</b> (exactitude / correction)", "Le résultat produit n'est pas celui de la spécification", "Revoir les <b>exigences</b> avec les utilisateurs · <b>tests fonctionnels</b> boîte noire (classes d'équivalence, valeurs limites) · tests d'<b>acceptation</b> (recette) · matrice exigences ↔ tests · fiches d'anomalie et corrections priorisées"],
- ["3. Variables non utilisées", "<b>Maintenabilité</b> (analysabilité, modifiabilité)", "Le code mort rend le code plus long et plus difficile à comprendre ; il peut cacher un oubli (variable calculée mais jamais utilisée)", "<b>Analyse statique</b> (SonarQube, avertissements du compilateur, linter) · <b>revue de code</b> · <b>refactoring</b> (supprimer le code mort) · règles de codage dans le PQP · contrôle bloquant dans le pipeline CI"],
- ["4. Une modification casse d'autres fonctions", "<b>Maintenabilité</b> (modularité, testabilité) ; effet visible sur la <b>fiabilité</b>", "Modules trop couplés et aucun filet de sécurité de tests", "<b>Tests de non-régression automatisés</b> (JUnit) lancés à chaque commit par l'<b>intégration continue</b> · tests unitaires sur chaque module · <b>analyse d'impact</b> avant modification · réduire le couplage (interfaces, modules) · gestion de versions et revue avant fusion"]], [16, 20, 24, 40], cls="t ct")}
+{A(OL(["<b>Problème de performance</b> : temps de réponse dégradé sous une charge de 200 utilisateurs (montée en charge non maîtrisée).",
+ "<b>Problème de correction fonctionnelle</b> : des fonctions ne respectent pas leur spécification (défauts / défaillances).",
+ "<b>Problème de qualité du code</b> : code mort (variables déclarées jamais utilisées), signe d'un code peu soigné et difficile à lire.",
+ "<b>Problème de régression</b> : un changement casse d'autres fonctionnalités → fort <b>couplage</b> et absence de tests de non-régression."]))}
+{Q("B + C", "Caractéristique associée et solution (une fiche par problème)")}
+{PR("1. Lent à 200 utilisateurs", [
+ ("Caractéristique", "<b>Efficacité de performance</b> (comportement temporel, capacité)"),
+ ("Justification", "Le temps de réponse dépend de la charge : la capacité prévue n'est pas tenue."),
+ ("Solutions", UL(["Tests de <b>charge et de montée en charge</b> (JMeter) pour trouver le goulot (le point qui ralentit)", "Optimiser les requêtes (index, pas de requête par ligne) · cache · pool de connexions", "Ajouter des serveurs (scalabilité)", "Fixer un objectif mesurable (ex. &lt; 2 s à 200 utilisateurs)"]))])}
+{PR("2. Fonctionnalités incorrectes", [
+ ("Caractéristique", "<b>Adéquation fonctionnelle</b> (exactitude / correction)"),
+ ("Justification", "Le résultat produit n'est pas celui de la spécification."),
+ ("Solutions", UL(["Revoir les <b>exigences</b> avec les utilisateurs", "<b>Tests fonctionnels</b> boîte noire (classes d'équivalence, valeurs limites)", "Tests d'<b>acceptation</b> (recette) · matrice exigences ↔ tests", "Fiches d'anomalie et corrections priorisées"]))])}
+{REFS("R3B", label="problèmes 3 et 4")}
+""")
+
+add("R3B", R, "Corrigé Partie I (suite) — problèmes 3 et 4", f"""
+{PR("3. Variables non utilisées", [
+ ("Caractéristique", "<b>Maintenabilité</b> (analysabilité, modifiabilité)"),
+ ("Justification", "Le code mort rend le code plus long et plus difficile à comprendre ; il peut cacher un oubli (variable calculée mais jamais utilisée)."),
+ ("Solutions", UL(["<b>Analyse statique</b> (SonarQube, avertissements du compilateur, linter = outil qui lit le code sans l'exécuter)", "<b>Revue de code</b> · <b>refactoring</b> (supprimer le code mort)", "Règles de codage dans le PQP", "Contrôle bloquant dans le pipeline CI"]))])}
+{PR("4. Une modification casse d'autres fonctions", [
+ ("Caractéristique", "<b>Maintenabilité</b> (modularité, testabilité) ; effet visible sur la <b>fiabilité</b>"),
+ ("Justification", "Modules trop couplés et aucun filet de sécurité de tests."),
+ ("Solutions", UL(["<b>Tests de non-régression automatisés</b> (JUnit) lancés à chaque commit par l'<b>intégration continue</b>", "Tests unitaires sur chaque module", "<b>Analyse d'impact</b> avant modification", "Réduire le couplage (interfaces, modules)", "Gestion de versions et revue avant fusion"]))])}
 {KEY("Le lien avec le « WorkFlow » : intégrer analyse statique + tests unitaires + tests de régression dans le pipeline (commit → build → tests → revue → fusion) corrige durablement les problèmes 3 et 4.")}
 """)
 
@@ -1056,6 +1835,21 @@ add("L2", L, "Qualité, plans et DevOps (A → Z)", GLOSS([
 
 # =================================================================== V examen probable
 V = "V · Examen probable (théorique) + corrigé"
+add("V0", V, "Résumé V : l'examen probable (théorique) en 2 h", f"""
+{CLAIR("Ce sujet a été construit <b>avant</b> de voir les vrais sujets : il entraîne aux <b>questions de cours</b> (QCM, définitions, DevOps) qui peuvent tomber en plus de la pratique.")}
+{H("Schéma — gestion du temps (20 points, 2 h)")}
+{FLOW([("QCM", "4 pts · 10 min"), ("Cours", "5 pts · 20 min"), ("Exercice", "3 pts · 15 min"), ("Étude de cas", "6 pts · 50 min"), ("DevOps", "2 pts · 10 min"), ("Relecture", "15 min")], dark=(3,), per_row=6)}
+{CALC([("Règles", "300 DH / jour · −10 % si ≥ 7 jours · AUTO15 −15 % si montant ≥ 1 000 DH, non cumulable avec −10 %"),
+ ("Données", "exemple : 5 jours + code AUTO15"),
+ ("Montant", "5 × 300 = 1 500 DH"),
+ ("Tester les règles", "5 &lt; 7 → pas de −10 % · 1 500 ≥ 1 000 → AUTO15 possible"),
+ ("Résultat", "1 500 × 0,85 = <b>1 275 DH</b>")], "Calcul type — location de voitures (méthode)")}
+{RESUME(["QCM : relire les pièges du mémo M1 (blanche / noire, système = non fonctionnel, livraison ≠ déploiement).",
+ "Question de cours = définition + rôle + exemple + lien (gabarit A2).", "Exercice « note &gt; 10 » = chaîne de l'erreur + valeurs limites.",
+ "Étude de cas = tableau de cas + taux + priorités + décision justifiée."])}
+{REFS("V1", "VS1", "V2", "V3")}
+""")
+
 add("V1", V, "Sujet probable — 2 h, documents non autorisés", f"""
 <p class="sm">Sujet construit à partir des supports (aucun ancien examen fourni) : mêmes notions et même forme que le TD1, le TD PQP et l'étude de cas.</p>
 {H("Partie I — QCM (4 pts, une seule bonne réponse)")}
@@ -1076,21 +1870,35 @@ add("V1", V, "Sujet probable — 2 h, documents non autorisés", f"""
 {OL(["Différence entre intégration, livraison et déploiement continus. (1)", "Rôle du runner GitLab et intérêt de <b>when: manual</b>. (1)"])}
 """)
 
+add("VS1", V, "Sujet probable — méthode question par question", f"""
+{SJ("Sujet probable · 2 h · documents non autorisés · 20 points · énoncé complet : page V1", T(["Partie", "Points", "Temps conseillé", "Ce qu'on te demande"], [
+ ["I. QCM", "4", "10 min", "8 questions, une seule bonne réponse"], ["II. Cours", "5", "20 min", "IEEE · pilote / souche / oracle · 4 niveaux · DevOps"],
+ ["III. Exercice", "3", "15 min", "note &gt; 10 : erreur, défaut, défaillance + technique"], ["IV. Étude de cas", "6", "50 min", "location de voitures : 12 cas + campagne"],
+ ["V. DevOps", "2", "10 min", "CI / livraison / déploiement · runner · when: manual"]], [20, 10, 18, 52], cls="t ct"))}
+{METHODE(["<b>I</b> : pour chaque question, cherche le <b>mot-clé</b> (« externe » → visible ; « simule » → remplace ; « sans humain » → automatique).",
+ "<b>II</b> : gabarit définition → rôle → exemple → lien (A2). Pour les niveaux : du plus petit au plus grand (E0, pyramide).",
+ "<b>III</b> : compare le code (« &gt; ») et la spécification (« ≥ ») ; la donnée qui montre la différence est la <b>valeur limite</b>. Propose des valeurs juste avant, pile, juste après, et hors de 0-20.",
+ "<b>IV.1</b> : surligne 21, 75, 2 ans, 1, 30, 7 jours, 1 000 DH ; limites des 2 côtés ; calcule chaque montant (calcul type de V0) ; ajoute la combinaison −10 % + AUTO15.",
+ "<b>IV.2</b> : taux = conformes ÷ exécutés × 100 ; priorité selon l'impact (argent faux ? interface ?) ; décision = critères d'arrêt.",
+ "<b>V</b> : qui appuie sur le bouton de mise en production ? personne / un humain → la différence entre les 2 « CD »."])}
+{REFS("V2", "V3", label="corrigé")}
+""")
+
 add("V2", V, "Corrigé — QCM et questions de cours", f"""
 {Q("I", "QCM", "4 pts")}
 {A("1 <b>b</b> · 2 <b>c</b> · 3 <b>b</b> · 4 <b>b</b> · 5 <b>b</b> · 6 <b>a</b> · 7 <b>b</b> · 8 <b>c</b>")}
 {Q("II.1", "Définition du test (IEEE)", "1 pt")}
 {A("Exécution ou évaluation d'un système ou d'un composant, par des moyens automatiques ou manuels, pour vérifier qu'il répond à ses spécifications ou identifier les différences entre résultats attendus et obtenus.")}
 {Q("II.2", "Pilote, souche, oracle", "1,5 pt")}
-{A("<b>Pilote</b> : lit les données de test, appelle le module, compare le résultat à l'oracle. <b>Souche</b> : simule un module appelé non disponible en renvoyant une valeur fixe. <b>Oracle</b> : fournit le résultat attendu, permet le verdict succès / échec. Ils forment l'environnement d'un test unitaire et ne sont pas livrés.")}
+{A(UL(["<b>Pilote</b> : lit les données de test, appelle le module, compare le résultat à l'oracle.", "<b>Souche</b> : simule un module appelé non disponible en renvoyant une valeur fixe.", "<b>Oracle</b> : fournit le résultat attendu, permet le verdict succès / échec."]) + "<p>Ils forment l'environnement d'un test unitaire et ne sont pas livrés.</p>")}
 {Q("II.3", "4 niveaux de test", "1,5 pt")}
-{A("<b>Unitaire</b> (boîte blanche, une fonction) · <b>intégration</b> (composants entre eux) · <b>système</b> (non fonctionnel : performance, stress) · <b>acceptation</b> (exigé par le client) ; aussi régression et bêta.")}
+{A(UL(["<b>Unitaire</b> (boîte blanche, une fonction)", "<b>Intégration</b> (composants entre eux)", "<b>Système</b> (non fonctionnel : performance, stress)", "<b>Acceptation</b> (exigé par le client)"]) + "<p>Aussi : régression et bêta.</p>")}
 {Q("II.4", "DevOps et ses piliers", "1 pt")}
-{A("Ensemble de pratiques qui automatisent les processus entre développement et exploitation : collaboration + automatisation + amélioration continue. Piliers : <b>Culture, Automatisation, Mesure, Partage</b>.")}
+{A("<p><b>Ensemble de pratiques qui automatisent les processus entre développement et exploitation.</b></p><p>= collaboration + automatisation + amélioration continue.</p><p>Piliers (CAMS) : <b>Culture, Automatisation, Mesure, Partage</b>.</p>")}
 {Q("III", "Exercice note > 10", "3 pts")}
-{A("<p><b>Erreur</b> : le développeur a écrit <b>&gt;</b> au lieu de <b>≥</b> (erreur de logique). <b>Défaut</b> : la condition « note &gt; 10 » dans le code. <b>Défaillance</b> : pour 10, « Ajourné » est affiché au lieu de « Admis ».</p><p>Technique : <b>valeurs limites</b> (boîte noire). Valeurs : <b>9,99 · 10 · 10,01 · 0 · 20 · −1 / 21</b> (invalides), plus vide.</p>")}
+{A(UL(["<b>Erreur</b> : le développeur a écrit <b>&gt;</b> au lieu de <b>≥</b> (erreur de logique).", "<b>Défaut</b> : la condition « note &gt; 10 » dans le code.", "<b>Défaillance</b> : pour 10, « Ajourné » est affiché au lieu de « Admis »."]) + "<p>Technique : <b>valeurs limites</b> (boîte noire). Valeurs : <b>9,99 · 10 · 10,01 · 0 · 20 · −1 / 21</b> (invalides), plus vide.</p>")}
 {Q("V", "DevOps", "2 pts")}
-{A("<p><b>CI</b> : build + tests à chaque modification. <b>Livraison continue</b> : CI + déploiement automatisé, prêt à partir, mise en production sur décision humaine. <b>Déploiement continu</b> : tout part en production automatiquement, sans intervention humaine.</p><p><b>Runner</b> : agent (sur la build-vm) qui exécute les jobs du pipeline. <b>when: manual</b> : le déploiement attend un clic → contrôle humain avant la production (livraison continue).</p>")}
+{A(UL(["<b>CI</b> (intégration continue) : build + tests à chaque modification.", "<b>Livraison continue</b> : CI + déploiement automatisé, prêt à partir, mise en production sur décision humaine.", "<b>Déploiement continu</b> : tout part en production automatiquement, sans intervention humaine.", "<b>Runner</b> : agent (sur la build-vm) qui exécute les jobs du pipeline (chaîne d'étapes automatiques).", "<b>when: manual</b> : le déploiement attend un clic → contrôle humain avant la production (livraison continue)."]))}
 """)
 
 add("V3", V, "Corrigé — étude de cas « location de voitures »", f"""
@@ -1118,6 +1926,17 @@ add("V3", V, "Corrigé — étude de cas « location de voitures »", f"""
 """)
 
 # =================================================================== M mémo
+add("M0", "M · Mémo par cœur", "Résumé M : les 2 derniers jours et le jour J", f"""
+{FLOW([("J−2 matin", "TS1 en 2 h, seul"), ("J−2 soir", "TS2-TS3 en 2 h"), ("J−1 matin", "CS1 + KS1-KS3"), ("J−1 soir", "M1 + E12 + A0"), ("Jour J", "imprimer T, P, E12")], dark=(4,))}
+{RESUME(["Documents autorisés (sujets 2025-26) : avoir <b>imprimées</b> les pages JUnit / Selenium (P1-P4, T4, T6, T7) et les calculs E12.",
+ "Lire <b>tout</b> le sujet 5 min ; surligner chaque nombre ; écrire les hypothèses en haut de la copie.",
+ "Tableau de cas : commencer par le nominal, puis les limites, puis les erreurs ; colonne type toujours remplie.",
+ "JUnit : squelette d'abord (@BeforeEach, imports), puis un @Test par ligne du tableau.",
+ "Selenium : @BeforeEach driver + get · locators By.id · assertion · @AfterEach quit.",
+ "Garder 10 min pour relire : ≥ ou &gt; ? null testé ? delta ? décision justifiée ?"])}
+{REFS("M1", "A0", "T0", "E12")}
+""")
+
 add("M1", "M · Mémo par cœur", "Listes, formules, pièges", f"""
 {T(["À savoir", "Contenu"], [
  ["Chaîne de l'erreur", "<b>Erreur</b> (humain) → <b>défaut</b> (code) → <b>défaillance</b> (visible)"],
@@ -1145,16 +1964,24 @@ add("M1", "M · Mémo par cœur", "Listes, formules, pièges", f"""
 DOC.index = [
  ("Acceptation (test)", "E5 L1"), ("Ambiguïtés de spécification", "C4"), ("Assertions JUnit", "E10"), ("Attente explicite", "E10"), ("Bêta-test", "E5"),
  ("Boîte blanche / noire", "E4 X1"), ("Boucle DevOps", "D2"), ("Bugs célèbres", "E1"), ("CAMS (4 piliers)", "D1"), ("Cas de test (méthode)", "E7 C1"),
- ("Chaîne de l'erreur", "E2 X1"), ("CI / CD", "D2 D3"), ("Classes de défaut", "E2"), ("Classifications (5)", "E4"), ("Couverture", "E6"),
+ ("Chaîne de l'erreur", "E2 X1"), ("CI / CD", "D2 D3"), ("Classes de défaut", "E2"), ("Classifications (5)", "E4"), ("Couverture", "E6 E12"),
  ("Critères d'arrêt", "E8 X4"), ("Cycle en V", "E5"), ("Définitions du test", "E1"), ("Déploiement continu", "D2"), ("DevOps (définition)", "D1"),
  ("Erreur / défaut / défaillance", "E2"), ("Étude de cas train", "C1-C4"), ("Examen probable", "V1-V3"), ("Fiche d'anomalie", "E9"), ("Git", "D4"),
  ("GitLab CI (pipeline)", "D4"), ("Intégration (test)", "E5"), ("Lexique", "L1 L2"), ("Livraison continue", "D2 D3"), ("MediShop (TD)", "X3 X4"),
  ("Oracle", "E3"), ("Performance (test)", "E6 R3"), ("Pilote / souche", "E3"), ("Plan de tests", "E8 X5"), ("PQP", "E8 X3"),
  ("Priorité 1-6", "E9 X4"), ("Prix et TRAIN20", "C3"), ("Rapport de tests", "E9"), ("Régression", "E6 C4"), ("Runner", "D4"),
- ("Selenium", "E10 P3 P4"), ("Scénario de test (modèle)", "E11"), ("Gherkin (Étant donné…)", "E11"), ("JUnit (code corrigé)", "P1 P2 K7"),
+ ("Selenium", "E10 P3 P4"), ("Scénario de test (modèle)", "E11"), ("Gherkin (Étant donné…)", "E11"), ("JUnit (code corrigé)", "P1 P2 P2B K7"),
  ("TP corrigés", "P1-P6"), ("Mini-projet étudiants (TD3)", "P5"), ("Pipeline : scénarios", "P6"), ("Virement BankEasy", "K1-K3"), ("FoodGo (livraison)", "K4-K6"),
  ("BiblioNet (bibliothèque)", "K7 K8"), ("Études de cas d'application", "K1-K8 C1-C4"), ("Fiche d'anomalie rédigée", "K3"), ("Statique / dynamique", "E4"), ("Stratégie du prof", "A1 A2"), ("Stress (test)", "E6"), ("Tachegest (plan)", "X5"),
- ("Taux de réussite", "E9 X4"), ("TD1", "X1 X2"), ("Unitaire (test)", "E5 E10"), ("Valeurs limites", "E7 C2"),
+ ("Taux de réussite", "E9 X4"), ("TD1", "X1 X2"), ("Unitaire (test)", "E5 E10"), ("Valeurs limites", "E7 C2 E12"),
  ("ISO 25010 (qualité)", "R2"), ("Connexion : cas de test", "R4 P3"),
- ("Maintenabilité", "R2 R3"), ("Examen réel 2026-27", "R1-R4"),
+ ("Maintenabilité", "R2 R3 R3B"), ("Examens réels 2025-27", "T1-T7B R1-R4"),
+ ("Cinéma / vols / TemperatureConverter", "T2-T7B"),
+ ("Sujets sans réponse", "XS1-VS1"),
 ]
+
+# ---- ordre d'impression : chaque sujet est suivi directement de son corrigé
+DOC.arrange("XS1", "X1", "X2", "XS2", "X3", "XS3", "X4", "X5")
+DOC.arrange("PS1", "P1", "P2", "P2B", "PS2", "P3", "P4", "P5", "P6")
+DOC.arrange("KS1", "K1", "K2", "K3", "KS2", "K4", "K5", "K6", "KS3", "K7", "K8")
+DOC.arrange("T1", "TS1", "T2", "T3", "T4", "TS2", "T5", "T6", "T6B", "TS3", "T7", "T7B")

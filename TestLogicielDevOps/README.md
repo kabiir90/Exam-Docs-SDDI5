@@ -10,7 +10,8 @@ Dossier de travail du module. Déposer ici les supports du prof (PDF, pptx, imag
 | `TD-TP/` | énoncés et corrigés de TD / TP, QCM |
 | `Examens/` | anciens examens, DS, photos de sujets |
 
-Prof : **Pr Khalid El Fahssi**. L'examen est **théorique** ; la pratique (JUnit, Selenium, CI/CD GitLab) est évaluée par le projet et son rapport.
+Prof : **Pr Khalid El Fahssi**. Ses sujets réels 2025-26 (DS + examen final, documents autorisés) sont **pratiques** :
+tableau de cas de test + classe JUnit 5 + tests Selenium. Photos dans `Examens/`, corrigés dans la partie **T** (T1–T7) de `docs/tld.py`.
 
 Aide-mémoire : `docs/tld.py` → `py make_pdf.py tld` → `pdf/TLD_Test_Logiciel_DevOps_Aide_Examen.pdf`
 (stratégie, cours expliqué pas à pas, DevOps, TD corrigés, étude de cas « train », lexique, examen probable corrigé).

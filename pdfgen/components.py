@@ -76,3 +76,54 @@ def COVER(kicker, year, title, badge, subtitle, boxes, howto_title, howto, legen
 {howto}</div>
 <div style="margin-top:3mm;font-size:7.5pt;line-height:1.4">{legend}</div>
 </div>"""
+
+
+# ------------------------------------------------------------ révision v2 : résumés, sujets d'examen, méthodes, calculs
+def FLOW(steps, dark=(), per_row=5):
+    """Schéma en flèches : [(titre, légende), ...]. dark = index des étapes en noir. Coupe en lignes de per_row étapes."""
+    rows = [steps[i:i + per_row] for i in range(0, len(steps), per_row)]
+    out, k = [], 0
+    for r in rows:
+        cells = []
+        for j, (t, c) in enumerate(r):
+            cls = "st dk" if k in dark else "st"
+            cells.append(f'<div class="{cls}"><b>{t}</b>{c}</div>')
+            if j < len(r) - 1:
+                cells.append('<div class="ar">→</div>')
+            k += 1
+        if len(rows) > 1:  # garder la même largeur de boîte sur la dernière ligne
+            for _ in range(per_row - len(r)):
+                cells.append('<div class="ar" style="visibility:hidden">→</div><div class="st" style="visibility:hidden"></div>')
+        out.append('<div class="flow">' + "".join(cells) + "</div>")
+    return "".join(out)
+
+
+def RESUME(points, title="Résumé de la partie en 30 secondes"):
+    """Encadré noir et blanc : les idées essentielles d'une partie (liste)."""
+    return f'<div class="rsm"><div class="rt">{title}</div><ol>' + "".join(f"<li>{p}</li>" for p in points) + "</ol></div>"
+
+
+def PIEGES(items, title="Pièges à éviter"):
+    return f'<div class="pg"><div class="rt">{title}</div><ul>' + "".join(f"<li>{p}</li>" for p in items) + "</ul></div>"
+
+
+def SUJET(head, body):
+    """Énoncé d'examen présenté comme la copie réelle : à faire SEUL avant de lire le corrigé."""
+    return (f'<div class="sujet"><div class="sh"><span>SUJET</span>{head}</div>{body}'
+            '<div class="sf">✎ Fais-le seul, au brouillon, chronomètre en main · ensuite seulement, va au corrigé.</div></div>')
+
+
+def METHODE(steps, title="Méthode — comment trouver la réponse (sans la donner)"):
+    """Étapes de raisonnement / indices, sans la réponse."""
+    return f'<div class="mth"><div class="rt">{title}</div><ol>' + "".join(f"<li>{s}</li>" for s in steps) + "</ol></div>"
+
+
+def CALC(steps, title="Calcul pas à pas"):
+    """Calcul détaillé : [(étape, contenu), ...] ex. ("Formule", "C = G × P"), ("Remplacer", "9 × 4"), ("Résultat", "36")."""
+    rows = "".join(f'<tr><th>{i + 1}. {a}</th><td>{b}</td></tr>' for i, (a, b) in enumerate(steps))
+    return f'<div class="clc"><div class="rt">{title}</div><table>{rows}</table></div>'
+
+
+def REF(code, label="corrigé"):
+    """Renvoi vers une autre page : « → corrigé : X3 · p. 12 » (numéro calculé au montage)."""
+    return f'<span class="ref">→ {label} : {code} · p.&nbsp;[[{code}]]</span>'

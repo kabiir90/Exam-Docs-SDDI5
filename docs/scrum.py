@@ -3,21 +3,23 @@
 import json
 from pathlib import Path
 
-from pdfgen import BOX, CHAIN, COVER, Doc, GLOSS, H, KEY, OL, PR, T, UL
+from pdfgen import BOX, CALC, CHAIN, COVER, Doc, FLOW, GLOSS, H, KEY, METHODE, OL, PIEGES, PR, REF, RESUME, T, UL
+from pdfgen import SUJET as _SUJET
 
 DOC = Doc(
     title="Méthodes Agiles — SCRUM · aide-mémoire",
     footer="Méthodes Agiles — SCRUM · aide-mémoire",
     pdf="SCRUM_Methodes_Agiles_Aide_Examen.pdf",
-    toc_panels=2,
+    toc_panels=4,
+    flow=True,
     cover=COVER(
         kicker="Aide-mémoire · QCM & examen", year="2026 – 2027",
         title="MÉTHODES<br>AGILES", badge="SCRUM", title_size="40", title_lh=".95", title_ls="-.03", badge_ls="-.02",
         subtitle="Examen S1 2026-27 corrigé · études de cas · 198 QCM des TD corrigés · Guide 2020",
         boxes=("<b>5e année SDDI</b><br>Pr. Said NOUH", "<b>Sources</b><br>Cours 26-27 · Guide 2020 · TD2-TD5 · TP Jira · examen S1"),
         howto_title="MODE D'EMPLOI",
-        howto="(1) Lis la question → (2) mot-clé dans l'<b>INDEX (page 4)</b> ou le <b>SOMMAIRE (pages 2-3)</b> → (3) va au <b>code</b> en haut à droite (ex. <b>C3</b> = qui fait quoi) → (4) méthode de réponse <b>A3</b>, examen corrigé <b>X</b>, QCM du prof <b>T</b>.",
-        legend="<b>A</b> Stratégie · <b>X</b> Examen 2026-27 corrigé · <b>S</b> DS1 corrigé · <b>P</b> DS2 probable · <b>L</b> Lexique (définitions) · <b>B</b> Fondamentaux · <b>C</b> Scrum Team · <b>D</b> Événements · <b>E</b> Artefacts · <b>F</b> Pratiques · <b>N</b> Notes / schémas · <b>G</b> Scénarios · <b>K</b> Études de cas · <b>H</b> Banque QCM · <b>T</b> QCM des TD · <b>I</b> Révision éclair",
+        howto="(1) Lis la question → (2) mot-clé dans l'<b>INDEX</b> ou le <b>SOMMAIRE</b> (début du document) → (3) va au <b>code</b> en haut à droite (ex. <b>C3</b> = qui fait quoi) → (4) méthode de réponse <b>A3</b>, examen corrigé <b>X</b>, QCM du prof <b>T</b>.<br><b>Nouveau :</b> chaque partie commence par sa page <b>x0</b> = résumé (schéma + l'essentiel + pièges). Les pages <b>xS</b> (XS1, SS1, KS1, TS1…) = <b>sujet sans réponse</b> : fais-le seul, chronomètre en main, <b>avant</b> de lire le corrigé. Les pages <b>xC</b> = calculs pas à pas.",
+        legend="<b>x0</b> résumé · <b>xS</b> sujet à faire seul · <b>xC</b> calcul pas à pas — <b>A</b> Stratégie · <b>X</b> Examen 2026-27 corrigé · <b>S</b> DS1 corrigé · <b>P</b> DS2 probable · <b>L</b> Lexique (définitions) · <b>B</b> Fondamentaux · <b>C</b> Scrum Team · <b>D</b> Événements · <b>E</b> Artefacts · <b>F</b> Pratiques · <b>N</b> Notes / schémas · <b>G</b> Scénarios · <b>K</b> Études de cas · <b>H</b> Banque QCM · <b>T</b> QCM des TD · <b>W</b> QCM Série 2 · <b>I</b> Révision éclair",
     ),
 )
 add = DOC.add
@@ -46,7 +48,111 @@ table.tq tr td.pt{background:#000;color:#fff;font-weight:700;font-size:6.9pt;pad
 GUIDE = '<span class="gc">GUIDE</span>'
 COURS = '<span class="gc">COURS</span>'
 
+# ------------------------------------------------------------ révision v2 : pages résumé (x0), sujets (xS), calculs (xC)
+EXTRA += """
+.qs{margin:.4mm 0 1mm;padding-left:5mm}.qs li{margin:0 0 .9mm}
+.op{display:block;font-size:7.1pt;margin:.3mm 0 0 .6mm;line-height:1.28}
+.ln{display:inline-block;border-bottom:.7pt dotted #000;min-width:26mm}
+.sujet .pt2{font-weight:700;font-size:7pt;border:.7pt solid #000;border-radius:2mm;padding:0 1mm;margin-left:1mm;white-space:nowrap}
+.sujet h4{margin:1.2mm 0 .4mm;font-size:7.8pt;text-transform:uppercase;letter-spacing:.04em}
+.vr{font-size:6.8pt;line-height:1.5}
+svg.sm0{display:block;width:100%;height:auto;margin:.4mm 0 1.4mm}
+svg.sm0 text{font-family:"Segoe UI",Arial,sans-serif}
+"""
+
+# ------------------------------------------------------------ lisibilité v3 : plus de texte courant sous 7 pt
+EXTRA += """
+.xs{font-size:7.1pt}
+table.qa td,table.sc td{font-size:7.25pt;line-height:1.24}
+table.tq td{font-size:7.3pt;line-height:1.22;padding:.45mm 1.1mm}
+table.tq tr td.pt{font-size:7.3pt;padding:.35mm 1.4mm}
+table.gl td{font-size:7.3pt;line-height:1.24;padding:.5mm 1.2mm}
+.clc th,.clc td{font-size:7.25pt}
+.flow .st{font-size:7.15pt}
+.flow .dec{font-size:7pt}
+.vr{font-size:7.1pt}
+.op{font-size:7.3pt}
+.sujet .sf{font-size:7.1pt}
+.gc{font-size:6.8pt}
+.vf{display:inline-block;background:#000;color:#fff;font-weight:900;font-size:8pt;letter-spacing:.05em;padding:0 1.6mm;border-radius:.6mm;margin:.3mm 0 .2mm}
+"""
+
+
+def SUJET(head, body):
+    """En-tête du sujet regroupé en un seul bloc (sinon la mise en page flex le découpe)."""
+    return _SUJET(f"<div>{head}</div>", body)
+
+
+def VOIR(*codes):
+    """Renvois vers les pages clés d'une partie (numéro de page calculé au montage)."""
+    return '<p class="vr">' + " ".join(REF(c, "voir") for c in codes) + "</p>"
+
+
+def SUMMARY(flow, resume, pieges=None, voir=(), key="", calc="", extra=""):
+    """Page résumé x0 : schéma + résumé + pièges + calcul éventuel + renvois + clé."""
+    out = flow + RESUME(resume)
+    if pieges:
+        out += PIEGES(pieges)
+    out += calc + extra
+    if voir:
+        out += VOIR(*voir)
+    if key:
+        out += KEY(key)
+    return out
+
+
+def PTS(p):
+    return f'<span class="pt2">{p}</span>'
+
+
+def QS(items, start=1):
+    """Questions d'un sujet : [(texte, points ou "")]."""
+    return f'<ol class="qs" start="{start}">' + "".join(f"<li>{q}{PTS(p) if p else ''}</li>" for q, p in items) + "</ol>"
+
+
+def OPTS(opts):
+    """Propositions de QCM avec case à cocher, sans la réponse."""
+    return "".join(f'<span class="op">☐ {chr(97 + i)}) {o}</span>' for i, o in enumerate(opts))
+
+
+def _strip(html):
+    import re
+    return re.sub(r"</?b>", "", html)
+
+
+def _sbox(x, y, w, h, lines, dark=False):
+    fill, fg = ("#000", "#fff") if dark else ("#fff", "#000")
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{fill}" stroke="#000" stroke-width="1.4"/>']
+    n = len(lines)
+    for i, t in enumerate(lines):
+        ty = y + h / 2 + (i - (n - 1) / 2) * 11.5 + 3.5
+        fw, fs = ("800", 10.5) if i == 0 else ("400", 9.6)
+        out.append(f'<text x="{x + w / 2}" y="{ty}" text-anchor="middle" font-size="{fs}" font-weight="{fw}" fill="{fg}">{t}</text>')
+    return "".join(out)
+
 # =================================================================== A stratégie
+add("A0", "A · Stratégie", "Résumé A — comment gagner des points à l'examen", SUMMARY(
+    FLOW([("1. Lire", "souligne chiffres, rôles, contraintes"), ("2. Qui ?", "PO · Developers · Scrum Master"),
+          ("3. Quelle règle ?", "Scrum Guide 2020 (ou cours si cité)"), ("4. Rédiger", "verdict + règle + conséquence"),
+          ("5. Vérifier", "barème, temps, mots exacts")], dark=(3,)),
+    ["Les questions viennent surtout du <b>Scrum Guide 2020</b>. Le cours ajoute quelques pièges (PO organise la Planning, Sprint 0, phases).",
+     "Si la question ne dit pas « selon le cours » : réponds avec <b>le Guide</b>.",
+     "Toute réponse doit être <b>justifiée</b>. Un « Vrai » seul ≈ 0 point.",
+     "Gabarit : <b>verdict + règle du Guide + conséquence (qui agit)</b>.",
+     "Examen 2026-27 : 4 parties → Vrai/Faux (4 pts) · étude de cas (8) · calculs (4) · situations SM (4).",
+     "Timeboxes pour un Sprint d'1 mois : <b>8 h · 15 min · 4 h · 3 h</b>. Sprint ≤ 1 mois.",
+     "Une réponse qui crée un <b>chef</b>, un <b>comité</b>, une <b>sous-équipe</b> ou qui <b>baisse la qualité</b> est fausse."],
+    ["Les mots « toujours / jamais / obligatoire / seul » : vérifie dans le Guide.",
+     "Refinement, Sprint 0, release, vélocité : <b>pas</b> des événements ni des règles du Guide.",
+     "3 piliers ≠ 5 valeurs Scrum ≠ 4 valeurs du Manifeste."],
+    voir=("A1", "A2", "A3", "XS1"),
+    key="Pour chaque réponse, pose-toi 3 questions : Qui ? → Quelle règle ? → Quelle conséquence ?",
+    calc=CALC([("Formule", "temps d'une partie = points × (durée ÷ barème total)"),
+               ("Remplacer", "120 min ÷ 20 pts = 6 min par point"),
+               ("Calculer", "I : 4 × 6 = 24 min · II : 8 × 6 = 48 min · III : 4 × 6 = 24 min · IV : 4 × 6 = 24 min"),
+               ("Conclure", "garde ≈ 5 min pour relire → plan A3 : 20 / 50 / 25 / 20 min")],
+              "Calcul — gérer ses 2 heures")))
+
 add("A1", "A · Stratégie", "Comment le prof pense — règles d'or des QCM", f"""
 {H("1. D'où viennent les questions")}
 {T(["Source", "Poids probable", "Où dans ce document"], [
@@ -108,17 +214,140 @@ add("A3", "A · Stratégie", "Examen S1 2026-27 — comment le sujet est constru
  "Il valorise les <b>chiffres</b> et les <b>contraintes</b> de l'énoncé : réutilise-les (3 mois, 5 devs, Sprints de 2 semaines, 99,5 %, 2 s, loi 09-08)."])}
 """)
 
-add("X1", "X · Examen S1 2026-27 corrigé", "Partie I — Vrai ou Faux justifié [4 pts]", f"""
-<p class="xs muted">0,5 pt par affirmation · recopier le numéro, V ou F, puis 1 à 2 phrases de justification.</p>
-{T(["N°", "Affirmation", "V/F", "Justification attendue"], [
- ["1", "Scrum est particulièrement adapté aux problèmes complexes, où il y a plus d'inconnu que de connu.", "<b>V</b>", "Scrum est fondé sur l'<b>empirisme</b> : dans un domaine complexe (matrice de Stacey), on ne peut pas tout prévoir ; on décide sur des faits observés grâce à la transparence, l'inspection et l'adaptation, Sprint après Sprint."],
- ["2", "Avant une mise en production, une équipe peut planifier un « Sprint de stabilisation » consacré uniquement aux tests.", "<b>F</b>", "Chaque Sprint doit produire un <b>Increment utilisable</b> qui respecte la <b>DoD</b> ; les tests font partie de la DoD et se font <b>dans chaque Sprint</b>. Un Sprint « de stabilisation » sans valeur nouvelle signale du travail non terminé caché : il n'existe pas dans Scrum."],
- ["3", "Le Daily Scrum est une réunion où chaque développeur rend compte de son avancement au Scrum Master.", "<b>F</b>", "Le Daily (15 min) est un événement <b>des Developers pour les Developers</b> : inspecter la progression vers l'<b>Objectif de Sprint</b> et adapter le Sprint Backlog. Ce n'est pas un compte rendu au SM ni au manager ; le SM veille seulement à ce qu'il ait lieu."],
- ["4", "La Revue de Sprint est une session de travail collaborative avec les parties prenantes, et non une simple démonstration.", "<b>V</b>", "Le Guide : la Scrum Team et les parties prenantes inspectent le résultat et décident de la suite ; c'est une <b>session de travail</b>, à ne pas limiter à une présentation. Résultat : un <b>Product Backlog ajusté</b>."],
- ["5", "Le PO peut confier la rédaction d'éléments du Product Backlog aux Developers, mais demeure redevable de leur qualité.", "<b>V</b>", "Le PO peut <b>déléguer</b> le travail sur le Product Backlog, mais il <b>reste responsable</b> (accountable) : contenu, ordre et clarté du backlog restent sa responsabilité."],
- ["6", "Pour être efficaces, les Developers doivent avoir des sous-rôles fixes : analyste, codeur, testeur, rédacteur.", "<b>F</b>", "La Scrum Team n'a <b>ni sous-équipes ni hiérarchie</b> ; les Developers sont <b>pluridisciplinaires et autogérés</b> et décident eux-mêmes qui fait quoi. Les spécialités existent, mais la responsabilité de l'Increment est <b>collective</b>."],
- ["7", "La dette technique et le travail non terminé (undone work) désignent la même chose.", "<b>F</b>", "<b>Undone work</b> = travail requis par la DoD mais pas fait : l'élément n'est pas « Terminé », il ne peut être ni livré ni présenté. <b>Dette technique</b> = coût futur créé par des raccourcis de conception ou de code, qui peut exister même dans un élément « Done ». L'undone work accumulé crée de la dette, mais ce sont deux notions distinctes."],
- ["8", "Une équipe Scrum qui fait appel à des experts externes cesse d'être autogérée.", "<b>F</b>", "Autogérée = l'équipe <b>décide en interne</b> qui fait quoi, quand et comment. Elle peut <b>inviter</b> des personnes extérieures pour conseiller (le Guide le prévoit en Sprint Planning) : c'est elle qui choisit de les solliciter et elle reste responsable de son travail."]], [5, 33, 6, 56])}
+XG = "X · Examen S1 2026-27 corrigé"
+add("X0", XG, "Résumé X — l'examen S1 2026-27 en un coup d'œil", SUMMARY(
+    FLOW([("Partie I", "8 Vrai/Faux justifiés · 4 pts"), ("Partie II", "étude de cas clinique · 8 pts"),
+          ("Partie III", "vélocité, fourchette, burndown · 4 pts"), ("Partie IV", "4 situations : vous êtes SM · 4 pts")], dark=(1,)),
+    ["Durée <b>2 h</b>, documents autorisés. <b>Toute réponse doit être justifiée</b> par la théorie et les règles de Scrum.",
+     "Partie I : écris V ou F + la <b>règle du Guide</b> qui le prouve (1 à 2 phrases).",
+     "Partie II : tu <b>produis</b> les artefacts : Product Goal · Product Backlog (user stories, Fibonacci, rang) · ordre justifié · DoD · Sprint 1.",
+     "Partie III : vélocités moyennes → travail restant <b>cumulé</b> → nombre de Sprints (<b>arrondi au-dessus</b>) → semaines → hypothèses.",
+     "Partie IV : « <b>Je</b> fais… <b>parce que</b> [règle]… valeur… <b>je ne</b> fais pas… ».",
+     "Chaque <b>sujet</b> XS est suivi de son corrigé X : fais-le seul (cache le corrigé avec une feuille), puis compare."],
+    ["Donner une <b>date unique</b> au lieu d'une fourchette.",
+     "Arrondir 3,7 Sprints à 3 : on arrondit <b>toujours au Sprint supérieur</b>.",
+     "Dire que le Sprint Backlog est géré par le SM ou le PO (ce sont les <b>Developers</b>).",
+     "Baisser la DoD ou prolonger le Sprint pour « finir »."],
+    voir=("XS1", "XS2", "XS3", "XS4", "X1", "X5", "XC1"),
+    key="Chaque réponse = verdict + règle + conséquence. Les chiffres de l'énoncé (3 mois, 5 devs, 2 semaines, 99,5 %, 2 s) doivent réapparaître dans ta copie.",
+    calc=CALC([("Formule", "vélocité moyenne = somme ÷ nombre de Sprints · Sprints = restant ÷ vélocité"),
+               ("Remplacer", "exemple neutre : vélocités 20, 24, 16, 22 · restant 75 pts"),
+               ("Calculer", "82 ÷ 4 = 20,5 · 2 plus faibles : (16 + 20) ÷ 2 = 18 · 75 ÷ 20,5 = 3,7 → 4 · 75 ÷ 18 = 4,2 → 5"),
+               ("Conclure", "4 à 5 Sprints de 2 semaines = 8 à 10 semaines (prévision, pas promesse)")],
+              "Calcul type de la Partie III (autres chiffres que l'examen)")))
+
+add("XS1", XG, "Sujet — Partie I : Vrai ou Faux justifié [4 pts]", SUJET(
+    "Examen S1 2026-27 · Méthodes Agiles SCRUM · SDDI5 · <b>2 h</b> · documents autorisés",
+    "<p class='sm'><i>Consigne générale : toute réponse doit être justifiée en s'appuyant sur la théorie et les règles de Scrum ; une réponse non justifiée ne rapporte pas la totalité des points.</i></p>"
+    "<h4>Partie I — Vrai ou Faux ? Justifiez. " + PTS("0,5 pt × 8") + "</h4>"
+    + QS([("Scrum est particulièrement adapté aux problèmes complexes, où il y a plus d'inconnu que de connu.", ""),
+          ("Avant une mise en production, une équipe peut planifier un « Sprint de stabilisation » consacré uniquement aux tests.", ""),
+          ("Le Daily Scrum est une réunion où chaque développeur rend compte de son avancement au Scrum Master.", ""),
+          ("La Revue de Sprint est une session de travail collaborative avec les parties prenantes, et non une simple démonstration.", ""),
+          ("Le PO peut confier la rédaction d'éléments du Product Backlog aux Developers, mais demeure redevable de leur qualité.", ""),
+          ("Pour être efficaces, les Developers doivent avoir des sous-rôles fixes : analyste, codeur, testeur, rédacteur.", ""),
+          ("La dette technique et le travail non terminé (undone work) désignent la même chose.", ""),
+          ("Une équipe Scrum qui fait appel à des experts externes cesse d'être autogérée.", "")]))
+    + METHODE(["Pour chaque phrase, trouve le <b>mot-clé</b> : complexe · Sprint de stabilisation · Daily · Revue · déléguer · sous-rôles · dette / undone · experts externes.",
+               "Cherche la règle : 1 → empirisme (B3) · 2 → Increment + DoD à chaque Sprint (E2) · 3 → à qui sert le Daily ? (D2) · 4 → Review (D3).",
+               "5 → peut-il déléguer ? reste-t-il responsable ? (C2) · 6 → sous-équipes, autogestion (C1) · 7 → lis la DoD (E2) et compare les 2 définitions · 8 → qui décide « qui fait quoi » ? (C1, D2 « inviter »).",
+               "Écris : <b>V ou F</b> + « Selon le Scrum Guide, … » + la conséquence. 2 phrases maximum.",
+               "Méfie-toi des mots absolus (« doivent », « cesse », « uniquement »)."])
+    + REF("X1"))
+
+add("XS2", XG, "Sujet — Partie II : étude de cas clinique [8 pts]", SUJET(
+    "Examen S1 2026-27 · Partie II · ≈ 50 min",
+    "<p class='sm'>Une <b>clinique privée de Casablanca</b> veut une application <b>web et mobile</b>. Un <b>2e site ouvre dans 3 mois</b> : une première version utilisable doit être prête à cette date. Scrum Team : <b>5 Developers</b>, un PO, un SM ; <b>Sprints de 2 semaines</b>.<br>"
+    "<b>Patients</b> : prendre, modifier, annuler un RDV ; voir les disponibilités par spécialité ; rappels ; paiement en ligne. "
+    "<b>Médecins</b> : agenda (consulter, bloquer des créneaux), dossier médical, comptes rendus, ordonnances. "
+    "<b>Secrétaires</b> : RDV pris par téléphone, arrivée des patients, factures. "
+    "<b>Direction</b> : comptes et droits, spécialités et horaires, indicateurs.<br>"
+    "<b>Contraintes</b> : données de santé (authentification forte, chiffrement, <b>loi 09-08</b>) · disponibilité <b>99,5 %</b> · temps de réponse <b>&lt; 2 s</b> · intégration avec la <b>facturation existante</b> et un <b>laboratoire</b> partenaire.</p>"
+    + QS([("Formulez un <b>Product Goal</b> pour les trois prochains mois. En quoi est-il un engagement ?", "1 pt"),
+          ("Construisez le <b>Product Backlog</b> : au moins 12 user stories « En tant que…, je souhaite…, afin de… », dont au moins 2 non fonctionnelles. Estimez chaque élément (Fibonacci) et donnez son rang. Tableau : N° · Élément · Taille · Rang.", "3 pts"),
+          ("Justifiez le rang des <b>3 premiers</b> éléments (valeur, risque, dépendances, ROI).", "1 pt"),
+          ("Proposez une <b>Definition of Done</b> (au moins 4 critères). Pourquoi, sans elle, ni la vélocité ni la Revue de Sprint n'ont de sens ?", "1,5 pt"),
+          ("<b>Sprint 1</b> (capacité ≈ 20 points) : donnez l'Objectif de Sprint, les éléments choisis, ce que contient le Sprint Backlog, qui le crée et qui le gère.", "1,5 pt")], start=1))
+    + METHODE(["Souligne 4 choses dans l'énoncé : <b>échéance</b> · <b>utilisateurs</b> (1 rôle = 1 famille de stories) · <b>contraintes</b> (→ stories NF ou DoD) · <b>équipe</b> (5 devs, 2 semaines, 20 pts).",
+               "Q1 : formule K1 « D'ici…, permettre à… de… en respectant… » + quel artefact a le Product Goal comme engagement ? (E1).",
+               "Q2 : 4 rôles × 3-4 stories = 12+ ; transforme 09-08 et 99,5 % / 2 s en stories NF ; échelle de tailles K1 ; additionne le total et compare à ≈ 6 Sprints × 20 pts.",
+               "Q3 : pour chacun des 3, donne <b>un</b> critère dominant (valeur, dépendance, risque).",
+               "Q4 : banque de critères K1 · puis 2 phrases : vélocité = points <b>Done</b> seulement ; Review = inspection de l'Increment Done (E2).",
+               "Q5 : additionne les tailles <b>dans l'ordre</b> sans dépasser 20 ; Sprint Backlog = pourquoi + quoi + comment (E1, D2)."])
+    + REF("X2") + " " + REF("X3") + " " + REF("X4"))
+
+add("XS3", XG, "Sujet — Partie III : prévision et suivi [4 pts]", SUJET(
+    "Examen S1 2026-27 · Partie III · ≈ 25 min",
+    "<p class='sm'>Plus tard dans le projet, l'équipe a terminé <b>8 Sprints de 2 semaines</b>. Vélocités observées :</p>"
+    + T(["Sprint", "1", "2", "3", "4", "5", "6", "7", "8"], [["Vélocité", "21", "24", "18", "26", "22", "17", "25", "23"]])
+    + QS([("Calculez la <b>vélocité moyenne</b> des 8 Sprints, puis la moyenne des <b>3 Sprints les plus faibles</b>.", "1 pt")], start=6)
+    + "<p class='sm'>Le Product Backlog restant est ordonné ainsi (tailles en points) :</p>"
+    + T(["Rang", "1", "2", "3", "4", "5", "6", "7", "8"], [["Élément", "Agenda partagé", "Doublons", "Paiement", "Rappels", "Dossier médical", "Lenteur", "Labo", "Téléconsult. vidéo"], ["Taille", "8", "3", "13", "5", "21", "5", "13", "13"]])
+    + QS([("Le directeur demande : « Quand la <b>Téléconsultation vidéo</b> sera-t-elle livrée ? » Donnez une <b>fourchette</b> (en Sprints et en semaines) avec le calcul. Expliquez pourquoi une date unique serait trompeuse.", "2 pts"),
+          ("Une équipe montre un <b>burndown</b> qui suit <b>exactement la ligne idéale</b>, Sprint après Sprint. Qu'en pensez-vous ?", "1 pt")], start=7))
+    + METHODE(["Q6 : additionne les 8 valeurs puis ÷ 8. Range les vélocités de la plus petite à la plus grande pour trouver les 3 plus faibles.",
+               "Q7 : le backlog est <b>ordonné</b> → la téléconsultation passe <b>après</b> les rangs 1 à 7. Additionne toutes les tailles jusqu'au rang 8 inclus (colonne « cumul »).",
+               "Divise ce total par la moyenne (optimiste) puis par la moyenne basse (pessimiste). <b>Arrondis au Sprint supérieur.</b> × 2 semaines. Situe la fin : 8 Sprints sont déjà faits.",
+               "« Pourquoi pas une date unique ? » : regarde l'écart des vélocités (17 à 26), le mot <b>émergent</b> (E1) et la phrase du Guide sur les prévisions (K4).",
+               "Q8 : un travail complexe suit-il une droite parfaite ? Pense au pilier <b>transparence</b> (F2, N6)."])
+    + REF("X5") + " " + REF("XC1", "calcul"))
+
+add("XS4", XG, "Sujet — Partie IV : vous êtes le Scrum Master [4 pts]", SUJET(
+    "Examen S1 2026-27 · Partie IV · ≈ 20 min · 1 pt par situation",
+    "<p class='sm'>Pour chaque situation : <b>que faites-vous ?</b> Justifiez par la théorie, les valeurs et les règles de Scrum.</p>"
+    + QS([("<b>« Moins de temps perdu »</b> — L'équipe est en retard. Sous la pression, les Developers veulent <b>supprimer la Rétrospective</b>.", "1 pt"),
+          ("<b>« Un peu plus de temps »</b> — À 3 jours de la fin du Sprint, les tests ne sont pas finis. Les Developers veulent <b>prolonger le Sprint</b> d'un ou deux jours.", "1 pt"),
+          ("<b>Le héros du week-end</b> — Hugo, développeur senior rattaché au DSI et présent 2 jours par semaine, <b>restructure le code le week-end</b> sans prévenir. Lundi, les tests échouent et l'équipe est démotivée.", "1 pt"),
+          ("<b>Compétence rare</b> — Trois Scrum Teams travaillent sur le <b>même Product Backlog</b>. Toutes doivent modifier la base de données ; <b>seule Cindy</b> maîtrise ce domaine.", "1 pt")], start=9))
+    + METHODE(["Réflexe en 4 temps (K5) : <b>qui</b> est responsable ? → <b>quelle règle</b> est menacée ? → <b>action du SM</b> (coacher, faciliter, rendre visible — jamais ordonner) → <b>suite</b> (Rétro, Product Backlog).",
+               "Q9 : quel est le but de la Rétro (pilier <b>adaptation</b>) ? Quelle est sa timebox pour un Sprint de 2 semaines (D0) ? Que proposer à la direction ?",
+               "Q10 : le Sprint a-t-il une durée fixe ? Que devient un élément non testé (DoD, E2) ? Avec qui renégocier le périmètre ?",
+               "Q11 : ce travail était-il visible (Sprint Backlog) ? Qui décide (autogestion) ? La DoD est-elle respectée ? Quel <b>obstacle organisationnel</b> ?",
+               "Q12 : les dépendances sont un critère d'<b>ordre</b> du backlog (PO unique) ; équipes <b>pluridisciplinaires</b> ; partage de compétences ; ce qu'il ne faut pas créer (C1).",
+               "Termine chaque réponse par 1 ou 2 <b>valeurs</b> Scrum (engagement, concentration, ouverture, respect, courage)."])
+    + REF("X6") + " " + REF("X7"))
+
+def VF(n, stmt, verdict, why):
+    """Corrigé Vrai/Faux : affirmation, puis verdict en gras, puis le pourquoi (puces)."""
+    return f'<div class="q">{n}. {stmt}</div><div class="ans"><span class="vf">{verdict}</span>{UL(why)}</div>'
+
+
+add("X1", "X · Examen S1 2026-27 corrigé", "Partie I — Vrai ou Faux justifié [4 pts] (1-4)", f"""
+<p class="sm muted">0,5 pt par affirmation · recopier le numéro, V ou F, puis 1 à 2 phrases de justification.</p>
+{VF(1, "Scrum est particulièrement adapté aux problèmes complexes, où il y a plus d'inconnu que de connu.", "VRAI",
+    ["Scrum est fondé sur l'<b>empirisme</b> (décider sur des faits observés).",
+     "Dans un domaine complexe (matrice de Stacey), on ne peut pas tout prévoir.",
+     "On décide grâce à la transparence, l'inspection et l'adaptation, Sprint après Sprint."])}
+{VF(2, "Avant une mise en production, une équipe peut planifier un « Sprint de stabilisation » consacré uniquement aux tests.", "FAUX",
+    ["Chaque Sprint doit produire un <b>Increment utilisable</b> qui respecte la <b>DoD</b>.",
+     "Les tests font partie de la DoD et se font <b>dans chaque Sprint</b>.",
+     "Un Sprint « de stabilisation » sans valeur nouvelle signale du travail non terminé caché : il n'existe pas dans Scrum."])}
+{VF(3, "Le Daily Scrum est une réunion où chaque développeur rend compte de son avancement au Scrum Master.", "FAUX",
+    ["Le Daily (15 min) est un événement <b>des Developers pour les Developers</b>.",
+     "But : inspecter la progression vers l'<b>Objectif de Sprint</b> et adapter le Sprint Backlog.",
+     "Ce n'est pas un compte rendu au SM ni au manager ; le SM veille seulement à ce qu'il ait lieu."])}
+{VF(4, "La Revue de Sprint est une session de travail collaborative avec les parties prenantes, et non une simple démonstration.", "VRAI",
+    ["Le Guide : la Scrum Team et les parties prenantes inspectent le résultat et décident de la suite.",
+     "C'est une <b>session de travail</b>, à ne pas limiter à une présentation.",
+     "Résultat : un <b>Product Backlog ajusté</b>."])}
+""")
+
+add("X1B", "X · Examen S1 2026-27 corrigé", "Partie I — Vrai ou Faux justifié (5-8) (suite)", f"""
+{VF(5, "Le PO peut confier la rédaction d'éléments du Product Backlog aux Developers, mais demeure redevable de leur qualité.", "VRAI",
+    ["Le PO peut <b>déléguer</b> le travail sur le Product Backlog.",
+     "Mais il <b>reste responsable</b> (accountable) : contenu, ordre et clarté du backlog restent sa responsabilité."])}
+{VF(6, "Pour être efficaces, les Developers doivent avoir des sous-rôles fixes : analyste, codeur, testeur, rédacteur.", "FAUX",
+    ["La Scrum Team n'a <b>ni sous-équipes ni hiérarchie</b>.",
+     "Les Developers sont <b>pluridisciplinaires et autogérés</b> : ils décident eux-mêmes qui fait quoi.",
+     "Les spécialités existent, mais la responsabilité de l'Increment est <b>collective</b>."])}
+{VF(7, "La dette technique et le travail non terminé (undone work) désignent la même chose.", "FAUX",
+    ["<b>Undone work</b> = travail requis par la DoD mais pas fait : l'élément n'est pas « Terminé », il ne peut être ni livré ni présenté.",
+     "<b>Dette technique</b> = coût futur créé par des raccourcis de conception ou de code ; elle peut exister même dans un élément « Done ».",
+     "L'undone work accumulé crée de la dette, mais ce sont deux notions distinctes."])}
+{VF(8, "Une équipe Scrum qui fait appel à des experts externes cesse d'être autogérée.", "FAUX",
+    ["Autogérée = l'équipe <b>décide en interne</b> qui fait quoi, quand et comment.",
+     "Elle peut <b>inviter</b> des personnes extérieures pour conseiller (le Guide le prévoit en Sprint Planning).",
+     "C'est elle qui choisit de les solliciter, et elle reste responsable de son travail."])}
 {KEY("Le correcteur cherche le mot-clé de la règle : empirisme · DoD / Increment · Developers / Objectif de Sprint · session de travail · déléguer ≠ responsabilité · autogestion · ni sous-équipe ni hiérarchie.")}
 """)
 
@@ -155,10 +384,19 @@ PB_ROWS = [
 ]
 
 add("X3", "X · Examen S1 2026-27 corrigé", "Partie II — Q2 Product Backlog ordonné et estimé [3 pts]", f"""
-<p class="xs muted">≥ 12 user stories « En tant que…, je souhaite…, afin de… » · ≥ 2 non fonctionnelles · tailles Fibonacci · ordre (rang). F = fonctionnel · NF = non fonctionnel.</p>
-{T(["N°", "Élément du Product Backlog (user story)", "Type", "Taille", "Rang"], PB_ROWS, [5, 71, 8, 8, 8])}
-<p class="xs"><b>Total</b> = 108 points ≈ 5 à 6 Sprints de ~20 points : tout tient à peu près dans les 3 mois, mais les éléments 15-16 (paiement, laboratoire) sont les premiers à sortir de la 1re version si la vélocité est plus faible. Hors Product Goal (plus bas) : téléconsultation, tableau de bord de la direction.</p>
-<p class="xs"><b>Repères de taille</b> (relatifs, effort + complexité + incertitude) : 2 = un écran simple · 3 = écran + règle simple · 5 = parcours complet avec règles · 8 = transverse (sécurité, performance) ou intégration simple · 13 = intégration externe / données sensibles · 21+ = epic à découper.</p>
+<p class="sm muted">≥ 12 user stories « En tant que…, je souhaite…, afin de… » · ≥ 2 non fonctionnelles · tailles Fibonacci · ordre (rang). <b>F</b> = fonctionnel · <b>NF</b> = non fonctionnel (sécurité, performance).</p>
+{T(["N°", "Élément du Product Backlog (user story)", "Type", "Taille", "Rang"], PB_ROWS[:9], [5, 71, 8, 8, 8])}
+{T(["Taille", "Repère (relatif : effort + complexité + incertitude)"], [
+ ["2", "un écran simple"], ["3", "écran + règle simple"], ["5", "parcours complet avec règles"],
+ ["8", "transverse (sécurité, performance) ou intégration simple"], ["13", "intégration externe / données sensibles"], ["21+", "epic (trop gros) à découper"]], [12, 88])}
+""")
+
+add("X3B", "X · Examen S1 2026-27 corrigé", "Partie II — Q2 Product Backlog, éléments 10-16 (suite)", f"""
+{T(["N°", "Élément du Product Backlog (user story)", "Type", "Taille", "Rang"], PB_ROWS[9:], [5, 71, 8, 8, 8])}
+{BOX("Total et 3 mois", UL([
+ "<b>Total</b> = 108 points ≈ 5 à 6 Sprints de ~20 points : tout tient à peu près dans les 3 mois.",
+ "Si la vélocité est plus faible, les éléments 15-16 (paiement, laboratoire) sortent les premiers de la 1re version.",
+ "Hors Product Goal (plus bas) : téléconsultation, tableau de bord de la direction."]))}
 {KEY("Les éléments non fonctionnels peuvent aussi devenir des critères de la DoD (ex. < 2 s) : dis-le en une phrase, c'est un bonus.")}
 """)
 
@@ -176,9 +414,23 @@ add("X4", "X · Examen S1 2026-27 corrigé", "Partie II — Q3 ordre · Q4 DoD �
  "Sécurité : accès authentifié, données de santé chiffrées, aucune donnée personnelle dans les journaux (loi 09-08).",
  "Performance : écrans concernés < 2 s sous charge prévue.",
  "Déployé en pré-production, documentation mise à jour."])}
-<p class="sm"><b>Vélocité :</b> elle ne compte que les points des éléments <b>Terminés</b>. Sans DoD, chacun compte « presque fini » : vélocité gonflée, non comparable d'un Sprint à l'autre, prévisions fausses. <b>Revue :</b> on y inspecte l'<b>Increment</b> ; un élément hors DoD ne peut être ni présenté ni livré. Sans DoD, les parties prenantes jugent une illusion : <b>inspection sans transparence = trompeuse</b>, et le Product Backlog est adapté sur de mauvaises bases.</p>
+<p class="sm"><b>Pourquoi sans DoD ni vélocité ni Revue n'ont de sens :</b></p>
+{UL(["<b>Vélocité :</b> elle ne compte que les points des éléments <b>Terminés</b>. Sans DoD, chacun compte « presque fini » : vélocité gonflée, non comparable d'un Sprint à l'autre, prévisions fausses.",
+ "<b>Revue :</b> on y inspecte l'<b>Increment</b> ; un élément hors DoD ne peut être ni présenté ni livré.",
+ "Sans DoD, les parties prenantes jugent une illusion : <b>inspection sans transparence = trompeuse</b>, et le Product Backlog est adapté sur de mauvaises bases."])}
+""")
+
+add("X4B", "X · Examen S1 2026-27 corrigé", "Partie II — Q5 Sprint 1 : objectif et Sprint Backlog", f"""
 <div class="q">Q5. Sprint 1 (capacité ≈ 20 points) : objectif, éléments, contenu et gestion du Sprint Backlog <span class="pts">1,5 pt</span></div>
-<p class="sm"><b>Objectif de Sprint :</b> « <i>À la fin du Sprint 1, un patient authentifié peut réserver en ligne un créneau libre dans l'agenda d'un médecin.</i> » <b>Éléments :</b> rangs 1 + 2 + 3 = 5 + 5 + 8 = <b>18 points</b> ≤ 20 (marge : premier Sprint, aucune vélocité connue). <b>Sprint Backlog</b> = Objectif de Sprint (<b>pourquoi</b>) + éléments sélectionnés (<b>quoi</b>) + <b>plan</b> d'action découpé en tâches d'un jour ou moins (<b>comment</b> : écran de réservation, API des créneaux, règle anti-doublon, chiffrement, tests…). Il est <b>créé à la Sprint Planning par et pour les Developers</b>, ce sont <b>eux seuls</b> qui le gèrent et le mettent à jour (Daily) ; si le travail diffère, ils <b>renégocient le périmètre avec le PO</b> sans toucher à l'Objectif.</p>
+{PR("Réponse Q5 — Sprint 1", [
+ ("Objectif de Sprint", "« <i>À la fin du Sprint 1, un patient authentifié peut réserver en ligne un créneau libre dans l'agenda d'un médecin.</i> »"),
+ ("Éléments", "rangs 1 + 2 + 3 = 5 + 5 + 8 = <b>18 points</b> ≤ 20 (marge : premier Sprint, aucune vélocité connue)."),
+ ("Contenu du Sprint Backlog", "Objectif de Sprint (<b>pourquoi</b>) + éléments sélectionnés (<b>quoi</b>) + <b>plan</b> d'action découpé en tâches d'un jour ou moins (<b>comment</b>)."),
+ ("Exemples de tâches", "écran de réservation, API des créneaux, règle anti-doublon, chiffrement, tests…"),
+ ("Qui le crée ?", "<b>Créé à la Sprint Planning par et pour les Developers</b>."),
+ ("Qui le gère ?", "<b>Les Developers seuls</b> : ils le gèrent et le mettent à jour (Daily)."),
+ ("Si le travail diffère", "ils <b>renégocient le périmètre avec le PO</b> sans toucher à l'Objectif.")])}
+{KEY("Sprint Backlog = pourquoi (Objectif de Sprint) + quoi (éléments) + comment (plan) — par et pour les Developers.")}
 """)
 
 add("X5", "X · Examen S1 2026-27 corrigé", "Partie III — Q6 vélocités · Q7 fourchette · Q8 burndown [4 pts]", f"""
@@ -191,44 +443,170 @@ add("X5", "X · Examen S1 2026-27 corrigé", "Partie III — Q6 vélocités · Q
 {T(["Hypothèse", "Calcul", "Sprints (arrondi sup.)", "Semaines"], [
  ["Moyenne (22)", "81 ÷ 22 = 3,7", "<b>4 Sprints</b>", "8 semaines"],
  ["Pessimiste (18,7)", "81 ÷ 18,7 = 4,3", "<b>5 Sprints</b>", "10 semaines"]], [26, 26, 26, 22])}
-<p class="sm"><b>Réponse au directeur :</b> « Si l'ordre du backlog et les estimations ne changent pas, la téléconsultation sera livrée <b>dans 4 à 5 Sprints, soit 8 à 10 semaines</b> : à la fin du Sprint 12 au plus tôt, du Sprint 13 au plus tard. Nous mettrons cette prévision à jour à chaque Revue. »</p>
-<p class="sm"><b>Pourquoi une date unique serait trompeuse :</b> la vélocité varie de 17 à 26 (≈ ± 20 %) ; les story points sont des estimations <b>relatives</b> et incertaines (le 21 points du dossier médical l'est particulièrement) ; le Product Backlog est <b>émergent</b> : de nouveaux défauts et besoins s'ajouteront devant, et le PO peut réordonner après chaque Revue. Le Guide : les prévisions (burndown, burn-up…) <b>ne remplacent pas l'empirisme</b> ; seul ce qui s'est déjà passé sert à décider. Une date unique serait prise pour une promesse → pression, qualité sacrifiée, transparence perdue.</p>
+<div class="ans"><b>Réponse au directeur :</b> « Si l'ordre du backlog et les estimations ne changent pas, la téléconsultation sera livrée <b>dans 4 à 5 Sprints, soit 8 à 10 semaines</b> : à la fin du Sprint 12 au plus tôt, du Sprint 13 au plus tard. Nous mettrons cette prévision à jour à chaque Revue. »</div>
+<p class="sm muted">Pourquoi pas une date unique → voir X5B.</p>
+""")
+
+add("X5B", "X · Examen S1 2026-27 corrigé", "Partie III — Q7 pourquoi pas une date · Q8 burndown (suite)", f"""
+<div class="q">Q7 (fin). Pourquoi une date unique serait trompeuse</div>
+<div class="ans">{UL([
+ "La vélocité <b>varie</b> de 17 à 26 (≈ ± 20 %).",
+ "Les story points sont des estimations <b>relatives</b> et incertaines (le 21 points du dossier médical l'est particulièrement).",
+ "Le Product Backlog est <b>émergent</b> : de nouveaux défauts et besoins s'ajouteront devant, et le PO peut réordonner après chaque Revue.",
+ "Le Guide : les prévisions (burndown, burn-up…) <b>ne remplacent pas l'empirisme</b> ; seul ce qui s'est déjà passé sert à décider.",
+ "Une date unique serait prise pour une promesse → pression, qualité sacrifiée, transparence perdue."])}</div>
 <div class="q">Q8. Burndown qui suit exactement la ligne idéale, Sprint après Sprint <span class="pts">1 pt</span></div>
-<p class="sm"><b>C'est suspect, pas admirable.</b> Dans un travail complexe, le travail restant ne suit jamais une droite parfaite : du travail est découvert, des tâches sont plus longues ou plus courtes. Une courbe parfaite suggère un <b>manque de transparence</b> : données ajustées pour « faire bien », travail restant calculé comme « heures prévues − heures passées » (on mesure le temps consommé, pas le travail restant), estimations gonflées, ou travail découvert non ajouté. Le SM <b>pose des questions</b> (comment est calculée la courbe ? les éléments respectent-ils la DoD ?) et rappelle que le but est un Increment Terminé et l'Objectif de Sprint, pas de suivre une ligne.</p>
+<div class="ans"><b>C'est suspect, pas admirable.</b>{UL([
+ "Dans un travail complexe, le travail restant ne suit jamais une droite parfaite : du travail est découvert, des tâches sont plus longues ou plus courtes.",
+ "Une courbe parfaite suggère un <b>manque de transparence</b> :"
+ "<br>– données ajustées pour « faire bien » ;"
+ "<br>– travail restant calculé comme « heures prévues − heures passées » (on mesure le temps consommé, pas le travail restant) ;"
+ "<br>– estimations gonflées, ou travail découvert non ajouté.",
+ "Le SM <b>pose des questions</b> : comment est calculée la courbe ? les éléments respectent-ils la DoD ?",
+ "Il rappelle que le but est un Increment Terminé et l'Objectif de Sprint, pas de suivre une ligne."])}</div>
+{KEY("Burndown parfait = suspect → questionner la transparence (pilier). Prévision = fourchette, jamais une date unique.")}
 """)
 
-add("X6", "X · Examen S1 2026-27 corrigé", "Partie IV — Q9 sans Rétro · Q10 prolonger le Sprint", f"""
-<p class="xs muted">Vous êtes le Scrum Master : <b>ce que je fais</b> + justification par la théorie, les valeurs et les règles. 1 pt par situation.</p>
+add("XC1", XG, "Partie III — Q6 et Q7 refaits en calcul pas à pas", f"""
+<p class="sm">Même résultat que X5, mais chaque calcul est écrit ligne par ligne, comme sur ta copie.</p>
+{CALC([("Formule", "moyenne = (somme des vélocités) ÷ (nombre de Sprints)"),
+       ("Remplacer", "(21 + 24 + 18 + 26 + 22 + 17 + 25 + 23) ÷ 8"),
+       ("Calculer", "176 ÷ 8 = 22"),
+       ("Conclure", "vélocité moyenne = <b>22 points / Sprint</b>")], "Q6 a — vélocité moyenne")}
+{CALC([("Trier", "17 · 18 · 21 · 22 · 23 · 24 · 25 · 26 → les 3 plus faibles : 17, 18, 21"),
+       ("Remplacer", "(17 + 18 + 21) ÷ 3"),
+       ("Calculer", "56 ÷ 3 = 18,67"),
+       ("Conclure", "moyenne basse ≈ <b>18,7 points / Sprint</b> (pessimiste)")], "Q6 b — moyenne des 3 plus faibles")}
+{CALC([("Formule", "travail restant = somme des tailles des rangs 1 à 8 (backlog ordonné)"),
+       ("Remplacer", "8 + 3 + 13 + 5 + 21 + 5 + 13 + 13"),
+       ("Calculer", "cumul : 8 → 11 → 24 → 29 → 50 → 55 → 68 → <b>81</b>"),
+       ("Conclure", "il faut terminer <b>81 points</b> avant la téléconsultation (incluse)")], "Q7 a — travail restant")}
+{CALC([("Formule", "Sprints = restant ÷ vélocité → arrondi au Sprint supérieur · semaines = Sprints × 2"),
+       ("Optimiste", "81 ÷ 22 = 3,68 → <b>4 Sprints</b> → 4 × 2 = <b>8 semaines</b> → fin du Sprint 8 + 4 = Sprint 12"),
+       ("Pessimiste", "81 ÷ 18,7 = 4,33 → <b>5 Sprints</b> → 5 × 2 = <b>10 semaines</b> → fin du Sprint 8 + 5 = Sprint 13"),
+       ("Conclure", "« Dans <b>4 à 5 Sprints, soit 8 à 10 semaines</b>, si l'ordre et les estimations ne changent pas ; mise à jour à chaque Revue. »")], "Q7 b — fourchette")}
+{KEY("Pourquoi arrondir au-dessus ? Un élément n'est Terminé qu'à la fin d'un Sprint au plus tard : 3,68 Sprints veut dire que le 4e Sprint est nécessaire.")}
+""")
+
+add("X6", "X · Examen S1 2026-27 corrigé", "Partie IV — Q9 supprimer la Rétrospective ?", f"""
+<p class="sm muted">Vous êtes le Scrum Master : <b>ce que je fais</b> + justification par la théorie, les valeurs et les règles. 1 pt par situation.</p>
 <div class="q">Q9. « Moins de temps perdu » : sous la pression, les Developers veulent supprimer la Rétrospective</div>
-<div class="ans sm"><b>Je ne l'accepte pas, et je les aide à rendre la Rétro plus utile.</b><br>
-<b>Règle :</b> la Sprint Retrospective est l'un des <b>5 événements</b> obligatoires ; elle <b>conclut le Sprint</b> et est l'occasion formelle d'inspecter et d'adapter la façon de travailler (individus, interactions, processus, outils, DoD). La supprimer, c'est supprimer l'<b>adaptation</b> précisément quand il y a un problème (le retard). Principe 12 du Manifeste : « à intervalles réguliers, l'équipe réfléchit et ajuste ».<br>
-<b>Ce que je fais :</b> je garde la Rétro <b>dans sa timebox</b> (≤ 3 h pour 1 mois, donc plus courte pour 2 semaines, ≈ 1 h 30) et <b>centrée</b> sur « pourquoi sommes-nous en retard, que changer ? » ; on en sort 1 ou 2 actions concrètes ajoutées au prochain Sprint Backlog. Avec la direction, je mise sur la <b>transparence</b> : prévision en fourchette (Partie III), et c'est le <b>PO</b> qui renégocie le périmètre, jamais la qualité. Je protège un <b>rythme soutenable</b> (principe 8).<br>
-<b>Valeurs :</b> courage (dire non à une fausse économie), ouverture, concentration.</div>
-<div class="q">Q10. « Un peu plus de temps » : à 3 jours de la fin, les Developers veulent prolonger le Sprint d'un ou deux jours pour finir les tests</div>
-<div class="ans sm"><b>Je refuse la prolongation et j'aide l'équipe à maximiser ce qui sera Terminé.</b><br>
-<b>Règle :</b> le Sprint a une <b>durée fixe</b> (timebox) ; le suivant commence immédiatement. La cadence régulière rend la vélocité et les prévisions fiables ; prolonger cacherait le problème.<br>
-<b>Maintenant :</b> au Daily, les Developers ré-inspectent le plan vers l'<b>Objectif de Sprint</b> : toute l'équipe se met sur les tests (travail collectif, pas de « c'est le travail du testeur ») et <b>renégocie le périmètre avec le PO</b> pour retirer ce qui ne pourra pas être fini. La <b>DoD ne baisse jamais</b>.<br>
-<b>À la fin :</b> un élément non testé n'est <b>pas Terminé</b> : ni présenté en Revue, ni compté dans la vélocité ; il <b>retourne au Product Backlog</b>, où il sera réestimé et réordonné.<br>
-<b>En Rétro :</b> pourquoi les tests arrivent-ils en fin de Sprint ? → tester au fil de l'eau, automatiser, prendre moins de travail en Planning, découper plus finement. <b>Valeurs :</b> engagement, courage, concentration ; pilier <b>transparence</b>.</div>
+<div class="ans"><b>Réponse : je ne l'accepte pas, et je les aide à rendre la Rétro plus utile.</b></div>
+{PR("Q9 — justification", [
+ ("Règle", "La Sprint Retrospective est l'un des <b>5 événements</b> obligatoires ; elle <b>conclut le Sprint</b>. C'est l'occasion formelle d'inspecter et d'adapter la façon de travailler (individus, interactions, processus, outils, DoD)."),
+ ("Risque", "La supprimer, c'est supprimer l'<b>adaptation</b> précisément quand il y a un problème (le retard). Principe 12 du Manifeste : « à intervalles réguliers, l'équipe réfléchit et ajuste »."),
+ ("Je fais (équipe)", "Je garde la Rétro <b>dans sa timebox</b> (≤ 3 h pour 1 mois, donc plus courte pour 2 semaines, ≈ 1 h 30) et <b>centrée</b> sur « pourquoi sommes-nous en retard, que changer ? ». On en sort 1 ou 2 actions concrètes ajoutées au prochain Sprint Backlog."),
+ ("Je fais (direction)", "Je mise sur la <b>transparence</b> : prévision en fourchette (Partie III). C'est le <b>PO</b> qui renégocie le périmètre, jamais la qualité. Je protège un <b>rythme soutenable</b> (principe 8)."),
+ ("Valeurs", "courage (dire non à une fausse économie), ouverture, concentration.")])}
 """)
 
-add("X7", "X · Examen S1 2026-27 corrigé", "Partie IV — Q11 le héros du week-end · Q12 compétence rare", f"""
+add("X6B", "X · Examen S1 2026-27 corrigé", "Partie IV — Q10 prolonger le Sprint", f"""
+<p class="sm muted">Vous êtes le Scrum Master : <b>ce que je fais</b> + justification par la théorie, les valeurs et les règles. 1 pt par situation.</p>
+<div class="q">Q10. « Un peu plus de temps » : à 3 jours de la fin, les Developers veulent prolonger le Sprint d'un ou deux jours pour finir les tests</div>
+<div class="ans"><b>Réponse : je refuse la prolongation et j'aide l'équipe à maximiser ce qui sera Terminé.</b></div>
+{PR("Q10 — justification", [
+ ("Règle", "Le Sprint a une <b>durée fixe</b> (timebox) ; le suivant commence immédiatement. La cadence régulière rend la vélocité et les prévisions fiables ; prolonger cacherait le problème."),
+ ("Maintenant", "Au Daily, les Developers ré-inspectent le plan vers l'<b>Objectif de Sprint</b> : toute l'équipe se met sur les tests (travail collectif, pas de « c'est le travail du testeur »)."),
+ ("Avec le PO", "Ils <b>renégocient le périmètre avec le PO</b> pour retirer ce qui ne pourra pas être fini. La <b>DoD ne baisse jamais</b>."),
+ ("À la fin", "Un élément non testé n'est <b>pas Terminé</b> : ni présenté en Revue, ni compté dans la vélocité ; il <b>retourne au Product Backlog</b>, où il sera réestimé et réordonné."),
+ ("En Rétro", "Pourquoi les tests arrivent-ils en fin de Sprint ? → tester au fil de l'eau, automatiser, prendre moins de travail en Planning, découper plus finement."),
+ ("Valeurs", "engagement, courage, concentration ; pilier <b>transparence</b>.")])}
+""")
+
+add("X7", "X · Examen S1 2026-27 corrigé", "Partie IV — Q11 le héros du week-end (Hugo)", f"""
 <div class="q">Q11. Hugo (senior, rattaché au DSI, 2 jours / semaine) restructure le code le week-end sans prévenir : lundi, les tests échouent, équipe démotivée</div>
-<div class="ans sm"><b>Diagnostic :</b> travail <b>hors Sprint Backlog</b> (transparence perdue) · décision <b>individuelle</b> au lieu de l'autogestion collective · l'Increment ne respecte plus la <b>DoD</b> (tests en échec = rien n'est Terminé) · culture du « héros » contraire au <b>rythme soutenable</b> (P8) et au <b>respect</b> · <b>obstacle organisationnel</b> : membre à temps partiel qui dépend du DSI et non de l'équipe.<br>
-<b>Ce que je fais :</b><br>
-(1) <b>Tout de suite</b> : je facilite une décision <b>des Developers</b> pour retrouver un Increment stable (revenir à la dernière version qui passe les tests, ou corriger ensemble) ; le Daily replanifie pour protéger l'Objectif de Sprint. Je ne décide pas à leur place.<br>
-(2) <b>Avec Hugo</b>, en privé et sans reproche : je reconnais l'intention (la dette technique est peut-être réelle) et j'explique comment on travaille ensemble.<br>
-(3) <b>En Rétro</b> : accords d'équipe — toute restructuration devient un élément <b>visible</b> (dette technique dans le Product Backlog, ordonnée avec le PO, ou tâche du Sprint Backlog) ; revue de code et intégration continue « verte » obligatoires (ajoutées à la DoD) ; binômage pour partager la connaissance.<br>
-(4) <b>Avec le DSI</b> : je traite l'obstacle — les demandes passent par le PO, et un membre de l'équipe doit être engagé envers l'équipe et son Objectif.<br>
-<b>Valeurs :</b> respect, ouverture, engagement ; principes 8 et 11.</div>
+<div class="ans"><b>Diagnostic</b>{UL([
+ "Travail <b>hors Sprint Backlog</b> (transparence perdue).",
+ "Décision <b>individuelle</b> au lieu de l'autogestion collective.",
+ "L'Increment ne respecte plus la <b>DoD</b> (tests en échec = rien n'est Terminé).",
+ "Culture du « héros » contraire au <b>rythme soutenable</b> (P8) et au <b>respect</b>.",
+ "<b>Obstacle organisationnel</b> : membre à temps partiel qui dépend du DSI et non de l'équipe."])}</div>
+{PR("Q11 — ce que je fais (Scrum Master)", [
+ ("1. Tout de suite", "Je facilite une décision <b>des Developers</b> pour retrouver un Increment stable (revenir à la dernière version qui passe les tests, ou corriger ensemble). Le Daily replanifie pour protéger l'Objectif de Sprint. Je ne décide pas à leur place."),
+ ("2. Avec Hugo", "En privé et sans reproche : je reconnais l'intention (la dette technique est peut-être réelle) et j'explique comment on travaille ensemble."),
+ ("3. En Rétro", "Accords d'équipe : toute restructuration devient un élément <b>visible</b> (dette technique dans le Product Backlog, ordonnée avec le PO, ou tâche du Sprint Backlog) · revue de code et intégration continue « verte » obligatoires (ajoutées à la DoD) · binômage pour partager la connaissance."),
+ ("4. Avec le DSI", "Je traite l'obstacle : les demandes passent par le PO, et un membre de l'équipe doit être engagé envers l'équipe et son Objectif."),
+ ("Valeurs", "respect, ouverture, engagement ; principes 8 et 11.")])}
+""")
+
+add("X7B", "X · Examen S1 2026-27 corrigé", "Partie IV — Q12 compétence rare (Cindy)", f"""
 <div class="q">Q12. Trois Scrum Teams, un même Product Backlog : toutes doivent modifier la base de données, seule Cindy maîtrise ce domaine</div>
-<div class="ans sm"><b>Diagnostic :</b> <b>goulot d'étranglement</b> et dépendance entre équipes ; risque de surcharge de Cindy et de blocage des trois Objectifs de Sprint ; les équipes ne sont pas pleinement <b>pluridisciplinaires</b>.<br>
-<b>Ce que je fais :</b> rendre la dépendance <b>transparente</b> dès l'affinement et la Sprint Planning (avec les autres SM) · aider le <b>PO</b> (unique, même Product Backlog, même Product Goal) à <b>ordonner</b> le backlog pour <b>étaler</b> les travaux BDD sur les 3 Sprints, les dépendances étant un critère d'ordonnancement · Cindy <b>conseille</b> les équipes (invitée en Planning, revues de schémas) plutôt que de tout faire · <b>partage de compétence</b> : binômes / mob programming avec un Developer de chaque équipe, guide de bonnes pratiques, scripts de migration versionnés · règles BDD communes dans la <b>DoD partagée</b> · à moyen terme, chaque équipe acquiert la compétence.<br>
-<b>À éviter :</b> créer une « équipe BDD » séparée (sous-équipe, file d'attente) ou laisser Cindy travailler le soir pour suivre (rythme soutenable).<br>
-<b>Valeurs :</b> respect, engagement, ouverture ; piliers transparence et adaptation.</div>
+<div class="ans"><b>Diagnostic</b>{UL([
+ "<b>Goulot d'étranglement</b> (un seul point de passage) et dépendance entre équipes.",
+ "Risque de surcharge de Cindy et de blocage des trois Objectifs de Sprint.",
+ "Les équipes ne sont pas pleinement <b>pluridisciplinaires</b>."])}</div>
+{PR("Q12 — ce que je fais (Scrum Master)", [
+ ("Transparence", "Rendre la dépendance <b>visible</b> dès l'affinement et la Sprint Planning (avec les autres SM)."),
+ ("Ordre (PO)", "Aider le <b>PO</b> (unique, même Product Backlog, même Product Goal) à <b>ordonner</b> le backlog pour <b>étaler</b> les travaux BDD (base de données) sur les 3 Sprints : les dépendances sont un critère d'ordonnancement."),
+ ("Rôle de Cindy", "Elle <b>conseille</b> les équipes (invitée en Planning, revues de schémas) plutôt que de tout faire."),
+ ("Partage", "Binômes / mob programming (toute l'équipe sur un poste) avec un Developer de chaque équipe · guide de bonnes pratiques · scripts de migration versionnés."),
+ ("DoD", "Règles BDD communes dans la <b>DoD partagée</b> ; à moyen terme, chaque équipe acquiert la compétence."),
+ ("À éviter", "Créer une « équipe BDD » séparée (sous-équipe, file d'attente) ou laisser Cindy travailler le soir pour suivre (rythme soutenable)."),
+ ("Valeurs", "respect, engagement, ouverture ; piliers transparence et adaptation.")])}
+{KEY("Toujours : qui est responsable → quelle règle → action du SM (coacher, faciliter, rendre visible — jamais ordonner) → suite en Rétro / Product Backlog.")}
 """)
 
 # =================================================================== S  DS1 2025-2026 corrigé
+SG = "S · DS1 2025-26 corrigé"
+add("S0", SG, "Résumé S — le DS1 2025-26 (100 % questions de cours)", SUMMARY(
+    FLOW([("Ex.1 Q1", "anticiper le changement"), ("Ex.1 Q2", "incrémental vs cascade"), ("Ex.1 Q3", "QCM : clé de l'agilité"),
+          ("Ex.1 Q4", "les 4 valeurs du Manifeste"), ("Ex.1 Q5", "les 12 principes"), ("Ex.2 Q1", "les 11 éléments de Scrum"),
+          ("Ex.2 Q2", "les 3 piliers"), ("Ta copie", "définition + rôle + exemple")], dark=(7,), per_row=4),
+    ["Le DS1 = <b>cours pur</b> : il donne une liste et demande « <b>expliquer</b> ».",
+     "Barème probable : pour chaque élément → <b>définition + pourquoi + exemple concret</b>.",
+     "Manifeste agile : <b>2001</b>, Snowbird, 17 experts · <b>4 valeurs</b> (« X plus que Y ») · <b>12 principes</b>.",
+     "Le Manifeste ne rejette pas la droite (doc, plan, contrat) : il préfère la gauche.",
+     "Scrum = <b>3 rôles + 3 artefacts + 5 événements = 11 éléments</b>.",
+     "3 piliers liés : <b>transparence → inspection → adaptation</b> (contrôle empirique, thermostat).",
+     "Incrémental = on <b>ajoute</b> des morceaux utilisables ; cascade = un seul produit <b>à la fin</b> (effet tunnel)."],
+    ["Écrire « Agile = pas de documentation » : <b>faux</b>.",
+     "Oublier l'<b>exemple</b> : il rapporte des points.",
+     "Mélanger 3 piliers, 5 valeurs Scrum et 4 valeurs du Manifeste."],
+    voir=("SS1", "SS2", "S1", "S2", "S3", "S4", "S5"),
+    key="Fais le sujet SS1 en 2 h sans regarder, puis corrige-toi avec S1 → S5.",
+    calc=CALC([("Compter", "3 rôles (PO, Developers, SM) + 3 artefacts (PB, SB, Increment) + 5 événements"),
+               ("Calculer", "3 + 3 + 5 = <b>11 éléments</b> à expliquer en Ex.2 Q1"),
+               ("Temps", "12 principes × 2 lignes ≈ 24 lignes ; 11 éléments × 3 lignes ≈ 33 lignes → prévois ≈ 25 min pour chacun")],
+              "Calcul — combien d'éléments expliquer ?")))
+
+add("SS1", SG, "Sujet — DS1 2025-26 (énoncé sans réponse)", SUJET(
+    "DS n°1 · S1 2025-2026 · Méthodes Agiles : Scrum · SDDI-5 · Pr. Said NOUH · <b>2 h</b> · documents autorisés",
+    "<h4>Exercice 1</h4>"
+    + QS([("En développement logiciel, il faut <b>anticiper le changement</b>, pourquoi ?", ""),
+          ("Comment la construction <b>incrémentale</b> diffère-t-elle de la <b>cascade</b> ?", ""),
+          ("Quelle est une caractéristique clé de l'approche Agile ? <span class='xs muted'>(propositions reformulées d'après le corrigé)</span>"
+           + OPTS(["une planification longue et détaillée de tout le projet au départ", "la livraison rapide et fréquente de logiciels fonctionnels",
+                   "une documentation exhaustive avant de coder", "les individus plutôt que la collaboration avec le client"]), ""),
+          ("Expliquer les <b>4 valeurs</b> du Manifeste agile.", ""),
+          ("Expliquer brièvement les <b>12 principes</b> : P1 Satisfaire le client est la priorité · P2 Accueillir les demandes de changement · P3 Livrer souvent des versions opérationnelles · "
+           "P4 Coopération permanente client / équipe · P5 Projets autour d'individus motivés · P6 Conversation en face à face · P7 Mesurer l'avancement en fonctionnalités · "
+           "P8 Rythme soutenable et constant · P9 Excellence technique et conception · P10 Favoriser la simplicité · P11 Responsabiliser les équipes · P12 Ajuster régulièrement son fonctionnement.", "")])
+    + "<h4>Exercice 2</h4>"
+    + QS([("Expliquer les <b>11 éléments</b> de Scrum : les 3 rôles (Product Owner, Developers, Scrum Master) ; les 3 artefacts (Backlog de produit, Backlog de sprint, Incrément) ; "
+           "les 5 événements (Sprint, Planification de sprint, Scrum quotidien, Revue de sprint, Rétrospective de sprint).", ""),
+          ("Expliquer les <b>3 piliers</b> de Scrum dans le contexte du développement logiciel.", "")]))
+    + REF("SS2", "méthode") + " " + REF("S1"))
+
+add("SS2", SG, "Sujet DS1 — méthode question par question", f"""
+{METHODE(["Ex.1 Q1 : cherche les <b>causes</b> du changement (besoins flous, marché, technologie) et le <b>coût</b> d'un changement tardif. Cite la crise du logiciel (1968). Termine par « comment l'anticiper » (cycles courts, feedback). → B1",
+          "Ex.1 Q2 : fais un <b>tableau</b> à 2 colonnes (cascade / incrémental) avec 5-6 critères : déroulement, livraison, visibilité client, risques, changement, ROI. Ajoute un exemple. → B1",
+          "Ex.1 Q3 : élimine chaque option qui contredit une valeur du Manifeste (doc, plan, collaboration). Garde celle qui correspond aux principes 1, 3 et 7. → B2",
+          "Ex.1 Q4 : pour chaque valeur → sens + pourquoi + exemple. Dernière phrase : la partie droite garde de la valeur. → B2",
+          "Ex.1 Q5 : « brièvement » = 1 phrase + 1 exemple par principe. Utilise les intitulés du prof. → B2",
+          "Ex.2 Q1 : 3 petits tableaux (rôles, artefacts, événements). Pour les artefacts, ajoute l'<b>engagement</b> ; pour les événements, la <b>timebox</b>. → C1-C3, D1, E1",
+          "Ex.2 Q2 : définis chaque pilier + 2 exemples concrets en développement (Jira, tableau, DoD, Daily, Review…). Conclus avec la chaîne transparence → inspection → adaptation. → B3"])}
+{T(["Question", "Plan de réponse conseillé", "Longueur"], [
+ ["Ex.1 Q1", "Intro (1 ligne) · 4-5 causes en liste · « comment l'anticiper »", "≈ 10 lignes"],
+ ["Ex.1 Q2", "Tableau cascade / incrémental + 1 exemple", "≈ 8 lignes"],
+ ["Ex.1 Q3", "Lettre + 1 phrase par option fausse", "≈ 4 lignes"],
+ ["Ex.1 Q4", "Tableau valeur · explication · exemple", "≈ 12 lignes"],
+ ["Ex.1 Q5", "12 × (1 phrase + 1 exemple)", "≈ 24 lignes"],
+ ["Ex.2 Q1", "Intro « 11 éléments » + 3 tableaux", "≈ 30 lignes"],
+ ["Ex.2 Q2", "Tableau 3 piliers + conclusion", "≈ 10 lignes"]], [16, 64, 20])}
+<p>{REF("S1")} {REF("S2")} {REF("S3")} {REF("S4")} {REF("S5")}</p>
+{KEY("Documents autorisés = il ne teste pas la mémoire : il teste la clarté et les exemples. Un exemple concret par élément.")}
+""")
+
 add("S1", "S · DS1 2025-26 corrigé", "Ex.1 — Q1 changement · Q2 incrémental vs cascade · Q3", f"""
 <p class="xs muted">DS n°1, 1er semestre 2025-2026 · Méthodes Agiles : Scrum · 2 h · SDDI-5 · Pr. Said NOUH · documents autorisés.</p>
 <div class="q">Q1. En développement logiciel, il faut anticiper le changement, pourquoi ?</div>
@@ -310,6 +688,26 @@ add("S5", "S · DS1 2025-26 corrigé", "Ex.2 — Q1 les 5 événements · Q2 les
 """)
 
 # =================================================================== P  DS2 probable
+add("P0", "P · DS2 probable", "Résumé P — préparer le DS2 (sujet probable)", SUMMARY(
+    FLOW([("DS1", "100 % cours, listes à expliquer"), ("Analyse", "slides pas encore interrogées"),
+          ("DS2 probable", "cours + pratiques + situations"), ("Entraînement", "sujet P2 seul, 2 h"), ("Corrigé", "P3 · P4 · P5")], dark=(3,)),
+    ["Le DS2 vise ce que le DS1 n'a <b>pas</b> demandé : pratiques (user story, INVEST, Planning Poker, MoSCoW, Buy a Feature), DoD, engagements.",
+     "Ex.1 cours : itératif vs incrémental · complexité (Stacey) · 5 valeurs · PO vs Product Manager · engagements · DoD.",
+     "Ex.2 pratiques sur l'e-commerce du TP Jira : vision (Elevator Pitch), user stories + critères, INVEST, MoSCoW, Poker, Buy a Feature.",
+     "Ex.3 situations : « Scrum ou pas ? <b>qui</b> doit agir ? ».",
+     "Réponse type : <b>verdict</b> → <b>règle</b> du Guide → <b>qui</b> agit et comment → valeur / principe (bonus).",
+     "Planning Poker : consensus, <b>jamais la moyenne</b>. Buy a Feature : budget <b>inférieur</b> au coût total."],
+    ["Story « gérer tout le site » = epic → à découper (INVEST : Small).",
+     "MoSCoW : W = <b>Won't have this time</b> (pas « jamais »).",
+     "Ne pas confondre DoD (tous les éléments) et critères d'acceptation (un élément)."],
+    voir=("P1", "P2", "PS1", "P3", "P4", "P5"),
+    key="P2 est un sujet sans réponse : fais-le avant de lire P3-P5. La méthode est en PS1.",
+    calc=CALC([("Formule", "budget par participant = coût total ÷ (participants + 1) (méthode du slide)"),
+               ("Remplacer", "exemple du cours : 50 + 150 + 70 + 250 + 30 + 120 = 670 DH · 4 participants"),
+               ("Calculer", "670 ÷ 5 = 134 DH · distribué : 4 × 134 = 536 DH &lt; 670"),
+               ("Conclure", "on ne peut pas tout acheter ; feature à 250 DH &gt; 134 → <b>coalition</b> de 2 (2 × 134 = 268)")],
+              "Calcul — Buy a Feature (exemple du cours, pas celui du DS2)")))
+
 add("P1", "P · DS2 probable", "Analyse du DS1 — sa stratégie et ce qui peut changer", f"""
 {H("Ce que le DS1 révèle")}
 {T(["Observation", "Conséquence pour le DS2"], [
@@ -355,6 +753,28 @@ add("P2", "P · DS2 probable", "Sujet probable DS2 (2 h, documents autorisés)",
  "Relier à la <b>Revue</b> ou à la <b>Rétrospective</b> (ou barrer) : inspecter l'Increment · adapter la DoD · le PO impose la vélocité · adapter le Product Backlog · inspecter les relations dans l'équipe."])}</div>
 """)
 
+add("PS1", "P · DS2 probable", "Sujet DS2 (P2) — méthode question par question", f"""
+<p class="sm">Le sujet est en <b>P2</b> (sans réponse). Ici : <b>comment trouver</b> chaque réponse, sans la donner.</p>
+{METHODE([
+ "<b>1.1</b> Itératif = on <b>affine</b> ; incrémental = on <b>ajoute</b>. Utilise l'image de la Mona Lisa + un exemple logiciel. → B1",
+ "<b>1.2</b> Dessine la matrice de Stacey (4 zones) ; place le logiciel ; relie à l'<b>empirisme</b> et au thermostat. → B3",
+ "<b>1.3</b> 5 valeurs : nom + une phrase chacune ; lien avec les piliers. → B3, N9",
+ "<b>1.4</b> Tableau PO / Product Manager : opérationnel ou stratégique ? « quoi / comment » ou « pourquoi / quand » ? → C2",
+ "<b>1.5</b> 3 lignes : artefact → engagement → à quoi il sert. → E1",
+ "<b>1.6</b> Définition de la DoD + que devient un élément non conforme ? + différence avec les critères d'acceptation. → E2"], "Exercice 1 — cours")}
+{METHODE([
+ "<b>2.1</b> Recopie les 6 mots de l'Elevator Pitch (POUR · QUI SOUHAITENT · NOTRE PRODUIT EST · QUI · À LA DIFFÉRENCE DE · PERMET DE) et remplis-les. → C2, N11",
+ "<b>2.2</b> 3 stories « En tant que… je veux… afin de… » + 1 critère « Étant donné… lorsque… alors… » chacune. → F1, N2",
+ "<b>2.3</b> Teste chaque lettre INVEST ; laquelle échoue pour « tout le site » ? Propose un découpage. → F1, N3",
+ "<b>2.4</b> Pour chaque story : « que se passe-t-il si on ne la fait pas ? » → M, S, C ou W. → F3, N4",
+ "<b>2.5</b> Écris les étapes du Poker dans l'ordre (secret → révélation → extrêmes → revote). → F2, N5",
+ "<b>2.6</b> Additionne les prix ; calcule le budget (÷ (participants + 1) ou 50-60 %) ; compare au prix le plus cher. Modèle de calcul en P0. → F3"], "Exercice 2 — pratiques")}
+{METHODE([
+ "Pour chaque situation : <b>verdict</b> (oui / non / suspect) → <b>règle</b> (autogestion, Objectif de Sprint, DoD, transparence, timebox) → <b>qui</b> agit. → G0, C3",
+ "<b>3.6</b> Review = on inspecte le <b>produit</b> ; Rétro = on inspecte <b>la façon de travailler</b> ; barre ce qui n'est pas Scrum. → D3"], "Exercice 3 — situations")}
+<p>{REF("P3")} {REF("P4")} {REF("P5")}</p>
+""")
+
 add("P3", "P · DS2 probable", "Corrigé DS2 — Exercice 1 (cours)", f"""
 <div class="ans"><b>1. Itératif vs incrémental.</b> <i>Itératif</i> : on répète un cycle et on <b>affine</b> le produit à chaque itération (Mona Lisa : esquisse → détails). <i>Incrémental</i> : on <b>ajoute</b> un morceau fonctionnel à chaque fois (Mona Lisa peinte partie par partie). Scrum combine les deux : chaque Sprint (itération) produit un Increment. Ex. logiciel de ventes : Sprint 1 authentification, Sprint 2 panier, Sprint 3 facture, chacun amélioré ensuite selon le feedback.</div>
 <div class="ans"><b>2. Problèmes complexes.</b> Matrice de Stacey (exigences × technologie) : simple (tout est connu), compliqué (plus de connu que d'inconnu), <b>complexe (plus d'inconnu que de connu)</b>, chaotique. Le développement logiciel est complexe (nombreuses variables : personnes, périmètre, budget, technologie, dépendances, marché…). On ne peut pas tout prévoir : Scrum utilise l'<b>empirisme</b> (transparence, inspection, adaptation) et des Sprints courts pour décider sur des faits observés — comme le thermostat qu'on ajuste en mesurant la température plutôt qu'en prévoyant toutes les variables à 9 h.</div>
@@ -395,7 +815,7 @@ add("P5", "P · DS2 probable", "Corrigé DS2 — Exercice 3 (situations)", f"""
 
 # =================================================================== L lexique — définitions clés (A → Z)
 L = "L · Lexique — définitions clés"
-add("L1", L, "Agilité · Scrum : rôles, événements, artefacts (A → Z)", GLOSS([
+add("L1", L, "Agilité · Scrum : définitions A → P", GLOSS([
  ("Adaptation", "Pilier : ajuster processus ou produit <b>dès qu'un écart</b> est détecté, le plus vite possible."),
  ("Agilité", "Système de croyances (Simon Powers) : collaborer pour livrer en <b>incréments courts</b>, à moindre risque, en environnement complexe ; un <b>mindset</b>, 4 valeurs, 12 principes."),
  ("Annulation du Sprint", "Possible si l'Objectif de Sprint devient <b>obsolète</b> ; <b>seul le PO</b> peut annuler."),
@@ -409,6 +829,9 @@ add("L1", L, "Agilité · Scrum : rôles, événements, artefacts (A → Z)", GL
  ("Inspection", "Pilier : examiner fréquemment artefacts et progrès (cadence = les 5 événements)."),
  ("Lean", "Maximiser la valeur en <b>éliminant le gaspillage</b> (Toyota) : valeur, flux, amélioration continue, autonomie, juste-à-temps."),
  ("Manifeste agile", "2001, Snowbird, 17 experts : <b>4 valeurs</b> (individus, logiciel opérationnel, collaboration client, adaptation au changement) et <b>12 principes</b>."),
+], (24, 76)))
+
+add("L1B", L, "Agilité · Scrum : définitions P → V (suite)", GLOSS([
  ("Product Backlog", "Liste <b>ordonnée et émergente</b> de ce qui est nécessaire pour améliorer le produit ; <b>seule source</b> de travail ; engagement : Product Goal."),
  ("Product Goal", "État futur du produit, <b>objectif à long terme</b> ; atteint ou abandonné avant le suivant."),
  ("Product Owner", "<b>Une personne</b> responsable de maximiser la valeur : Product Goal, éléments du PB, ordre, transparence ; peut déléguer, reste responsable."),
@@ -425,9 +848,9 @@ add("L1", L, "Agilité · Scrum : rôles, événements, artefacts (A → Z)", GL
  ("Timebox", "Durée <b>maximale</b> d'un événement (le Daily dure toujours 15 min)."),
  ("Transparence", "Pilier : travail et processus <b>visibles</b> pour ceux qui font et ceux qui reçoivent."),
  ("Valeurs (5)", "<b>Engagement, Concentration, Ouverture, Respect, Courage</b>."),
-]))
+], (24, 76)))
 
-add("L2", L, "Pratiques complémentaires · estimation · suivi (A → Z)", GLOSS([
+add("L2", L, "Pratiques · estimation · suivi : A → I", GLOSS([
  ("1-2-4-All", "Facilitation du Daily : 1 min seul → 2 min à 2 → 4 min à 4 → partage à tous ; soutient l'<b>Ouverture</b>."),
  ("Burndown chart", "Travail <b>restant</b> en fonction du temps, mis à jour chaque jour ; projette une tendance."),
  ("Burn-up chart", "Travail <b>terminé</b> cumulé face au périmètre total ; montre aussi les ajouts de périmètre."),
@@ -441,6 +864,9 @@ add("L2", L, "Pratiques complémentaires · estimation · suivi (A → Z)", GLOS
  ("Epic", "User story trop grosse pour un Sprint ; à <b>découper</b>."),
  ("Fibonacci", "Échelle relative 1, 2, 3, 5, 8, 13, 21… : les écarts grandissent avec l'incertitude."),
  ("INVEST", "Qualité d'une story (Bill Wake) : <b>I</b>ndépendante, <b>N</b>égociable, <b>V</b>aleur, <b>E</b>stimable, <b>S</b>mall, <b>T</b>estable."),
+], (24, 76)))
+
+add("L2B", L, "Pratiques · estimation · suivi : K → V (suite)", GLOSS([
  ("Kanban", "Gestion visuelle du flux, juste-à-temps : tableau To Do / Doing / Done, blocages visibles."),
  ("MoSCoW", "Priorisation : <b>Must</b> (indispensable) · <b>Should</b> (important, contournable) · <b>Could</b> (bonus) · <b>Won't</b> (pas cette fois)."),
  ("Planning Poker", "Estimation relative : cartes cachées révélées ensemble, extrêmes s'expliquent, <b>consensus</b> (jamais la moyenne)."),
@@ -453,10 +879,30 @@ add("L2", L, "Pratiques complémentaires · estimation · suivi (A → Z)", GLOS
  ("User story", "Besoin exprimé du point de vue de l'utilisateur : « En tant que… je veux… afin de… »."),
  ("Vélocité", "Somme des points des stories <b>terminées (DoD)</b> pendant un Sprint ; sert à prévoir, ne s'impose pas."),
  ("Vision produit", "Idée du futur produit à court, moyen, long terme ; donne du sens et aligne ; point de départ de la stratégie."),
-]))
+], (24, 76)))
 
 
 # =================================================================== B fondamentaux
+add("B0", "B · Fondamentaux", "Résumé B — d'où vient l'agilité (1968 → Scrum)", SUMMARY(
+    FLOW([("1968", "crise du logiciel (Garmisch)"), ("1970", "cascade (Royce) : phases en série"), ("Modèle en V", "un test pour chaque phase"),
+          ("Incrémental · itératif", "ajouter des morceaux · affiner"), ("2001", "Manifeste : 4 valeurs, 12 principes"), ("Scrum", "empirisme + Lean")], dark=(5,), per_row=3),
+    ["<b>Cascade</b> : chaque phase une seule fois ; le client voit le produit <b>à la fin</b> (effet tunnel) ; changement coûteux.",
+     "<b>Modèle en V</b> : chaque phase de conception a son test (besoins ↔ recette, modules ↔ tests unitaires).",
+     "<b>Incrémental</b> = on ajoute des morceaux ; <b>itératif</b> = on affine (Mona Lisa). Agile = <b>les deux</b>.",
+     "<b>Manifeste agile</b> (2001, 17 experts) : 4 valeurs « X <b>plus que</b> Y » + 12 principes.",
+     "Scrum sert pour les problèmes <b>complexes</b> (plus d'inconnu que de connu — matrice de Stacey).",
+     "<b>Empirisme</b> = décider sur des faits observés → 3 piliers : <b>transparence, inspection, adaptation</b>.",
+     "5 valeurs Scrum : <b>Engagement, Concentration, Ouverture, Respect, Courage</b>. Lean : éliminer le gaspillage (Toyota)."],
+    ["« Agile = pas de plan, pas de doc » : <b>faux</b> (on valorise plus l'adaptation et le logiciel).",
+     "Ne pas mélanger les listes : <b>3</b> piliers · <b>4</b> valeurs du Manifeste · <b>5</b> valeurs Scrum · <b>12</b> principes."],
+    voir=("B1", "B2", "B3", "N9", "N10"),
+    key="Retenir 3-4-5-12 : 3 piliers, 4 valeurs du Manifeste, 5 valeurs Scrum, 12 principes.",
+    extra=T(["Liste", "Combien", "Mémo"], [
+        ["Piliers de l'empirisme", "<b>3</b>", "T-I-A : Transparence → Inspection → Adaptation"],
+        ["Valeurs du Manifeste", "<b>4</b>", "Individus · Logiciel · Collaboration · Adaptation (plus que…)"],
+        ["Valeurs Scrum", "<b>5</b>", "Engagement · Concentration · Ouverture · Respect · Courage"],
+        ["Principes du Manifeste", "<b>12</b>", "client, changement, livrer souvent, ensemble, motivés, face à face, logiciel = mesure, rythme, excellence, simplicité, auto-organisées, ajuster"]], [26, 10, 64])))
+
 add("B1", "B · Fondamentaux", "Génie logiciel · cascade · V · incrémental · itératif", f"""
 <p class="sm"><b>Génie logiciel</b> : méthodes, outils et pratiques pour produire un logiciel conforme aux besoins, de qualité, dans les contraintes économiques. <b>Crise du logiciel</b> (OTAN, Garmisch <b>1968</b>) : dépassements de budget et de délais, besoins non satisfaits, qualité et performance insuffisantes. <b>CQFD</b> = Coût · Qualité · Fonctionnalités · Délai.</p>
 {T(["Modèle", "Principe", "Avantages", "Limites / quand l'utiliser"], [
@@ -511,6 +957,33 @@ add("B3", "B · Fondamentaux", "Complexité · empirisme · Lean · piliers · v
 """)
 
 # =================================================================== C équipe
+SVG_TEAM = ('<svg class="sm0" viewBox="0 0 520 150">'
+    + '<rect x="2" y="2" width="516" height="146" rx="8" fill="none" stroke="#000" stroke-width="1.2" stroke-dasharray="5 3"/>'
+    + '<text x="260" y="17" text-anchor="middle" font-size="10" font-weight="800">SCRUM TEAM — ≤ 10 personnes · pas de chef · pas de sous-équipe · autogérée · pluridisciplinaire</text>'
+    + _sbox(12, 28, 158, 112, ["PRODUCT OWNER", "1 personne (pas un comité)", "QUOI : valeur du produit", "ordonne le Product Backlog", "Product Goal · peut déléguer", "seul à annuler un Sprint"])
+    + _sbox(181, 28, 158, 112, ["DEVELOPERS", "COMMENT : Sprint Backlog", "estiment (taille des PBI)", "respectent la DoD", "Daily Scrum = leur réunion", "responsabilité collective"], dark=True)
+    + _sbox(350, 28, 158, 112, ["SCRUM MASTER", "leader au service", "EFFICACITÉ de l'équipe", "coache, facilite", "retire les obstacles", "ne commande pas"])
+    + "</svg>")
+
+add("C0", "C · Scrum Team", "Résumé C — la Scrum Team : qui fait quoi", SUMMARY(
+    SVG_TEAM,
+    ["Scrum Team = <b>1 Product Owner + 1 Scrum Master + Developers</b>, habituellement <b>10 personnes ou moins</b>.",
+     "<b>Pas de hiérarchie, pas de sous-équipes</b> (pas d'« équipe test »). Un seul titre : Developer.",
+     "<b>PO</b> : maximise la <b>valeur</b> ; Product Goal ; crée et <b>ordonne</b> le Product Backlog ; peut déléguer mais <b>reste responsable</b>.",
+     "<b>Developers</b> : créent l'Increment ; font le <b>Sprint Backlog</b> ; <b>estiment</b> ; respectent la <b>DoD</b> ; décident <b>comment</b>.",
+     "<b>Scrum Master</b> : efficacité de l'équipe ; coache l'autogestion ; <b>retire les obstacles</b> ; veille aux timeboxes. Il <b>n'assigne pas</b> de tâches.",
+     "Plusieurs équipes sur un produit : <b>même PO, même Product Backlog, même Product Goal</b> (et DoD commune)."],
+    ["Le SM n'est pas un chef de projet ; il n'estime pas et ne priorise pas.",
+     "Le PO n'est pas un comité ; le directeur ne change pas l'ordre du backlog lui-même.",
+     "« Developer » ≠ programmeur : testeur, designer, analyste de l'équipe = Developers."],
+    voir=("C1", "C2", "C3", "G3", "K5"),
+    key="Question « qui ? » → backlog / valeur / ordre = PO · plan / comment / estimation = Developers · efficacité / obstacles / Scrum = SM.",
+    calc=CALC([("Règle", "taille habituelle d'une Scrum Team ≤ 10 personnes (PO et SM compris)"),
+               ("Exemple", "15 personnes pour un même produit"),
+               ("Calculer", "15 &gt; 10 → au moins 2 équipes (ex. 7 et 8 personnes)"),
+               ("Conclure", "2 Scrum Teams, mais <b>1 seul</b> PO, 1 Product Backlog, 1 Product Goal (scénario G1 n°9)")],
+              "Calcul — équipe trop grande")))
+
 add("C1", "C · Scrum Team", "La Scrum Team et les Developers", f"""
 {BOX("Définition", "Scrum = <b>framework léger</b> qui aide personnes, équipes et organisations à générer de la valeur grâce à des solutions adaptatives pour des problèmes complexes. <b>Simple, volontairement incomplet</b>. Nom : <b>rugby</b> (Takeuchi & Nonaka, 1986).")}
 {H("Scrum Team = 1 Product Owner + 1 Scrum Master + Developers")}
@@ -566,6 +1039,27 @@ add("C3", "C · Scrum Team", "Scrum Master — efficacité de l'équipe", f"""
 """)
 
 # =================================================================== D événements
+add("D0", "D · Événements", "Résumé D — les 5 événements et leurs timeboxes", SUMMARY(
+    FLOW([("Sprint Planning", "≤ 8 h · pourquoi, quoi, comment"), ("Daily Scrum", "15 min · Developers · chaque jour"),
+          ("Travail", "Increment(s) Done"), ("Sprint Review", "≤ 4 h · avec parties prenantes"), ("Rétrospective", "≤ 3 h · conclut le Sprint")], dark=(0, 3, 4))
+    + "<p class='xs' style='text-align:center;margin:-.6mm 0 1.2mm'>Le tout est dans le <b>SPRINT</b> (≤ 1 mois, durée fixe) — le Sprint suivant commence <b>immédiatement</b>.</p>",
+    ["<b>5 événements</b> = Sprint + Planning + Daily + Review + Rétrospective. Le <b>Refinement n'en fait pas partie</b>.",
+     "Le Sprint : durée <b>fixe</b> ≤ 1 mois ; on ne le prolonge pas ; seul le <b>PO</b> peut l'annuler.",
+     "Planning : <b>toute la Scrum Team</b> ; produit l'Objectif de Sprint + le Sprint Backlog.",
+     "Daily : <b>15 min</b> pour les <b>Developers</b> ; inspecter la progression vers l'Objectif de Sprint ; pas un reporting.",
+     "Review : <b>avant-dernier</b> ; session de travail avec les parties prenantes → <b>Product Backlog ajusté</b>.",
+     "Rétrospective : <b>conclut</b> le Sprint ; Scrum Team seule ; améliore la façon de travailler (et la DoD)."],
+    ["Daily = toujours 15 min, même pour un Sprint court.",
+     "Les timeboxes sont des <b>maximums</b> ; pour un Sprint plus court elles sont <b>généralement plus courtes</b> (pas de règle de proportion dans le Guide)."],
+    voir=("D1", "D2", "D3", "N1"),
+    key="Ordre : Planning → Daily × n → Review → Rétro. Chiffres : 1 mois · 8 h · 15 min · 4 h · 3 h.",
+    calc=CALC([("Formule", "usage : timebox ≈ maximum pour 1 mois × (durée du Sprint ÷ 4 semaines)"),
+               ("Remplacer", "Sprint de 2 semaines : 8 h × 2/4 · 4 h × 2/4 · 3 h × 2/4"),
+               ("Calculer", "Planning ≈ <b>4 h</b> · Review ≈ <b>2 h</b> · Rétro ≈ <b>1 h 30</b> · Daily = <b>15 min</b> (jamais réduit)"),
+               ("Total", "4 h + 10 Daily × 15 min (2 h 30) + 2 h + 1 h 30 = <b>10 h</b> sur 80 h (10 j × 8 h) ≈ <b>12,5 %</b> du temps"),
+               ("Conclure", "ordre de grandeur : les événements remplacent les autres réunions")],
+              "Calcul — timeboxes d'un Sprint de 2 semaines")))
+
 add("D1", "D · Événements", "Le Sprint et l'aide-mémoire des événements", f"""
 {H("Le Sprint — conteneur de tous les événements")}
 {UL(["Durée fixe <b>≤ 1 mois</b>, cohérente ; un nouveau Sprint commence <b>immédiatement</b> après le précédent.",
@@ -620,6 +1114,25 @@ add("D3", "D · Événements", "Sprint Review · Sprint Retrospective", f"""
 """)
 
 # =================================================================== E artefacts
+add("E0", "E · Artefacts", "Résumé E — 3 artefacts ↔ 3 engagements", SUMMARY(
+    FLOW([("Product Backlog", "engagement : <b>Product Goal</b> · géré par le PO"), ("Sprint Backlog", "engagement : <b>Sprint Goal</b> · par les Developers"),
+          ("Increment", "engagement : <b>Definition of Done</b> · utilisable")], dark=(2,)),
+    ["Un artefact = du <b>travail</b> ou de la <b>valeur</b>, rendu <b>transparent</b>. Chaque artefact a un <b>engagement</b>.",
+     "<b>Product Backlog</b> : liste <b>ordonnée</b> et <b>émergente</b> ; seule source de travail ; affinée en continu (refinement).",
+     "<b>Product Goal</b> : cible à long terme ; <b>un seul</b> à la fois ; atteint ou abandonné avant le suivant.",
+     "<b>Sprint Backlog</b> = Objectif de Sprint (<b>pourquoi</b>) + PBI choisis (<b>quoi</b>) + plan (<b>comment</b>). Il appartient aux Developers.",
+     "<b>Increment</b> : utilisable, respecte la <b>DoD</b> ; plusieurs possibles par Sprint ; on peut livrer avant la fin du Sprint.",
+     "Élément hors DoD → ni livré, ni présenté en Review → <b>retour au Product Backlog</b>."],
+    ["DoD (tous les éléments) ≠ critères d'acceptation (un élément).",
+     "Le périmètre se renégocie avec le PO ; l'<b>Objectif de Sprint</b> et la <b>qualité</b> ne changent pas."],
+    voir=("E1", "E2", "N8"),
+    key="PB ↔ Product Goal · SB ↔ Sprint Goal · Increment ↔ DoD : 3 paires à savoir par cœur.",
+    calc=CALC([("Règle", "on prend les éléments <b>dans l'ordre</b> du backlog tant que la somme ≤ capacité"),
+               ("Données", "exemple : capacité 14 pts · tailles dans l'ordre : 5, 3, 5, 8"),
+               ("Calculer", "5 → 5 + 3 = 8 → 8 + 5 = 13 ≤ 14 ✔ → 13 + 8 = 21 &gt; 14 ✘"),
+               ("Conclure", "Sprint Backlog = les 3 premiers éléments = <b>13 points</b> (les Developers choisissent, avec le PO)")],
+              "Calcul — remplir le Sprint Backlog")))
+
 add("E1", "E · Artefacts", "Artefacts et engagements · Product Backlog · Sprint Backlog", f"""
 <p class="sm">Les artefacts représentent un <b>travail ou une valeur</b> et maximisent la <b>transparence</b>. Chacun a un <b>engagement</b> qui donne le focus et mesure le progrès.</p>
 {T(["Artefact", "Engagement", "Propriétaire", "Définition"], [
@@ -657,6 +1170,25 @@ add("E2", "E · Artefacts", "Increment et Definition of Done", f"""
 """.replace("①", "(1)").replace("②", "(2)"))
 
 # =================================================================== F pratiques
+add("F0", "F · Pratiques complémentaires", "Résumé F — pratiques utiles mais pas obligatoires", SUMMARY(
+    FLOW([("Vision", "Elevator Pitch · Vision Board"), ("User stories", "En tant que… je veux… afin de…"), ("INVEST", "une bonne story"),
+          ("Estimer", "Planning Poker · Fibonacci"), ("Prioriser", "MoSCoW · Buy a Feature"), ("Suivre", "Kanban · burndown · vélocité")], dark=(3,), per_row=3),
+    ["Le Scrum Guide ne parle <b>ni</b> de user story, <b>ni</b> de story points, <b>ni</b> de burndown : ce sont des pratiques <b>complémentaires</b>.",
+     "User story : « En tant que [rôle], je veux [action] afin de [bénéfice] » + critère « Étant donné… lorsque… alors… ».",
+     "INVEST : Indépendante · Négociable · de Valeur · Estimable · Small · Testable.",
+     "Planning Poker : cartes <b>en secret</b>, révélées <b>ensemble</b>, les extrêmes s'expliquent, on revote → <b>consensus</b>.",
+     "Taille = <b>effort + complexité + incertitude</b>, par comparaison (relatif).",
+     "MoSCoW : Must · Should · Could · Won't have this time. Buy a Feature : budget &lt; coût total.",
+     "Vélocité = points <b>Done</b> par Sprint ; sert à <b>prévoir</b>, pas à comparer les équipes."],
+    ["Planning Poker : <b>pas la moyenne</b>.", "Burndown parfaitement droit = <b>suspect</b>.", "« Le PO impose la vélocité » = faux."],
+    voir=("F1", "F2", "F3", "N2", "N5", "N6"),
+    key="Fibonacci : 1, 2, 3, 5, 8, 13, 21 — chaque nombre = somme des deux précédents. 21+ = epic à découper.",
+    calc=CALC([("Formule", "prix total = somme des features · budget = total ÷ (participants + 1)"),
+               ("Remplacer", "50 + 150 + 70 + 250 + 30 + 120 · 4 participants"),
+               ("Calculer", "total = 670 DH · 670 ÷ 5 = <b>134 DH</b> chacun · 4 × 134 = 536 DH &lt; 670"),
+               ("Conclure", "impossible de tout acheter ; la feature 4 (250 DH) exige 2 participants regroupés")],
+              "Calcul — Buy a Feature (exemple du cours, F3)")))
+
 add("F1", "F · Pratiques complémentaires", "User Story · critères d'acceptation · INVEST", f"""
 <p class="sm">Pratiques <b>complémentaires</b> : utiles, <b>non obligatoires</b> dans Scrum (le Guide ne parle ni de user story ni de story points).</p>
 {BOX("Format User Story", "<b>En tant que</b> [rôle / type d'utilisateur] <b>je veux</b> [action] <b>afin de</b> [objectif / bénéfice]. Carte : Titre · Priorité · Estimation.")}
@@ -740,6 +1272,7 @@ svg.dg text{font-family:"Segoe UI",Arial,sans-serif}
 .cards{display:flex;gap:1mm;margin:.6mm 0 1.6mm}
 .cards span{flex:1;border:1pt solid #000;border-radius:1mm;text-align:center;font-weight:900;font-size:8.2pt;padding:1.4mm 0}
 .calc{font-family:Consolas,"Courier New",monospace;font-size:7pt;background:#efefef;padding:1mm 1.6mm;margin:0 0 1.6mm;line-height:1.3}
+.calc{font-size:7.25pt}.usc{font-size:7.2pt}.nest{font-size:7.1pt}.mq div{font-size:7.1pt}
 """
 
 ARROW = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>'
@@ -752,7 +1285,7 @@ def _bx(x, y, w, h, lines, fill="#fff", fg="#000", r=4, dash=False, nb=1):
     n = len(lines)
     for i, t in enumerate(lines):
         ty = y + h / 2 + (i - (n - 1) / 2) * 11 + 3.5
-        fw, fs = ("800", 10.5) if i < nb else ("400", 8.6)
+        fw, fs = ("800", 10.5) if i < nb else ("400", 9.6)
         out.append(f'<text x="{x + w / 2}" y="{ty}" text-anchor="middle" font-size="{fs}" font-weight="{fw}" fill="{fg}">{t}</text>')
     return "".join(out)
 
@@ -760,24 +1293,26 @@ def _bx(x, y, w, h, lines, fill="#fff", fg="#000", r=4, dash=False, nb=1):
 def _ar(path, label="", lx=0, ly=0):
     s = f'<path d="{path}" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>'
     if label:
-        s += f'<text x="{lx}" y="{ly}" font-size="8.2" font-style="italic" text-anchor="middle">{label}</text>'
+        s += f'<text x="{lx}" y="{ly}" font-size="9.6" font-style="italic" text-anchor="middle">{label}</text>'
     return s
 
 
 SVG_EVENTS = ('<svg class="dg" viewBox="0 0 520 262">' + ARROW
     + _bx(4, 92, 82, 62, ["Product", "Backlog", "Product Goal", "(PO)"], nb=2)
     + _ar("M86,123 L100,123")
-    + _bx(102, 92, 82, 62, ["Sprint", "Planning", "≤ 8 h", "pourquoi·quoi·comment"], nb=2)
+    + _bx(102, 92, 82, 62, ["Sprint", "Planning", "≤ 8 h · pourquoi", "quoi · comment"], nb=2)
     + _ar("M184,123 L198,123")
     + _bx(200, 92, 78, 62, ["Sprint", "Backlog", "Sprint Goal", "(Developers)"], nb=2)
     + _ar("M278,123 L294,123")
     + '<circle cx="345" cy="123" r="50" fill="#e8e8e8" stroke="#000" stroke-width="2"/>'
-    + '<text x="345" y="116" text-anchor="middle" font-size="13" font-weight="900">SPRINT</text>'
-    + '<text x="345" y="130" text-anchor="middle" font-size="8.6">≤ 1 mois · durée fixe</text>'
-    + '<text x="345" y="141" text-anchor="middle" font-size="8.6">conteneur des événements</text>'
+    + '<text x="345" y="108" text-anchor="middle" font-size="13" font-weight="900">SPRINT</text>'
+    + '<text x="345" y="122" text-anchor="middle" font-size="9.6">≤ 1 mois</text>'
+    + '<text x="345" y="133" text-anchor="middle" font-size="9.6">durée fixe</text>'
+    + '<text x="345" y="144" text-anchor="middle" font-size="9.6">conteneur des</text>'
+    + '<text x="345" y="155" text-anchor="middle" font-size="9.6">événements</text>'
     + '<circle cx="345" cy="34" r="31" fill="#000" stroke="#000"/>'
-    + '<text x="345" y="31" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Daily Scrum</text>'
-    + '<text x="345" y="43" text-anchor="middle" font-size="8.4" fill="#fff">15 min / 24 h</text>'
+    + '<text x="345" y="31" text-anchor="middle" font-size="9.6" font-weight="800" fill="#fff">Daily Scrum</text>'
+    + '<text x="345" y="43" text-anchor="middle" font-size="9.6" fill="#fff">15 min / 24 h</text>'
     + _ar("M322,77 C305,68 305,58 312,50") + _ar("M378,50 C385,58 385,68 368,77")
     + _ar("M395,123 L410,123")
     + _bx(412, 92, 104, 62, ["Increment", "utilisable", "engagement : DoD", "(plusieurs possibles)"], fill="#000", fg="#fff")
@@ -786,18 +1321,18 @@ SVG_EVENTS = ('<svg class="dg" viewBox="0 0 520 262">' + ARROW
     + _ar("M412,212 L372,212")
     + _bx(250, 182, 120, 60, ["Sprint Retrospective", "≤ 3 h · conclut le Sprint", "personnes, outils, DoD", "→ améliorations"])
     + _ar("M250,212 L45,212 L45,156", "Sprint suivant : commence immédiatement", 148, 207)
-    + '<text x="148" y="232" text-anchor="middle" font-size="8.2" font-style="italic">feedback de la Review → Product Backlog ajusté</text>'
-    + '<text x="6" y="12" font-size="8.6" font-weight="800">Timeboxes = maximum pour un Sprint d\'1 mois</text>'
-    + '<text x="6" y="24" font-size="8.2">(Daily : toujours 15 min)</text>'
-    + '<text x="516" y="12" text-anchor="end" font-size="8.2" font-weight="800">Refinement = activité</text>'
-    + '<text x="516" y="24" text-anchor="end" font-size="8.2">continue, PAS un événement</text>'
+    + '<text x="148" y="232" text-anchor="middle" font-size="9.6" font-style="italic">feedback de la Review → Product Backlog ajusté</text>'
+    + '<text x="6" y="12" font-size="9.6" font-weight="800">Timeboxes = maximum pour un Sprint d\'1 mois</text>'
+    + '<text x="6" y="24" font-size="9.6">(Daily : toujours 15 min)</text>'
+    + '<text x="516" y="12" text-anchor="end" font-size="9.6" font-weight="800">Refinement = activité</text>'
+    + '<text x="516" y="24" text-anchor="end" font-size="9.6">continue, PAS un événement</text>'
     + "</svg>")
 
 
 def _star():
     """Étoile Starfish : 5 branches Start · Stop · More · Less · Keep."""
     import math
-    cx, cy, R, r = 260, 118, 108, 44
+    cx, cy, R, r = 260, 118, 108, 54
     pts = []
     for k in range(10):
         a = math.radians(-90 + k * 36)
@@ -808,18 +1343,17 @@ def _star():
         a = math.radians(-90 + (2 * k + 1) * 36)
         s += f'<line x1="{cx}" y1="{cy}" x2="{cx + r * math.cos(a):.1f}" y2="{cy + r * math.sin(a):.1f}" stroke="#000" stroke-width="1"/>'
     labels = [("START", "commencer"), ("STOP", "arrêter"), ("LESS", "faire moins"), ("KEEP", "continuer"), ("MORE", "faire plus")]
-    for k, (a_, b_) in enumerate(labels):
+    for k, (a_, b_) in enumerate(labels):  # le sens en français est écrit dans les notes autour de l'étoile
         a = math.radians(-90 + k * 72)
-        x, y = cx + 66 * math.cos(a), cy + 66 * math.sin(a)
-        s += f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" font-size="12" font-weight="900">{a_}</text>'
-        s += f'<text x="{x:.1f}" y="{y + 11:.1f}" text-anchor="middle" font-size="8.4">{b_}</text>'
+        x, y = cx + 60 * math.cos(a), cy + 60 * math.sin(a) + 4
+        s += f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" font-size="11.5" font-weight="900">{a_}</text>'
     side = [(8, 70, "start", "More : ce qu'on fait bien"), (8, 82, "start", "→ en faire plus"),
             (512, 70, "end", "Stop : ce qui n'apporte pas"), (512, 82, "end", "de valeur → à arrêter"),
             (8, 196, "start", "Keep : pratiques qui ont produit"), (8, 208, "start", "un changement positif → garder"),
             (512, 196, "end", "Less : coûte plus (temps, énergie)"), (512, 208, "end", "que la valeur créée → réduire"),
             (8, 14, "start", "Start : que commencer au"), (8, 26, "start", "prochain Sprint pour mieux"), (8, 38, "start", "travailler et livrer ?")]
     for x, y, a, t in side:
-        s += f'<text x="{x}" y="{y}" text-anchor="{a}" font-size="8.4">{t}</text>'
+        s += f'<text x="{x}" y="{y}" text-anchor="{a}" font-size="9.6">{t}</text>'
     return f'<svg class="dg" viewBox="0 0 520 232">{s}</svg>'
 
 
@@ -838,13 +1372,32 @@ def _124():
         s += f'<rect x="{x}" y="4" width="114" height="96" rx="5" fill="#fff" stroke="#000" stroke-width="1.4"/>'
         s += "".join(dot(a, b) for a, b in dots)
         s += f'<text x="{x + 57}" y="76" text-anchor="middle" font-size="10.5" font-weight="900">{n} · {t1}</text>'
-        s += f'<text x="{x + 57}" y="90" text-anchor="middle" font-size="8.6">{t2}</text>'
+        s += f'<text x="{x + 57}" y="90" text-anchor="middle" font-size="9.6">{t2}</text>'
     for x in (124, 252, 380):
         s += _ar(f"M{x},52 L{x + 13},52")
     return f'<svg class="dg" viewBox="0 0 512 104">{s}</svg>'
 
 
 SVG_124 = _124()
+
+add("N0", "N · Notes « Doc SCRUM » — schémas du cours", "Résumé N — les schémas du cours en une page", SUMMARY(
+    FLOW([("N1", "cycle des événements"), ("N2-N3", "user story · INVEST"), ("N4-N5", "MoSCoW · Planning Poker"), ("N6", "calcul de vélocité"),
+          ("N7-N8", "1-2-4-All · Starfish · DoD"), ("N9-N11", "empirisme · XP… · vision")], dark=(3,), per_row=3),
+    ["N1 : PB → Planning → Sprint Backlog → <b>Sprint</b> (Daily chaque jour) → Increment → Review → Rétro → Sprint suivant.",
+     "N2 : carte user story = titre · priorité · estimation + « En tant que… je veux… afin de… » + critères.",
+     "N4 : MoSCoW = Must · Should · Could · Won't have this time. N5 : Poker en secret, consensus.",
+     "N6 : vélocité = somme des points des stories <b>Done</b> ; une story à 90 % compte <b>0</b>.",
+     "N7 : 1-2-4-All (1 min seul → 2 → 4 → tous) · Starfish : Start, Stop, More, Less, Keep.",
+     "N8 : DoD construite en 3 boîtes : <b>Now</b> / <b>Next</b> / <b>Future</b>.",
+     "N9-N11 : 3 piliers, 5 valeurs, Lean · XP, Crystal, FDD, effet tunnel · Vision Board, Elevator Pitch."],
+    ["Pas de points partiels : « presque fini » = 0.", "Arrondir les Sprints <b>au-dessus</b>.", "Vélocité mesurée, jamais imposée par le PO."],
+    voir=("N1", "N2", "N4", "N6", "N8", "N9"),
+    key="Si une question demande un schéma : redessine N1 (cycle) ou N2 (carte) — un schéma clair rapporte vite des points.",
+    calc=CALC([("Formule", "vélocité du Sprint = somme des points des US <b>Done</b> (DoD respectée)"),
+               ("Données", "US-A 5 Done · US-B 3 Done · US-C 8 Done · US-D 5 « à 90 % »"),
+               ("Calculer", "5 + 3 + 8 + 0 = <b>16 points</b>"),
+               ("Conclure", "US-D retourne au Product Backlog ; elle sera comptée quand elle sera Done")],
+              "Calcul — vélocité d'un Sprint (exemple N6)")))
 
 add("N1", "N · Notes « Doc SCRUM » — schémas du cours", "Schéma des événements Scrum (le cycle du Sprint)", f"""
 {SVG_EVENTS}
@@ -973,7 +1526,8 @@ add("N7", "N · Notes « Doc SCRUM » — schémas du cours", "1-2-4-All au Dail
 """)
 
 add("N8", "N · Notes « Doc SCRUM » — schémas du cours", "Definition of Done — définir et créer la DoD (slides 215-218)", f"""
-<p class="sm"><b>Définition (slide 215)</b> : la DoD est atteinte lorsque toutes les conditions qu'un produit logiciel doit satisfaire sont remplies et prêtes à être acceptées par un utilisateur, client, équipe ou système. Elle <b>assure la qualité</b>, <b>réduit les retouches</b> et empêche une story non conforme d'être promue ou livrée. <b>Guide</b> : description formelle de l'état de l'Increment quand il satisfait les mesures de qualité ; engagement de l'<b>Increment</b>.</p>
+<p class="sm"><b>Définition (slide 215)</b> : la DoD est atteinte lorsque toutes les conditions qu'un produit logiciel doit satisfaire sont remplies et prêtes à être acceptées par un utilisateur, client, équipe ou système.</p>
+<p class="sm">Elle <b>assure la qualité</b>, <b>réduit les retouches</b> et empêche une story non conforme d'être promue ou livrée. <b>Guide</b> : description formelle de l'état de l'Increment quand il satisfait les mesures de qualité ; engagement de l'<b>Increment</b>.</p>
 <div class="two"><div>
 {H("Step 1 — rendre les activités transparentes")}
 <p class="sm">L'équipe liste <b>toutes les activités</b> à faire avant qu'un PBI soit considéré terminé et l'Increment livrable : <b>un post-it par activité</b> (coder, revue de code, tests unitaires, intégration, régression, performance, UAT, doc utilisateur, déploiement…).</p>
@@ -994,7 +1548,7 @@ add("N8", "N · Notes « Doc SCRUM » — schémas du cours", "Definition of Don
  ["Plusieurs équipes, un produit", "<b>Une même DoD</b>, définie ensemble"],
  ["Qui s'y conforme ?", "Les <b>Developers</b> ; on la renforce en <b>Rétrospective</b>, jamais affaiblie en cours de Sprint"],
  ["DoD vs critères d'acceptation", "DoD : <b>tous</b> les PBI (qualité) · critères : <b>un</b> PBI (comportement)"]], [36, 64])}
-<p class="xs">Suite : Increment et DoD (E2) · rédiger une DoD à l'examen (X4, K1) · checklist du cours (slide 170) : intégration, performance, stabilité, refactoring, UAT, doc utilisateur, régression, revues de code.</p>
+<p class="sm">Suite : Increment et DoD (E2) · rédiger une DoD à l'examen (X4, K1) · checklist du cours (slide 170) : intégration, performance, stabilité, refactoring, UAT, doc utilisateur, régression, revues de code.</p>
 """)
 
 
@@ -1009,8 +1563,8 @@ def _pillars():
         x = 40 + i * 160
         s += f'<rect x="{x}" y="58" width="120" height="96" fill="#efefef" stroke="#000" stroke-width="1.4"/>'
         s += f'<text x="{x + 60}" y="96" text-anchor="middle" font-size="11" font-weight="900">{t}</text>'
-        s += f'<text x="{x + 60}" y="114" text-anchor="middle" font-size="8.4" font-style="italic">{a}</text>'
-        s += f'<text x="{x + 60}" y="125" text-anchor="middle" font-size="8.4" font-style="italic">{b}</text>'
+        s += f'<text x="{x + 60}" y="114" text-anchor="middle" font-size="9.6" font-style="italic">{a}</text>'
+        s += f'<text x="{x + 60}" y="125" text-anchor="middle" font-size="9.6" font-style="italic">{b}</text>'
     for x in (160, 320):
         s += f'<path d="M{x + 2},106 L{x + 36},106" stroke="#000" stroke-width="1.5" marker-end="url(#ah)"/>'
     s += ('<rect x="20" y="156" width="480" height="20" fill="#000"/>'
@@ -1021,16 +1575,16 @@ def _pillars():
 def _tunnel():
     """Effet tunnel (cascade) vs livraisons incrémentales."""
     s = ARROW
-    s += '<text x="4" y="14" font-size="9.5" font-weight="900">CASCADE — effet tunnel</text>'
-    s += '<rect x="4" y="20" width="60" height="28" fill="#fff" stroke="#000" stroke-width="1.3"/><text x="34" y="38" text-anchor="middle" font-size="8.6">Spécifications</text>'
-    s += '<rect x="70" y="20" width="330" height="28" fill="#000"/><text x="235" y="38" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">TUNNEL : le client ne voit rien (conception → code → tests)</text>'
-    s += '<rect x="406" y="20" width="110" height="28" fill="#fff" stroke="#000" stroke-width="1.3"/><text x="461" y="31" text-anchor="middle" font-size="8.6">Livraison finale</text><text x="461" y="43" text-anchor="middle" font-size="8.2" font-style="italic">mauvaise surprise ?</text>'
-    s += '<text x="4" y="68" font-size="9.5" font-weight="900">AGILE — Sprints courts, Increment visible à chaque Review</text>'
+    s += '<text x="4" y="14" font-size="9.6" font-weight="900">CASCADE — effet tunnel</text>'
+    s += '<rect x="4" y="20" width="60" height="28" fill="#fff" stroke="#000" stroke-width="1.3"/><text x="34" y="38" text-anchor="middle" font-size="9.6">Spécifications</text>'
+    s += '<rect x="70" y="20" width="330" height="28" fill="#000"/><text x="235" y="38" text-anchor="middle" font-size="9.6" fill="#fff" font-weight="700">TUNNEL : le client ne voit rien (conception → code → tests)</text>'
+    s += '<rect x="406" y="20" width="110" height="28" fill="#fff" stroke="#000" stroke-width="1.3"/><text x="461" y="31" text-anchor="middle" font-size="9.6">Livraison finale</text><text x="461" y="43" text-anchor="middle" font-size="9.6" font-style="italic">mauvaise surprise ?</text>'
+    s += '<text x="4" y="68" font-size="9.6" font-weight="900">AGILE — Sprints courts, Increment visible à chaque Review</text>'
     for i in range(6):
         x = 4 + i * 86
-        s += f'<rect x="{x}" y="74" width="78" height="26" rx="3" fill="#efefef" stroke="#000" stroke-width="1.2"/><text x="{x + 39}" y="91" text-anchor="middle" font-size="8.6">Sprint {i + 1} → Inc.</text>'
+        s += f'<rect x="{x}" y="74" width="78" height="26" rx="3" fill="#efefef" stroke="#000" stroke-width="1.2"/><text x="{x + 39}" y="91" text-anchor="middle" font-size="9.6">Sprint {i + 1} → Inc.</text>'
         s += f'<path d="M{x + 39},100 L{x + 39},114" stroke="#000" stroke-width="1.2" marker-end="url(#ah)"/>'
-    s += '<text x="260" y="126" text-anchor="middle" font-size="8.6" font-style="italic">feedback client à chaque Sprint → risques levés tôt, changement accepté</text>'
+    s += '<text x="260" y="126" text-anchor="middle" font-size="9.6" font-style="italic">feedback client à chaque Sprint → risques levés tôt, changement accepté</text>'
     return f'<svg class="dg" viewBox="0 0 520 130">{s}</svg>'
 
 
@@ -1040,10 +1594,12 @@ SVG_TUNNEL = _tunnel()
 add("N9", "N · Notes « Doc SCRUM » — schémas du cours", "Empirisme · 3 piliers · 5 valeurs · équipe Lean (slides 94-101)", f"""
 {SVG_PILLARS}
 <p class="sm"><b>Empirisme (slide 94)</b> : la connaissance vient de l'<b>expérience</b> et les décisions sont fondées sur des <b>faits observés</b>. Scrum est fondé sur l'empirisme et la <b>pensée Lean</b> ; approche <b>itérative et incrémentale</b> pour optimiser la prévisibilité et contrôler le risque. Les 4 événements dans le Sprint mettent en œuvre les 3 piliers.</p>
-{T(["Pilier", "Définition (Guide / cours)", "Règle à citer", "Où dans Scrum"], [
- ["<b>Transparence</b>", "Processus et travail visibles pour ceux qui font et ceux qui reçoivent ; décisions fondées sur les 3 artefacts", "La transparence permet l'inspection ; inspection sans transparence = inefficace", "Artefacts, DoD, burndown, Kanban"],
- ["<b>Inspection</b>", "Inspecter fréquemment artefacts et progrès pour détecter les écarts", "L'inspection permet l'adaptation ; sans adaptation = infructueuse", "Cadence des 5 événements"],
- ["<b>Adaptation</b>", "Ajuster processus ou produit hors limites, le plus vite possible", "Plus difficile si l'équipe n'est pas autogérée", "Sprint Backlog (Daily), PB (Review), process (Rétro)"]], [15, 37, 28, 20])}
+{PR("1. Transparence", [("Définition", "Processus et travail visibles pour ceux qui font et ceux qui reçoivent ; décisions fondées sur les 3 artefacts"), ("Règle à citer", "La transparence permet l'inspection ; inspection sans transparence = inefficace"), ("Où dans Scrum", "Artefacts, DoD, burndown, Kanban")])}
+{PR("2. Inspection", [("Définition", "Inspecter fréquemment artefacts et progrès pour détecter les écarts"), ("Règle à citer", "L'inspection permet l'adaptation ; sans adaptation = infructueuse"), ("Où dans Scrum", "Cadence des 5 événements")])}
+{PR("3. Adaptation", [("Définition", "Ajuster processus ou produit hors limites, le plus vite possible"), ("Règle à citer", "Plus difficile si l'équipe n'est pas autogérée"), ("Où dans Scrum", "Sprint Backlog (Daily), PB (Review), process (Rétro)")])}
+""")
+
+add("N9B", "N · Notes « Doc SCRUM » — schémas du cours", "5 valeurs Scrum · équipe Lean (slides 95-101) (suite)", f"""
 {H("Les 5 valeurs de Scrum (slides 99-101)")}
 {T(["Valeur", "Sens", "Comportement observable"], [
  ["<b>Engagement</b>", "S'engager à atteindre les objectifs, se soutenir", "L'équipe vise le Sprint Goal ensemble"],
@@ -1052,20 +1608,30 @@ add("N9", "N · Notes « Doc SCRUM » — schémas du cours", "Empirisme · 3 pi
  ["<b>Respect</b>", "Personnes compétentes et indépendantes", "Les Developers décident du « comment »"],
  ["<b>Courage</b>", "Faire ce qu'il faut, affronter les problèmes difficiles", "Dire non à une baisse de qualité, annoncer un retard"]], [22, 38, 40])}
 {H("Équipe Lean — pensée Lean (slide 95, origine Toyota)")}
-<p class="sm">Maximiser la valeur en réduisant le gaspillage : (1) <b>éliminer le gaspillage</b> (attentes, fonctionnalités inutiles, processus lourds, révisions multiples) · (2) <b>focus sur la valeur</b> client · (3) <b>flux continu</b> · (4) <b>amélioration continue</b> par petits pas · (5) <b>autonomie des équipes</b> (identifient les problèmes, proposent des solutions) · (6) <b>juste-à-temps</b> (seulement les fonctionnalités nécessaires). Une équipe Lean = petite, autonome, pluridisciplinaire, qui mesure la valeur et supprime ce qui n'en apporte pas.</p>
+<p class="sm">Maximiser la valeur en réduisant le gaspillage :</p>
+{OL(["<b>Éliminer le gaspillage</b> (attentes, fonctionnalités inutiles, processus lourds, révisions multiples).",
+ "<b>Focus sur la valeur</b> client.", "<b>Flux continu</b>.", "<b>Amélioration continue</b> par petits pas.",
+ "<b>Autonomie des équipes</b> (identifient les problèmes, proposent des solutions).",
+ "<b>Juste-à-temps</b> (seulement les fonctionnalités nécessaires)."])}
+{BOX("Une équipe Lean", "petite, autonome, pluridisciplinaire, qui mesure la valeur et supprime ce qui n'en apporte pas.", "g")}
 {KEY("3 piliers (Transparence, Inspection, Adaptation) ≠ 5 valeurs (Engagement, Concentration, Ouverture, Respect, Courage) ≠ 4 valeurs du Manifeste. Voir aussi B3.")}
 """)
 
 add("N10", "N · Notes « Doc SCRUM » — schémas du cours", "XP · Scrum · Crystal · FDD · effet tunnel · mindset", f"""
-<p class="sm">Slide 39 « Histoire de l'agilité » : <b>XP, Scrum, Crystal, FDD</b> existaient <b>avant</b> le Manifeste (Snowbird, février <b>2001</b>, 17 experts) ; le Manifeste fixe leurs dénominateurs communs et consacre le mot « agile ». <span class="xs muted">Détails ci-dessous : complément de culture générale (le cours ne donne que les noms).</span></p>
-{T(["Méthode", "Auteurs · date", "Idée centrale", "Pratiques à citer"], [
- ["<b>Scrum</b>", "Ken Schwaber, Jeff Sutherland · 1995 (Guide 2020)", "Cadre <b>empirique</b> léger pour produits complexes", "3 responsabilités, 5 événements, 3 artefacts, Sprint ≤ 1 mois"],
- ["<b>XP</b> (eXtreme Programming)", "Kent Beck · 1996-1999", "Pousser à l'extrême les <b>bonnes pratiques d'ingénierie</b>", "Programmation en binôme, <b>TDD</b>, intégration continue, refactoring, petites releases, client sur site, rythme soutenable"],
- ["<b>Crystal</b>", "Alistair Cockburn · années 1990", "Famille de méthodes <b>centrées sur les personnes</b> ; « couleur » selon taille et criticité (Clear, Yellow, Orange, Red…)", "Livraisons fréquentes, amélioration réflexive, communication osmotique (même pièce)"],
- ["<b>FDD</b> (Feature Driven Development)", "Jeff De Luca, Peter Coad · 1997", "Piloté par les <b>fonctionnalités</b> (features) courtes, orientées client", "5 processus : modèle global → liste des features → planifier par feature → concevoir par feature → construire par feature"]], [17, 20, 30, 33])}
+<p class="sm">Slide 39 « Histoire de l'agilité » : <b>XP, Scrum, Crystal, FDD</b> existaient <b>avant</b> le Manifeste (Snowbird, février <b>2001</b>, 17 experts) ; le Manifeste fixe leurs dénominateurs communs et consacre le mot « agile ». </p>
+<p class="sm muted">Détails ci-dessous : complément de culture générale (le cours ne donne que les noms).</p>
+{PR("Scrum", [("Auteurs · date", "Ken Schwaber, Jeff Sutherland · 1995 (Guide 2020)"), ("Idée centrale", "Cadre <b>empirique</b> léger pour produits complexes"), ("Pratiques", "3 responsabilités, 5 événements, 3 artefacts, Sprint ≤ 1 mois")])}
+{PR("XP (eXtreme Programming)", [("Auteurs · date", "Kent Beck · 1996-1999"), ("Idée centrale", "Pousser à l'extrême les <b>bonnes pratiques d'ingénierie</b>"), ("Pratiques", "Programmation en binôme, <b>TDD</b> (tests écrits avant le code), intégration continue, refactoring, petites releases, client sur site, rythme soutenable")])}
+{PR("Crystal", [("Auteurs · date", "Alistair Cockburn · années 1990"), ("Idée centrale", "Famille de méthodes <b>centrées sur les personnes</b> ; « couleur » selon taille et criticité (Clear, Yellow, Orange, Red…)"), ("Pratiques", "Livraisons fréquentes, amélioration réflexive, communication osmotique (même pièce)")])}
+{PR("FDD (Feature Driven Development)", [("Auteurs · date", "Jeff De Luca, Peter Coad · 1997"), ("Idée centrale", "Piloté par les <b>fonctionnalités</b> (features) courtes, orientées client"), ("Pratiques", "5 processus : modèle global → liste des features → planifier par feature → concevoir par feature → construire par feature")])}
+""")
+
+add("N10B", "N · Notes « Doc SCRUM » — schémas du cours", "Effet tunnel · growth / fixed mindset (suite)", f"""
 {H("L'effet tunnel — limite des méthodes classiques (slides 64-66)")}
 {SVG_TUNNEL}
-<p class="sm">Une fois le plan validé, le client ne voit <b>rien</b> jusqu'à la fin : <b>pas de jalons intermédiaires</b>, premiers écrans découverts tard, <b>mauvaises surprises en fin de cycle</b>, changement refusé, risques (performance, intégration, IHM) <b>levés tardivement</b> → correction coûteuse. <b>Réponse agile</b> : Sprints courts, Increment utilisable à chaque Sprint, Review avec les parties prenantes (transparence + inspection).</p>
+{UL(["Une fois le plan validé, le client ne voit <b>rien</b> jusqu'à la fin : <b>pas de jalons intermédiaires</b>, premiers écrans découverts tard.",
+ "<b>Mauvaises surprises en fin de cycle</b>, changement refusé, risques (performance, intégration, IHM) <b>levés tardivement</b> → correction coûteuse.",
+ "<b>Réponse agile</b> : Sprints courts, Increment utilisable à chaque Sprint, Review avec les parties prenantes (transparence + inspection)."])}
 {H("Growth mindset vs Fixed mindset (« l'agilité est un état d'esprit », slide 41)")}
 {T(["", "Fixed mindset (état d'esprit fixe)", "Growth mindset (état d'esprit de croissance)"], [
  ["Capacités", "Innées, figées", "Se développent par l'effort et l'apprentissage"],
@@ -1144,13 +1710,47 @@ SCEN2 = [
  (39, "Le SM coache l'organisation (RH, direction) sur l'adoption de Scrum.", "OUI", "Le SM sert aussi l'<b>organisation</b>."),
  (40, "Un « Sprint 0 » de 3 semaines prépare l'environnement sans Increment.", "HORS", "Pas dans le Guide (chaque Sprint produit au moins un Increment) ; le cours le cite comme pratique non officielle."),
 ]
-add("G1", "G · Scénarios « est-ce Scrum ? »", "Scénarios 1 à 20 — rôles, Sprint, Review", f"""
-<p class="xs">OUI = conforme au Scrum Guide · NON = contraire · NON* = déconseillé / dépend du contexte · HORS = hors du Guide.</p>
-{SC(SCEN1)}
-""")
-add("G2", "G · Scénarios « est-ce Scrum ? »", "Scénarios 21 à 40 — Rétro, estimation, backlog", f"""
-{SC(SCEN2)}
-""")
+GG = "G · Scénarios « est-ce Scrum ? »"
+add("G0", GG, "Résumé G — « est-ce Scrum ? » en 4 questions", SUMMARY(
+    FLOW([("1. Qui agit ?", "PO · Developers · SM · organisation"), ("2. Quelle règle&nbsp;?", "timebox · Objectif de Sprint · DoD · autogestion"),
+          ("3. Verdict", "OUI · NON · NON* · HORS"), ("4. Correction", "qui doit faire quoi, comment")], dark=(2,)),
+    ["<b>OUI</b> = conforme au Guide · <b>NON</b> = contraire · <b>NON*</b> = déconseillé / dépend · <b>HORS</b> = pas dans le Guide (ex. Sprint 0).",
+     "Les règles les plus testées : <b>Sprint ≤ 1 mois et durée fixe</b> · <b>Objectif de Sprint protégé</b> · <b>DoD jamais baissée</b> · <b>autogestion</b>.",
+     "Un chef (SM qui assigne), un comité (PO à 3), une sous-équipe (testeurs) → <b>NON</b>.",
+     "Renégocier le <b>périmètre</b> avec le PO, sans toucher l'Objectif → <b>OUI</b>.",
+     "Seul le <b>PO</b> annule un Sprint, et seulement si l'Objectif est <b>obsolète</b>.",
+     "Le Daily est pour les <b>Developers</b> ; la Rétro pour la <b>Scrum Team</b> seule ; la Review avec les <b>parties prenantes</b>."],
+    ["Un Increment peut être livré <b>avant</b> la fin du Sprint (la Review n'est pas une porte).",
+     "Le PO peut <b>coder</b> et venir au Daily… en tant que Developer."],
+    voir=("GS1", "G1", "G2", "G3"),
+    key="Toujours écrire : verdict + règle + qui doit agir. Le verdict seul ne suffit pas."))
+
+GS_NUMS = [1, 4, 7, 8, 10, 13, 14, 17, 18, 20, 21, 22, 24, 27, 28, 31, 34]
+_GS = {n: s for n, s, *_ in SCEN1 + SCEN2}
+def GS_TABLE(nums):
+    return ('<table class="t sc"><colgroup><col style="width:6%"><col style="width:52%"><col style="width:18%"><col style="width:24%"></colgroup>'
+            '<tr><th>N°</th><th>Situation</th><th>Verdict</th><th>Règle · qui agit</th></tr>'
+            + "".join(f"<tr><td><b>{n}</b></td><td>{_GS[n]}</td><td>☐ OUI ☐ NON<br>☐ NON* ☐ HORS</td><td></td></tr>" for n in nums)
+            + "</table>")
+
+
+add("GS1", GG, "Sujet — 17 scénarios : Scrum ou pas ? Qui agit ? (1/2)", SUJET(
+    "Entraînement type DS · ≈ 20 min · pour chaque situation : verdict + règle + qui agit",
+    GS_TABLE(GS_NUMS[:9])))
+
+add("GS1B", GG, "Sujet — 17 scénarios : Scrum ou pas ? (2/2)", SUJET(
+    "Suite du sujet GS1 · verdict + règle + qui agit",
+    GS_TABLE(GS_NUMS[9:]))
+    + METHODE(["Cherche le <b>mot qui pique</b> : « assigne », « comité », « 6 semaines », « annule », « sous-équipe », « estime seul », « presque finie »…",
+               "Relie-le à une règle : autogestion (C1) · un seul PO (C2) · Sprint ≤ 1 mois (D1) · DoD (E2) · Developers estiment (F2).",
+               "Le numéro est celui de G1-G1B (1-20) et G2-G2B (21-40) : corrige-toi ligne par ligne."])
+    + REF("G1") + " " + REF("G2"))
+
+_SC_LEG = "<p class='sm'><b>OUI</b> = conforme au Scrum Guide · <b>NON</b> = contraire · <b>NON*</b> = déconseillé / dépend du contexte · <b>HORS</b> = hors du Guide.</p>"
+add("G1", "G · Scénarios « est-ce Scrum ? »", "Scénarios 1 à 10 — rôles, Sprint, Review", _SC_LEG + SC(SCEN1[:10]))
+add("G1B", "G · Scénarios « est-ce Scrum ? »", "Scénarios 11 à 20 (suite)", _SC_LEG + SC(SCEN1[10:]))
+add("G2", "G · Scénarios « est-ce Scrum ? »", "Scénarios 21 à 30 — Rétro, estimation, backlog", _SC_LEG + SC(SCEN2[:10]))
+add("G2B", "G · Scénarios « est-ce Scrum ? »", "Scénarios 31 à 40 (suite)", _SC_LEG + SC(SCEN2[10:]))
 add("G3", "G · Scénarios « est-ce Scrum ? »", "Mini-cas : « que doit faire… ? »", f"""
 {T(["Cas", "Meilleure réponse", "Réponses à éviter"], [
  ["Deux développeurs se disputent sur le choix d'une librairie. Que fait le SM ?", "<b>Faciliter</b> la discussion pour que les Developers décident ensemble (autogestion) ; coacher la résolution de conflits", "Trancher lui-même ; remonter au manager"],
@@ -1168,6 +1768,97 @@ add("G3", "G · Scénarios « est-ce Scrum ? »", "Mini-cas : « que doit faire�
 """)
 
 # =================================================================== K études de cas d'entraînement
+SM_SIT = [
+ ("Le PO est absent depuis deux Sprints ; les Developers devinent les priorités.", "Rendre l'obstacle visible ; rencontrer le PO et sa hiérarchie : il doit être disponible ; ne pas devenir PO à sa place.", "Le PO maximise la valeur et ordonne le PB ; le SM sert le PO et retire les obstacles."),
+ ("Un manager veut assister au Daily pour noter l'avancement de chacun.", "Expliquer que le Daily est pour les Developers ; l'inviter à la Revue ; lui proposer le PB et le burn-up.", "Daily = événement des Developers ; Revue = parties prenantes ; transparence."),
+ ("La direction veut comparer la vélocité de deux équipes et récompenser la meilleure.", "Expliquer que les points sont relatifs à chaque équipe ; proposer de mesurer la valeur livrée.", "La vélocité est un outil de prévision de l'équipe ; comparer pousse à gonfler les estimations."),
+ ("Pour livrer à temps, l'équipe propose de supprimer la revue de code de la DoD pour ce Sprint.", "Refuser ; renégocier le périmètre avec le PO ; analyser la cause en Rétro.", "La qualité ne baisse jamais ; DoD renforcée, jamais affaiblie en cours de Sprint."),
+ ("Le directeur ajoute directement une tâche urgente au Sprint Backlog.", "Orienter la demande vers le PO, qui l'ordonne dans le PB pour un prochain Sprint ; si l'Objectif devient obsolète, seul le PO peut annuler.", "Sprint Backlog = Developers ; rien ne met en danger l'Objectif de Sprint."),
+ ("L'Objectif de Sprint est atteint au 7e jour sur 10.", "Les Developers, avec le PO, prennent des éléments prêts, réduisent la dette ou affinent le PB ; le Sprint n'est pas raccourci.", "Durée fixe ; un Increment peut être livré avant la fin du Sprint."),
+ ("Deux Developers se disputent sur l'architecture et bloquent l'équipe.", "Faciliter la discussion (options, critères, essai court) ; l'équipe décide ; ne pas trancher à leur place.", "Autogestion ; valeurs respect et ouverture ; le SM coache."),
+ ("Les tests sont faits par une équipe qualité séparée, un Sprint plus tard.", "Intégrer les compétences de test dans l'équipe ; tester dans le Sprint ; travailler la DoD.", "Équipe pluridisciplinaire, Increment Terminé à chaque Sprint."),
+ ("Le PO demande au SM d'estimer les stories pour gagner du temps.", "Refuser ; faciliter un Planning Poker avec les Developers.", "Les Developers qui feront le travail dimensionnent."),
+ ("Un nouveau Developer arrive en milieu de Sprint.", "L'équipe l'intègre (binôme) ; on ne change pas l'Objectif ; capacité revue au prochain Sprint.", "Autogestion ; l'Objectif de Sprint est protégé."),
+ ("Les Developers demandent au SM de leur répartir les tâches chaque matin.", "Les coacher pour qu'ils s'organisent eux-mêmes au Daily (tableau To Do / Doing / Done).", "Autogestion : l'équipe décide qui fait quoi ; le SM n'est pas un chef."),
+ ("Le client veut signer un cahier des charges complet avant le Sprint 1.", "Proposer une vision produit et un Product Goal, un PB émergent, et l'inviter à chaque Revue.", "Valeur 3 du Manifeste (collaboration > contrat) ; PB émergent."),
+ ("Les Daily à distance durent 40 min avec écrans partagés de code.", "Rappeler la timebox de 15 min et le but ; discussions techniques après, entre les personnes concernées ; essayer 1-2-4-All.", "Daily 15 min ; focus sur l'Objectif de Sprint."),
+ ("Après une Revue, des parties prenantes exigent que leurs demandes passent en premier.", "Les orienter vers le PO, qui ordonne selon la valeur et explique ses choix.", "Le PO décide de l'ordre ; ses décisions sont respectées par l'organisation."),
+]
+
+KG = "K · Études de cas — entraînement"
+add("K0", KG, "Résumé K — méthode des études de cas et calculs", SUMMARY(
+    FLOW([("Lire", "échéance · utilisateurs · contraintes · équipe"), ("Product Goal", "D'ici… permettre à… de…"), ("Backlog", "US + NF + Fibonacci + rang"),
+          ("Ordre", "valeur · risque · dépendances · ROI"), ("DoD", "≥ 4 critères adaptés"), ("Sprint 1", "objectif + éléments ≤ capacité")], dark=(2,), per_row=3),
+    ["Une étude de cas = <b>produire</b> des artefacts, pas réciter le cours.",
+     "Product Goal : « D'ici [échéance], permettre à [utilisateurs] de [valeur] en respectant [contrainte] ».",
+     "User story : rôle <b>métier</b> (jamais « développeur ») + bénéfice (« afin de »). Les contraintes → stories <b>NF</b> ou critères de DoD.",
+     "Ordre : donne <b>un</b> critère dominant par élément (valeur, risque, dépendance, ROI).",
+     "Sprint 1 : additionne <b>dans l'ordre</b>, sans dépasser la capacité ; garde une marge au 1er Sprint.",
+     "Prévision : cumul jusqu'à l'élément → ÷ vélocité moyenne et basse → <b>arrondi au-dessus</b> → × durée du Sprint.",
+     "Situation SM : qui ? → quelle règle ? → action du SM (coacher, rendre visible) → suite (Rétro, backlog)."],
+    ["Story technique (« créer la table SQL ») ou sans « afin de ».", "Total choisi &gt; capacité.", "Sprint Backlog « géré par le SM / PO »."],
+    voir=("KS1", "KS2", "KS3", "K1", "K4", "KC1"),
+    key="Fais KS1 → KS3 seul, puis corrige avec K2-K5. Les calculs détaillés sont en KC1.",
+    calc=CALC([("Formule", "capacité = Developers × jours − absences · prévision = vélocité × (dispo ÷ habituel)"),
+               ("Remplacer", "exemple neutre : 4 devs × 10 j = 40 · 4 j d'absence → 36 · vélocité 20"),
+               ("Calculer", "20 × 36 ÷ 40 = <b>18 points</b>"),
+               ("Conclure", "les Developers sélectionnent ≈ 18 points dans l'ordre du backlog")],
+              "Calcul — capacité réduite (autres chiffres que K4)")))
+
+add("KS1", KG, "Sujet — cas FoodExpress (énoncé type examen)", SUJET(
+    "Étude de cas d'entraînement · ≈ 50 min · même format que la Partie II de l'examen",
+    "<p class='sm'>Une start-up de Casablanca lance <b>« FoodExpress »</b>, application mobile de livraison de repas. Un <b>salon professionnel</b> a lieu dans <b>10 semaines</b> : la direction veut y montrer une version utilisable dans un <b>quartier pilote</b>. "
+    "Équipe : PO, SM, <b>4 Developers</b> ; <b>Sprints de 2 semaines</b> ; capacité estimée <b>16 points</b>.<br>"
+    "Utilisateurs : <b>clients</b> (choisir, commander, payer, suivre) · <b>restaurants</b> (recevoir les commandes, gérer le menu) · <b>livreurs</b> (voir les courses) · <b>gérant</b> (indicateurs).<br>"
+    "Contraintes : paiement sécurisé · application fluide aux heures de pointe · intégration avec la passerelle de paiement de la banque.</p>"
+    + QS([("Formulez le <b>Product Goal</b>. En quoi est-il un engagement ?", "1 pt"),
+          ("Construisez le <b>Product Backlog</b> : au moins 12 user stories, dont au moins 2 non fonctionnelles ; taille (Fibonacci) et rang. Tableau N° · Élément · Taille · Rang.", "3 pts"),
+          ("Justifiez le rang des <b>3 premiers</b> éléments.", "1 pt"),
+          ("Proposez une <b>Definition of Done</b> (≥ 4 critères). Que se passe-t-il sans elle ?", "1,5 pt"),
+          ("<b>Sprint 1</b> (capacité 16) : Objectif de Sprint, éléments choisis, contenu du Sprint Backlog et qui le gère.", "1,5 pt")]))
+    + METHODE(["Souligne : 10 semaines → combien de Sprints de 2 semaines ? × 16 points = points disponibles avant le salon.",
+               "Q2 : 4 rôles → au moins 3 stories pour les clients ; « paiement sécurisé » et « fluide » → 2 stories NF.",
+               "Compare le <b>total</b> de ton backlog aux points disponibles : qu'est-ce qui sera sacrifié en premier (Could have) ?",
+               "Q3 : qu'est-ce qui doit exister <b>avant</b> le panier (dépendance) ? Quel élément porte le plus gros <b>risque</b> (intégration externe) ?",
+               "Q5 : additionne dans l'ordre jusqu'à 16 ; 1er Sprint → pense à garder une marge. Méthode complète : K1."])
+    + REF("K2") + " " + REF("K3"))
+
+_BD = lambda ox, pts, lab: (f'<g transform="translate({ox},0)"><rect x="0" y="4" width="160" height="96" fill="#fff" stroke="#000" stroke-width="1"/>'
+    + '<line x1="6" y1="12" x2="154" y2="92" stroke="#000" stroke-width="1" stroke-dasharray="4 3"/>'
+    + f'<polyline points="{pts}" fill="none" stroke="#000" stroke-width="2.4"/>'
+    + f'<text x="80" y="114" text-anchor="middle" font-size="10" font-weight="800">{lab}</text></g>')
+SVG_BD3 = ('<svg class="sm0" viewBox="0 0 520 120">'
+    + _BD(4, "6,12 24,12 43,12 61,12 80,12 98,12 117,14 135,20 154,90", "(a)")
+    + _BD(180, "6,12 24,22 43,32 61,24 80,40 98,52 117,62 135,74 154,86", "(b)")
+    + _BD(356, "6,12 24,22 43,32 61,42 80,52 98,62 117,72 135,82 154,92", "(c) plusieurs Sprints")
+    + "</svg>")
+
+add("KS2", KG, "Sujet — prévision : variante FoodExpress + exercices", SUJET(
+    "Entraînement Partie III · ≈ 30 min · calculatrice simple",
+    "<h4>Variante FoodExpress " + PTS("2 pts") + "</h4>"
+    "<p class='sm'>Après <b>4 Sprints</b> (vélocités <b>14, 17, 12, 15</b>), les rangs 1 à 8 sont Terminés. Le PO a ajouté <b>en tête</b> du backlog 2 défauts de <b>3</b> et <b>5</b> points. Reste ensuite : rang 9 menu (5) · rang 10 notifications (3) · rang 11 notes (3) · rang 12 <b>tableau de bord</b> (8). "
+    "Quand le tableau de bord sera-t-il livré ? Le salon est dans 10 semaines depuis le début : que doit annoncer le PO ?</p>"
+    "<h4>Exercice A — capacité réduite " + PTS("1 pt") + "</h4>"
+    "<p class='sm'>Vélocité moyenne <b>30</b> avec <b>6 Developers</b> sur <b>10 jours</b>. Au prochain Sprint : 1 Developer en congé <b>5 jours</b>, et 1 jour férié pour tous. Combien de points sélectionner ?</p>"
+    "<h4>Exercice B — périmètre qui grossit " + PTS("1 pt") + "</h4>"
+    "<p class='sm'>Backlog de <b>200</b> points, vélocité <b>25</b>. Après 4 Sprints : <b>100</b> points Terminés, mais le backlog est passé à <b>240</b>. Combien de Sprints restent ? D'où vient le retard ? Quel graphique le montre ?</p>"
+    "<h4>Exercice C — lire un burndown de Sprint " + PTS("1 pt") + "</h4>"
+    "<p class='sm'>Que signifie chaque courbe (trait plein = réel, pointillé = idéal) ? Que faire ?</p>" + SVG_BD3)
+    + METHODE(["Variante : moyenne = somme ÷ 4 ; moyenne des 2 plus faibles. Restant = défauts + rangs 9 à 12. Divise, arrondis au-dessus, × 2 semaines. Compare au temps qui reste avant le salon (10 − 8 semaines).",
+               "A : jours-personne habituels = 6 × 10 ; enlève le congé et le jour férié (1 jour × 6 personnes) ; applique la règle de trois.",
+               "B : restant = nouveau total − fait ; ÷ vélocité ; arrondi au-dessus. Quelle courbe montre <b>à la fois</b> le fait et le périmètre total ?",
+               "C : plat puis chute = stories finies quand ? · remonte = travail ajouté/découvert · droite parfaite = pilier <b>transparence</b> (F2)."])
+    + REF("K3") + " " + REF("K4") + " " + REF("KC1", "calcul"))
+
+add("KS3", KG, "Sujet — 14 situations : que fait le Scrum Master ?", SUJET(
+    "Entraînement Partie IV · ≈ 30 min · 1 action + 1 règle par situation",
+    QS([(s, "") for s, _a, _r in SM_SIT]))
+    + METHODE(["(1) <b>Qui</b> est responsable ? PO = quoi / ordre · Developers = comment / qualité · SM = efficacité, obstacles · organisation.",
+               "(2) <b>Quelle règle</b> est menacée ? timebox · Objectif de Sprint · DoD · autogestion · transparence.",
+               "(3) <b>Action du SM</b> : coacher, faciliter, rendre visible, orienter vers le PO, retirer l'obstacle — <b>jamais</b> ordonner ni faire à la place.",
+               "(4) <b>Suite</b> : Rétro, Product Backlog, DoD."])
+    + REF("K5"))
+
 add("K1", "K · Études de cas — entraînement", "Méthode pour toute étude de cas (format de l'examen)", f"""
 {H("1. Lire l'énoncé (5 min) — souligner 4 choses")}
 <p class="sm"><b>Échéance</b> (3 mois, salon, rentrée…) · <b>utilisateurs</b> (un rôle = une famille de stories) · <b>contraintes</b> (sécurité, loi, performance, disponibilité, intégrations → stories non fonctionnelles ou DoD) · <b>équipe</b> (nb de Developers, durée des Sprints, capacité).</p>
@@ -1203,21 +1894,53 @@ FE_PB = [
 ]
 
 add("K2", "K · Études de cas — entraînement", "Cas FoodExpress (livraison de repas) — énoncé · Q1 · Q2", f"""
-{BOX("Énoncé (type examen, contexte des TD du prof)", "Une start-up de Casablanca lance « FoodExpress », application mobile de livraison de repas. Un salon professionnel a lieu dans <b>10 semaines</b> : la direction veut y montrer une version utilisable dans un quartier pilote. Équipe : PO, SM, <b>4 Developers</b> ; <b>Sprints de 2 semaines</b> ; capacité estimée <b>16 points</b>. Utilisateurs : <b>clients</b> (choisir, commander, payer, suivre), <b>restaurants</b> (recevoir les commandes, gérer le menu), <b>livreurs</b> (voir les courses), <b>gérant</b> (indicateurs). Contraintes : paiement sécurisé, application fluide aux heures de pointe, intégration avec la passerelle de paiement de la banque. <b>Q1</b> Product Goal · <b>Q2</b> backlog ≥ 12 (≥ 2 NF) estimé et ordonné · <b>Q3</b> justifier 3 rangs · <b>Q4</b> DoD · <b>Q5</b> Sprint 1.", "g")}
-<p class="sm"><b>Q1 · Product Goal :</b> « <i>D'ici le salon, dans 10 semaines, permettre aux clients du quartier pilote de commander, payer en ligne et recevoir un repas d'un restaurant partenaire, avec un paiement sécurisé.</i> » Engagement du Product Backlog : cible unique de l'équipe, guide l'ordre du backlog et chaque Objectif de Sprint, inspecté en Revue.</p>
-{T(["N°", "Élément (user story)", "Type", "Taille", "Rang"], FE_PB, [5, 71, 8, 8, 8])}
-<p class="xs"><b>Total</b> 74 points · 5 Sprints × 16 = 80 points disponibles avant le salon → tout tient de justesse : les rangs 11-12 sont les premiers sacrifiés (Could have).</p>
+{BOX("Énoncé (type examen, contexte des TD du prof)", UL([
+ "Une start-up de Casablanca lance « FoodExpress », application mobile de livraison de repas.",
+ "Un salon professionnel a lieu dans <b>10 semaines</b> : la direction veut y montrer une version utilisable dans un quartier pilote.",
+ "Équipe : PO, SM, <b>4 Developers</b> ; <b>Sprints de 2 semaines</b> ; capacité estimée <b>16 points</b>.",
+ "Utilisateurs : <b>clients</b> (choisir, commander, payer, suivre), <b>restaurants</b> (recevoir les commandes, gérer le menu), <b>livreurs</b> (voir les courses), <b>gérant</b> (indicateurs).",
+ "Contraintes : paiement sécurisé, application fluide aux heures de pointe, intégration avec la passerelle de paiement de la banque.",
+ "<b>Q1</b> Product Goal · <b>Q2</b> backlog ≥ 12 (≥ 2 NF) estimé et ordonné · <b>Q3</b> justifier 3 rangs · <b>Q4</b> DoD · <b>Q5</b> Sprint 1."]), "g")}
+<div class="q">Q1. Product Goal</div>
+<div class="ans">« <i>D'ici le salon, dans 10 semaines, permettre aux clients du quartier pilote de commander, payer en ligne et recevoir un repas d'un restaurant partenaire, avec un paiement sécurisé.</i> »</div>
+{UL(["<b>Engagement du Product Backlog</b> : cible unique de l'équipe.",
+ "Il guide l'ordre du backlog et chaque Objectif de Sprint ; il est inspecté en Revue."])}
 """)
 
-add("K3", "K · Études de cas — entraînement", "Cas FoodExpress — Q3 ordre · Q4 DoD · Q5 Sprint 1 · prévision", f"""
+add("K2B", "K · Études de cas — entraînement", "Cas FoodExpress — Q2 Product Backlog ordonné", f"""
+<div class="q">Q2. Product Backlog (≥ 12 éléments, ≥ 2 NF, estimé et ordonné)</div>
+<p class="sm muted"><b>F</b> = fonctionnel · <b>NF</b> = non fonctionnel (sécurité, performance) · tailles Fibonacci.</p>
+{T(["N°", "Élément (user story)", "Type", "Taille", "Rang"], FE_PB, [5, 71, 8, 8, 8])}
+{KEY("Total 74 points · 5 Sprints × 16 = 80 points disponibles avant le salon → tout tient de justesse : les rangs 11-12 sont les premiers sacrifiés (Could have).")}
+""")
+
+add("K3", "K · Études de cas — entraînement", "Cas FoodExpress — Q3 ordre · Q4 DoD · Q5 Sprint 1", f"""
 <div class="q">Q3. Justifier les 3 premiers rangs</div>
-<p class="sm"><b>1 Consulter les restaurants</b> : <b>dépendance</b>, point d'entrée de tout parcours de commande, petite taille (3) donc ROI élevé. <b>2 Panier</b> : <b>valeur</b>, cœur du Product Goal, réutilise le catalogue du rang 1. <b>3 Paiement</b> : <b>risque</b> — intégration bancaire externe et sécurité : la traiter tôt laisse le temps de réagir si la banque tarde ; sans paiement, pas de commande réelle au salon.</p>
+{T(["Rang", "Critère", "Justification"], [
+ ["1 · Consulter les restaurants", "<b>Dépendance</b>", "Point d'entrée de tout parcours de commande ; petite taille (3) donc ROI élevé."],
+ ["2 · Panier", "<b>Valeur</b>", "Cœur du Product Goal ; réutilise le catalogue du rang 1."],
+ ["3 · Paiement", "<b>Risque</b>", "Intégration bancaire externe et sécurité : la traiter tôt laisse le temps de réagir si la banque tarde ; sans paiement, pas de commande réelle au salon."]], [26, 16, 58])}
 <div class="q">Q4. Definition of Done</div>
-<p class="sm">Code revu · tests unitaires et d'intégration réussis · critères d'acceptation validés par le PO · testé sur Android et iOS · paiement en HTTPS, aucune donnée de carte stockée · écrans principaux &lt; 2 s · déployé en environnement de recette. <b>Sans elle</b> : la vélocité compte du « presque fini », les prévisions vers le salon sont fausses, et la Revue montre un produit qui n'est pas réellement utilisable.</p>
+{OL(["Code revu.", "Tests unitaires et d'intégration réussis.", "Critères d'acceptation validés par le PO.", "Testé sur Android et iOS.",
+ "Paiement en HTTPS, aucune donnée de carte stockée.", "Écrans principaux &lt; 2 s.", "Déployé en environnement de recette."])}
+<p class="sm"><b>Sans elle</b> : la vélocité compte du « presque fini », les prévisions vers le salon sont fausses, et la Revue montre un produit qui n'est pas réellement utilisable.</p>
 <div class="q">Q5. Sprint 1 (capacité 16)</div>
-<p class="sm"><b>Objectif :</b> « <i>Un client peut choisir un restaurant et composer son panier.</i> » <b>Sélection</b> dans l'ordre : 1 (3) + 2 (5) = 8 ; + 3 (8) = <b>16</b> = capacité → possible, mais au 1er Sprint, prudence : les Developers peuvent prendre 1 + 2 + 4 (5) = 13 et garder le paiement entier pour le Sprint 2 <i>en accord avec le PO</i>. Sprint Backlog = objectif + éléments + plan (tâches), géré par les Developers.</p>
-{H("Variante Partie III sur ce cas")}
-<p class="sm">Après 4 Sprints (vélocités 14, 17, 12, 15), les rangs 1 à 8 sont Terminés ; le PO a ajouté en tête 2 défauts (3 et 5 points). Quand le tableau de bord (rang 12) sera-t-il livré ? <b>Moyenne</b> = 58 ÷ 4 = <b>14,5</b> ; <b>2 plus faibles</b> = (12 + 14) ÷ 2 = <b>13</b>. Restant = 3 + 5 + (5 + 3 + 3 + 8) = <b>27 points</b>. 27 ÷ 14,5 = 1,9 → <b>2 Sprints</b> ; 27 ÷ 13 = 2,1 → <b>3 Sprints</b> ; soit <b>4 à 6 semaines</b>. Or le salon est dans <b>1 seul Sprint</b> (10 − 8 semaines ≈ 13 à 15 points) → le PO <b>annonce dès maintenant</b> que le tableau de bord ne sera pas prêt (les 2 défauts + le menu passent avant) : transparence plutôt que promesse.</p>
+{PR("Réponse Q5 — Sprint 1", [
+ ("Objectif", "« <i>Un client peut choisir un restaurant et composer son panier.</i> »"),
+ ("Sélection", "dans l'ordre : 1 (3) + 2 (5) = 8 ; + 3 (8) = <b>16</b> = capacité → possible."),
+ ("Prudence", "au 1er Sprint, les Developers peuvent prendre 1 + 2 + 4 (5) = 13 et garder le paiement entier pour le Sprint 2 <i>en accord avec le PO</i>."),
+ ("Sprint Backlog", "objectif + éléments + plan (tâches), géré par les Developers.")])}
+""")
+
+add("K3B", "K · Études de cas — entraînement", "Cas FoodExpress — variante Partie III (prévision)", f"""
+<div class="q">Variante Partie III sur ce cas</div>
+<p class="sm">Après 4 Sprints (vélocités 14, 17, 12, 15), les rangs 1 à 8 sont Terminés ; le PO a ajouté en tête 2 défauts (3 et 5 points). Quand le tableau de bord (rang 12) sera-t-il livré ?</p>
+{CALC([("Moyenne", "(14 + 17 + 12 + 15) ÷ 4 = 58 ÷ 4 = <b>14,5</b>"),
+       ("2 plus faibles", "(12 + 14) ÷ 2 = <b>13</b>"),
+       ("Restant", "3 + 5 + (5 + 3 + 3 + 8) = <b>27 points</b>"),
+       ("Sprints", "27 ÷ 14,5 = 1,9 → <b>2 Sprints</b> ; 27 ÷ 13 = 2,1 → <b>3 Sprints</b>"),
+       ("Semaines", "soit <b>4 à 6 semaines</b>")], "Calcul pas à pas")}
+<div class="ans"><b>Conclusion :</b> le salon est dans <b>1 seul Sprint</b> (10 − 8 semaines ≈ 13 à 15 points) → le PO <b>annonce dès maintenant</b> que le tableau de bord ne sera pas prêt (les 2 défauts + le menu passent avant) : transparence plutôt que promesse.</div>
 {KEY("Même raisonnement à chaque fois : cumul des tailles jusqu'à l'élément → ÷ vélocité moyenne et ÷ vélocité basse → arrondi supérieur → × durée du Sprint → hypothèses.")}
 """)
 
@@ -1237,26 +1960,44 @@ add("K4", "K · Études de cas — entraînement", "Prévision et suivi — mét
 {KEY("Phrase du Guide à citer : les pratiques de prévision (burndown, burn-up, flux cumulés) ne remplacent pas l'empirisme ; seul ce qui s'est déjà passé peut servir à décider.")}
 """)
 
-SM_SIT = [
- ("Le PO est absent depuis deux Sprints ; les Developers devinent les priorités.", "Rendre l'obstacle visible ; rencontrer le PO et sa hiérarchie : il doit être disponible ; ne pas devenir PO à sa place.", "Le PO maximise la valeur et ordonne le PB ; le SM sert le PO et retire les obstacles."),
- ("Un manager veut assister au Daily pour noter l'avancement de chacun.", "Expliquer que le Daily est pour les Developers ; l'inviter à la Revue ; lui proposer le PB et le burn-up.", "Daily = événement des Developers ; Revue = parties prenantes ; transparence."),
- ("La direction veut comparer la vélocité de deux équipes et récompenser la meilleure.", "Expliquer que les points sont relatifs à chaque équipe ; proposer de mesurer la valeur livrée.", "La vélocité est un outil de prévision de l'équipe ; comparer pousse à gonfler les estimations."),
- ("Pour livrer à temps, l'équipe propose de supprimer la revue de code de la DoD pour ce Sprint.", "Refuser ; renégocier le périmètre avec le PO ; analyser la cause en Rétro.", "La qualité ne baisse jamais ; DoD renforcée, jamais affaiblie en cours de Sprint."),
- ("Le directeur ajoute directement une tâche urgente au Sprint Backlog.", "Orienter la demande vers le PO, qui l'ordonne dans le PB pour un prochain Sprint ; si l'Objectif devient obsolète, seul le PO peut annuler.", "Sprint Backlog = Developers ; rien ne met en danger l'Objectif de Sprint."),
- ("L'Objectif de Sprint est atteint au 7e jour sur 10.", "Les Developers, avec le PO, prennent des éléments prêts, réduisent la dette ou affinent le PB ; le Sprint n'est pas raccourci.", "Durée fixe ; un Increment peut être livré avant la fin du Sprint."),
- ("Deux Developers se disputent sur l'architecture et bloquent l'équipe.", "Faciliter la discussion (options, critères, essai court) ; l'équipe décide ; ne pas trancher à leur place.", "Autogestion ; valeurs respect et ouverture ; le SM coache."),
- ("Les tests sont faits par une équipe qualité séparée, un Sprint plus tard.", "Intégrer les compétences de test dans l'équipe ; tester dans le Sprint ; travailler la DoD.", "Équipe pluridisciplinaire, Increment Terminé à chaque Sprint."),
- ("Le PO demande au SM d'estimer les stories pour gagner du temps.", "Refuser ; faciliter un Planning Poker avec les Developers.", "Les Developers qui feront le travail dimensionnent."),
- ("Un nouveau Developer arrive en milieu de Sprint.", "L'équipe l'intègre (binôme) ; on ne change pas l'Objectif ; capacité revue au prochain Sprint.", "Autogestion ; l'Objectif de Sprint est protégé."),
- ("Les Developers demandent au SM de leur répartir les tâches chaque matin.", "Les coacher pour qu'ils s'organisent eux-mêmes au Daily (tableau To Do / Doing / Done).", "Autogestion : l'équipe décide qui fait quoi ; le SM n'est pas un chef."),
- ("Le client veut signer un cahier des charges complet avant le Sprint 1.", "Proposer une vision produit et un Product Goal, un PB émergent, et l'inviter à chaque Revue.", "Valeur 3 du Manifeste (collaboration > contrat) ; PB émergent."),
- ("Les Daily à distance durent 40 min avec écrans partagés de code.", "Rappeler la timebox de 15 min et le but ; discussions techniques après, entre les personnes concernées ; essayer 1-2-4-All.", "Daily 15 min ; focus sur l'Objectif de Sprint."),
- ("Après une Revue, des parties prenantes exigent que leurs demandes passent en premier.", "Les orienter vers le PO, qui ordonne selon la valeur et explique ses choix.", "Le PO décide de l'ordre ; ses décisions sont respectées par l'organisation."),
-]
 
-add("K5", "K · Études de cas — entraînement", "14 mises en situation SM supplémentaires", f"""
-{T(["Situation", "Ce que fait le SM", "Règle / valeur"], [[f"<b>{i + 1}.</b> {s}", a, r] for i, (s, a, r) in enumerate(SM_SIT)], [33, 38, 29])}
-<p class="xs"><b>Réflexe en 4 temps :</b> (1) <b>qui</b> est responsable (PO : quoi / ordre · Developers : comment / qualité · SM : efficacité, obstacles · organisation) → (2) <b>quelle règle</b> est menacée (timebox, Objectif de Sprint, DoD, autogestion, transparence) → (3) <b>action du SM</b> : coacher, faciliter, rendre visible, orienter, retirer l'obstacle — jamais ordonner ni faire à la place → (4) <b>suite</b> en Rétro / dans le Product Backlog.</p>
+add("KC1", KG, "Calculs pas à pas — variante FoodExpress, exercices A-B", f"""
+<p class="sm">Mêmes résultats que K3 et K4, écrits ligne par ligne.</p>
+{CALC([("Moyenne", "(14 + 17 + 12 + 15) ÷ 4 = 58 ÷ 4 = <b>14,5</b>"),
+       ("Basse", "2 plus faibles : (12 + 14) ÷ 2 = <b>13</b>"),
+       ("Restant", "défauts 3 + 5 · rangs 9 à 12 : 5 + 3 + 3 + 8 → 8 + 19 = <b>27 points</b>"),
+       ("Sprints", "27 ÷ 14,5 = 1,9 → <b>2</b> · 27 ÷ 13 = 2,1 → <b>3</b> → 4 à 6 semaines"),
+       ("Conclure", "salon : 10 − 8 = 2 semaines = <b>1 seul Sprint</b> (≈ 13 à 15 pts &lt; 27) → le PO annonce <b>maintenant</b> que le tableau de bord ne sera pas prêt")],
+      "Variante FoodExpress (K3)")}
+{CALC([("Formule", "prévision = vélocité × (jours disponibles ÷ jours habituels)"),
+       ("Habituel", "6 Developers × 10 jours = 60 jours-personne"),
+       ("Disponible", "60 − 5 (congé) − 6 (1 jour férié × 6 personnes) = 49"),
+       ("Calculer", "30 × 49 ÷ 60 = 24,5"),
+       ("Conclure", "sélectionner ≈ <b>24 points</b> ; on ne « force » pas 30")], "Exercice A — capacité réduite (K4)")}
+{CALC([("Restant", "nouveau total − fait = 240 − 100 = <b>140 points</b>"),
+       ("Sprints", "140 ÷ 25 = 5,6 → <b>6 Sprints</b> (et non 4 comme prévu au départ : 200 − 100 = 100 ÷ 25 = 4)"),
+       ("Cause", "+40 points de périmètre ; la vélocité n'a pas baissé"),
+       ("Conclure", "le <b>burn-up</b> (2 courbes : Terminé + périmètre total) le montre ; le PO réordonne ou repousse (Won't have this time)")],
+      "Exercice B — périmètre qui grossit (K4)")}
+{KEY("Règle unique : cumul → ÷ vélocité (haute et basse) → arrondi au-dessus → × durée du Sprint → hypothèses.")}
+""")
+
+def SM_CARDS(items, start):
+    """Mises en situation : situation (barre noire) → ce que fait le SM → règle."""
+    return "".join(PR(f"{start + i}. {s}", [("Le SM fait", a), ("Règle / valeur", r)]) for i, (s, a, r) in enumerate(items))
+
+
+add("K5", "K · Études de cas — entraînement", "14 mises en situation SM supplémentaires (1-6)", f"""
+{BOX("Réflexe en 4 temps", OL([
+ "<b>Qui</b> est responsable ? PO : quoi / ordre · Developers : comment / qualité · SM : efficacité, obstacles · organisation.",
+ "<b>Quelle règle</b> est menacée ? timebox, Objectif de Sprint, DoD, autogestion, transparence.",
+ "<b>Action du SM</b> : coacher, faciliter, rendre visible, orienter, retirer l'obstacle — jamais ordonner ni faire à la place.",
+ "<b>Suite</b> en Rétro / dans le Product Backlog."]), "g")}
+{SM_CARDS(SM_SIT[:6], 1)}
+""")
+
+add("K5B", "K · Études de cas — entraînement", "Mises en situation SM (7-14) (suite)", f"""
+{SM_CARDS(SM_SIT[6:], 7)}
 """)
 
 # =================================================================== H QCM
@@ -1383,13 +2124,54 @@ Q4 = [
  (114, "Le Scrum Master gère le Product Backlog.", "Faux, il aide le PO avec des techniques", ""),
  (115, "Une Scrum Team trop grande devrait :", "Se réorganiser en plusieurs Scrum Teams cohésives sur le même produit", ""),
 ]
+HG = "H · Banque QCM"
+_HQ = {n: q for n, q, *_ in Q1 + Q2 + Q3 + Q4}
+
+
+def _hpage(n):
+    return ("H7B" if n > 103 else "H7") if n > 90 else f"H{(n - 1) // 15 + 1}"
+
+
+def HS_LIST(nums):
+    return ('<table class="t qa"><colgroup><col style="width:66%"><col style="width:34%"></colgroup><tr><th>Question (n° de la banque)</th><th>Ta réponse</th></tr>'
+            + "".join(f"<tr><td><b>{n}.</b> {_HQ[n]} <span class='xs muted'>({_hpage(n)})</span></td><td></td></tr>" for n in nums) + "</table>")
+
+
+add("H0", HG, "Résumé H — la banque de 115 QCM : comment l'utiliser", SUMMARY(
+    FLOW([("H1-H2", "Scrum, piliers, timeboxes, rôles, artefacts"), ("H3-H4", "Increment, backlog, événements, SM, théorie"),
+          ("H5-H6", "Manifeste, modèles, user stories, estimation"), ("H7-H7B", "pièges cours / Guide")], dark=(3,)),
+    ["Les QCM testent surtout <b>qui fait quoi</b>, les <b>timeboxes</b>, les <b>engagements</b> et les <b>pièges</b> cours / Guide.",
+     "Chiffres : Sprint ≤ 1 mois · Planning 8 h · Daily 15 min · Review 4 h · Rétro 3 h · équipe ≤ 10.",
+     "Listes : 3 piliers · 5 valeurs · 3 rôles · 3 artefacts ↔ 3 engagements · 5 événements.",
+     "Seul le <b>PO</b> annule un Sprint ; les <b>Developers</b> font le Sprint Backlog et estiment.",
+     "Le cours dit « PO organise la Planning », « Sprint 0 », « 3 phases » : le Guide, non (H7).",
+     "Méthode : cache la colonne de droite, réponds, puis vérifie. Ou fais l'examen blanc HS1-HS2."],
+    ["« Toujours / jamais / seul / obligatoire » → relis la règle exacte.", "Plusieurs réponses peuvent être justes : teste chaque option."],
+    voir=("HS1", "HS2", "H1", "H4", "H7", "H7B"),
+    key="Si deux réponses semblent justes, choisis celle qui protège la valeur (PO), l'autogestion (Developers) ou l'empirisme."))
+
+add("HS1", HG, "Examen blanc QCM — 20 questions de la banque (1/2)", SUJET(
+    "QCM blanc · 20 min · 1 point par question · sans document",
+    HS_LIST([5, 6, 7, 10, 12, 13, 14, 17, 19, 20, 21, 23, 24, 25, 26, 27, 29, 30, 32, 34]))
+    + METHODE(["Réponds au brouillon, puis corrige avec le <b>numéro</b> dans la page H indiquée entre parenthèses.",
+               "Note-toi : ≥ 16/20 = solide ; sinon relis D0, C0, E0."])
+    + REF("H1") + " " + REF("H3"))
+
+add("HS2", HG, "Examen blanc QCM — 20 questions de la banque (2/2)", SUJET(
+    "QCM blanc · 20 min · 1 point par question · sans document",
+    HS_LIST([35, 40, 47, 53, 63, 66, 69, 76, 78, 81, 82, 84, 87, 90, 91, 92, 98, 100, 105, 110]))
+    + METHODE(["Questions « selon le cours » : réponds avec le cours (A2) ; sinon avec le Guide.",
+               "Corrige avec le numéro dans H1-H7B ; relis F0 et B0 pour les erreurs."])
+    + REF("H5") + " " + REF("H7"))
+
 add("H1", "H · Banque QCM", "QCM 1-15 — Scrum, piliers, timeboxes, rôles", QA(Q1[:15]))
 add("H2", "H · Banque QCM", "QCM 16-30 — qui fait quoi, artefacts", QA(Q1[15:]))
 add("H3", "H · Banque QCM", "QCM 31-45 — Increment, backlog, événements", QA(Q2[:15]))
 add("H4", "H · Banque QCM", "QCM 46-60 — SM, Developers, théorie", QA(Q2[15:]))
 add("H5", "H · Banque QCM", "QCM 61-75 — Manifeste, modèles, user stories", QA(Q3[:15]))
 add("H6", "H · Banque QCM", "QCM 76-90 — estimation, priorisation, suivi", QA(Q3[15:]))
-add("H7", "H · Banque QCM", "QCM 91-115 — pièges cours / Guide", QA(Q4) + KEY("Si deux réponses semblent justes, choisis celle qui protège : la valeur (PO), l'autogestion (Developers), l'empirisme (transparence → inspection → adaptation)."))
+add("H7", "H · Banque QCM", "QCM 91-103 — pièges cours / Guide", QA(Q4[:13]))
+add("H7B", "H · Banque QCM", "QCM 104-115 — pièges cours / Guide (suite)", QA(Q4[13:]) + KEY("Si deux réponses semblent justes, choisis celle qui protège : la valeur (PO), l'autogestion (Developers), l'empirisme (transparence → inspection → adaptation)."))
 
 # =================================================================== T QCM des TD du prof (corrigés Evalbox)
 # Données : docs/data/scrum_qcm_td.json, extraites par tools/evalbox_qcm.py depuis MéthodesAgilesCRUM/QCM-TD-corriges/
@@ -1404,7 +2186,7 @@ QTD_PART = {"Classique vs agile": "Classique vs agile", "Methodes classiques": "
             "Artefacts": "Artefacts", "User stories et suivi": "User stories et suivi"}
 QTD_PR = [(8, "User story · critères"), (21, "INVEST"), (28, "Estimation · Planning Poker"), (37, "MoSCoW"), (42, "Buy a Feature"),
           (48, "Starfish"), (53, "Sprint Review"), (57, "Suivi · 1-2-4-All"), (60, "Definition of Done")]
-QTD_PAGE_LINES = 51   # budget de lignes estimées par page A5 (ajusté avec le contrôle de débordement)
+QTD_PAGE_LINES = 36   # budget de lignes estimées par page A5 (≈ 320 mots, police 7,3 pt)
 
 
 def _qtd_part(q):
@@ -1418,8 +2200,8 @@ def _qtd_part(q):
 
 def _qtd_lines(q):
     """Hauteur estimée d'une ligne du tableau (en lignes de texte)."""
-    ql = -(-len(q["q"]) // 70)
-    al = sum(-(-len(a) // 52) for a in q["ok"])
+    ql = -(-len(q["q"]) // 64)
+    al = sum(-(-len(a) // 47) for a in q["ok"])
     return max(ql, al) + 0.3
 
 
@@ -1458,6 +2240,64 @@ def _qtd_range(src):
     return f"T{idx[0]}" if idx[0] == idx[-1] else f"T{idx[0]}-T{idx[-1]}"
 
 
+TG = "T · QCM des TD — corrigés du prof"
+
+
+def _qtd_where(q):
+    return next(f"T{i}" for i, page in enumerate(QTD_PAGES, 1) if any(x is q for _, x in page))
+
+
+def TS_LIST(qs, start=1):
+    import random
+    out = []
+    for q in qs:
+        opts = list(q["ok"]) + list(q["ko"])
+        random.Random(f'{q["src"]}-{q["n"]}').shuffle(opts)
+        tag = f'{QTD_SRC[q["src"]]}·{q["n"]}'
+        out.append(f"<li>{q['q']} <span class='xs muted'>({tag} → {_qtd_where(q)})</span>{OPTS(opts)}</li>")
+    return f'<ol class="qs" start="{start}">' + "".join(out) + "</ol>"
+
+
+def TS_REFS(qs):
+    codes = sorted({_qtd_where(q) for q in qs}, key=lambda c: int(c[1:]))
+    return '<p class="vr">' + " ".join(REF(c) for c in codes) + "</p>"
+
+
+TS_PICK = [QTD[i] for i in range(4, 198, 12)]          # 17 questions réparties sur TD2 → TD5 et PR
+add("T00", TG, "Résumé T — les 198 QCM du prof (TD2 → TD5, pratiques)", SUMMARY(
+    FLOW([("TD2", "classique vs agile · Manifeste"), ("TD3", "Scrum, complexité, piliers, valeurs"), ("TD4", "Scrum Team · PO · vision · SM"),
+          ("TD5", "événements · artefacts · user stories"), ("PR", "US, INVEST, Poker, MoSCoW, Buy a Feature, DoD")], dark=(4,)),
+    ["Ce sont les <b>corrigés officiels</b> du prof (Evalbox) : c'est sa façon de poser les QCM.",
+     "Consigne : « cochez <b>la ou les</b> bonne(s) réponse(s) ; ne vous fiez pas aux pluriels ».",
+     "<b>Plusieurs réponses justes</b> sont fréquentes (jusqu'à 3 sur 4) : juge chaque option seule.",
+     "Le PO décide <b>quand livrer</b> ; un Increment peut être livré à tout moment.",
+     "Plusieurs équipes, un produit : même PO, même Product Backlog, même Product Goal, même DoD.",
+     "Pratiques : Starfish → vote 1 Start + 1 Stop · Poker → consensus · Buy a Feature → budget &lt; total.",
+     f"Méthode : fais l'examen blanc TS1-TS3, puis lis T0 (ses réponses « surprenantes ») et corrige-toi en T1-T{len(QTD_PAGES)}."],
+    ["Ne t'arrête pas à la 1re bonne réponse : il peut y en avoir d'autres.", "« Chacun a un rôle précis » (TD2·39) est juste, mais « sous-rôles fixes » est faux."],
+    voir=("TS1", "TS2", "TS3", "T0", "T1"),
+    key="Chaque option = vrai ou faux tout seul. Coche toutes les vraies."))
+
+add("TS1", TG, "Examen blanc — QCM des TD (1/3)", SUJET(
+    "QCM blanc · 15 min · une ou plusieurs bonnes réponses · ne vous fiez pas aux pluriels",
+    TS_LIST(TS_PICK[:6]))
+    + METHODE(["Lis chaque option comme une phrase <b>Vrai / Faux</b> indépendante.",
+               f"Entre parenthèses : n° du TD et page du corrigé (T1-T{len(QTD_PAGES)}) — regarde-la seulement <b>après</b>."])
+    + TS_REFS(TS_PICK[:6]))
+
+add("TS2", TG, "Examen blanc — QCM des TD (2/3)", SUJET(
+    "QCM blanc · 15 min · une ou plusieurs bonnes réponses · ne vous fiez pas aux pluriels",
+    TS_LIST(TS_PICK[6:12], 7))
+    + METHODE(["Élimine d'abord les options qui créent un chef, un comité, une sous-équipe ou baissent la qualité."])
+    + TS_REFS(TS_PICK[6:12]))
+
+add("TS3", TG, "Examen blanc — QCM des TD (3/3)", SUJET(
+    "QCM blanc · 15 min · une ou plusieurs bonnes réponses · ne vous fiez pas aux pluriels",
+    TS_LIST(TS_PICK[12:], 13))
+    + METHODE(["Questions de pratiques (PR) : pense aux pages F0-F3 et N2-N8.",
+               "Compte tes erreurs par thème et relis la page résumé correspondante (B0, C0, D0, E0, F0)."])
+    + TS_REFS(TS_PICK[12:]))
+
 add("T0", "T · QCM des TD — corrigés du prof", "Ce que ses 198 QCM révèlent (TD2 → TD5 + pratiques)", f"""
 <p class="sm">Corrigés officiels Evalbox (réponses soulignées par le prof). N° = <b>TD·question</b> (PR = QCM 5 « pratiques »). Consigne de tous ses QCM : « cochez la ou les bonne(s) réponse(s) ; <b>ne vous fiez pas aux pluriels</b> dans l'énoncé ».</p>
 {T(["TD", "Thème", "Pages"], [
@@ -1482,6 +2322,99 @@ for _i, _items in enumerate(QTD_PAGES, 1):
     _a, _b = _items[0][1], _items[-1][1]
     add(f"T{_i}", "T · QCM des TD — corrigés du prof",
         f"QCM {QTD_SRC[_a['src']]}·{_a['n']} → {QTD_SRC[_b['src']]}·{_b['n']}", QTD_TABLE(_items))
+
+# =================================================================== W QCM Série 2 (fichier partagé, vérifié avec le Guide 2020)
+W = "W · QCM Série 2 corrigée"
+S2 = [
+ (1, "But d'une user story ?<br>a) détails techniques du produit · b) <b>courte narration de ce dont les utilisateurs ont besoin</b> · c) longue description de toutes les fonctions · d) spécifications techniques et limites",
+  "b", "Format « En tant que… je veux… afin de… » : un besoin utilisateur, pas une spécification technique (F1)."),
+ (2, "Qui met à jour les estimations des user stories pendant le Sprint ?<br>A) les Developers · B) les parties prenantes · C) le PO · D) le Scrum Master",
+  "A — les Developers", "Ils possèdent le Sprint Backlog et sont les seuls à estimer le travail qu'ils réalisent."),
+ (3, "Toute la Scrum Team définit un …… qui dit pourquoi le Sprint a de la valeur ; il doit être fini avant la fin du Sprint Planning.<br>A) répartition des tâches · B) <b>Sprint Goal</b> · C) Product Backlog · D) Increment",
+  "B — Sprint Goal", "Sujet 2 du Planning (« quoi ») ; c'est l'engagement du Sprint Backlog (D2, E1)."),
+ (4, "Sprints de 2 semaines, 30 à 34 points livrés par Sprint. Vrai ?<br>A) 8 Sprints → 32 × 8 = 256 pts · B) 210 pts restants → 7 Sprints · C) (30 + 34) × 8 = 512 pts · D) 210 pts → 6 Sprints",
+  "A + B", "Vélocité moyenne = (30 + 34) / 2 = 32. 210 / 32 = 6,6 → arrondir <b>au-dessus</b> : 7. C additionne au lieu de faire la moyenne ; 6 × 32 = 192 &lt; 210 (N6)."),
+ (5, "Les 3 responsabilités de la Scrum Team ?<br>A) SM, Business Owner, Developers · B) SM, Testers, Developers · C) <b>SM, Product Owner, Developers</b> · D) SM, Service Manager, Developers",
+  "C", "Pas de « testeur » ni de « Business Owner » en Scrum : les Developers sont pluridisciplinaires (C1)."),
+ (6, "Sprint Planning : 2 affirmations vraies ?<br>A) seuls les Developers valident leur capacité · B) dure jusqu'à 8 h · C) les Developers définissent en détail comment réaliser chaque item · D) on discute des problèmes résolus · E) le PO invite les principales parties prenantes",
+  "A + B", "8 h max pour un Sprint d'un mois ; les Developers choisissent combien ils prennent. C : le « comment » est libre, pas forcément détaillé ; D = Rétro ; E : la Scrum Team <i>peut</i> inviter des conseillers, ce n'est pas une règle."),
+ (7, "Plusieurs Scrum Teams sur le même produit doivent avoir des Product Backlogs et des PO différents.<br>A) Vrai · B) Faux",
+  "B — Faux", "Un produit = <b>un</b> Product Backlog et <b>un</b> Product Owner, quel que soit le nombre d'équipes."),
+ (8, "Ce qui décrit le mieux la Sprint Review ?<br>A) <b>Scrum Team + parties prenantes inspectent le résultat et décident de la suite</b> · B) féliciter ou punir les Developers · C) bilan des activités de l'équipe",
+  "A", "Inspection de l'Increment et adaptation du Product Backlog. C = plutôt la Rétro ; B est contraire aux valeurs (D3)."),
+ (9, "Résultats communs du Daily Scrum (2 meilleures) ?<br>A) obstacles discutés et solutions choisies · B) obstacles identifiés pour que le SM les traite · C) le PO est informé · D) <b>chacun connaît les prochaines étapes vers le Sprint Goal</b>",
+  "A + D", "Daily = inspecter les progrès vers le Sprint Goal et adapter le plan ; les Developers s'autogèrent (B : le SM n'est pas leur « ticket ») ; ce n'est pas un rapport au PO (C)."),
+ (10, "Que peut-on discuter en Rétrospective (une seule, la meilleure) ?<br>A) communication et partage d'information · B) façon de faire la planification · C) un point bloquant · D) <b>tous ces choix</b>",
+  "D", "La Rétro inspecte individus, interactions, processus, outils et DoD (D3)."),
+ (11, "Un Sprint est une étape concrète vers l'Objectif Produit.<br>A) Vrai · B) Faux",
+  "A — Vrai", "Guide 2020 : chaque <b>Increment</b> est une étape concrète vers le Product Goal, et tout le travail pour l'atteindre se fait dans les Sprints."),
+ (12, "Quand fait-on spécification, conception et implémentation ?<br>A) chaque user story · B) <b>chaque Sprint</b> · C) chaque Rétrospective",
+  "B", "Le Sprint contient tout le travail pour créer un Increment. Note du fichier : la capture d'origine cochait A ; B est la réponse conforme au Guide."),
+ (13, "Ce qui ne reflète <b>pas</b> les valeurs Scrum (2) ?<br>A) <b>le Sprint Backlog est un plan finalisé à terminer obligatoirement</b> · B) <b>le PO ajoute des éléments au Sprint Backlog pendant le Sprint</b> · C) Developers et PO ajustent ensemble la quantité de travail · D) les Developers demandent de l'aide au PO",
+  "A + B", "Le Sprint Backlog est un plan <b>vivant</b>, modifié par les Developers seulement ; le PO peut renégocier le périmètre avec eux (C, D sont vrais)."),
+ (14, "Définition de Scrum selon le Guide 2020 ?<br>A) méthodologie lourde · B) thèse d'Andrew Clay · C) <b>framework léger, solutions adaptatives à des problèmes complexes</b> · D) discipline stricte non modifiable",
+  "C", "Phrase exacte du Guide. Andrew Clay Shafer est lié à DevOps, pas à Scrum (B1, B3)."),
+ (15, "Le Product Backlog s'ordonne selon la valeur ; bons critères : valeur métier, ROI, réduction des risques, dépendances.<br>A) Vrai · B) Faux",
+  "A — Vrai", "Le PO ordonne pour maximiser la valeur, en tenant compte des risques et dépendances (E1)."),
+ (16, "Les 4 événements Scrum (dans le Sprint) ?<br>A) <b>Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective</b> · B) … Day Scrum, user stories points · C) … Sprint Goal, Product Goal · D) … Scrum, Sprint day",
+  "A", "Le Guide compte <b>5</b> événements : le Sprint + ces 4. Sprint Goal / Product Goal sont des engagements, pas des événements."),
+ (17, "Pourquoi le PO veille-t-il à ce que les Developers respectent la Definition of Done ?<br>A) qu'ils fassent les tâches assignées · B) savoir qui contacter · C) <b>transparence et compréhension commune du « fait »</b> · D) savoir quelles compétences ajouter",
+  "C", "La DoD rend l'Increment transparent ; un élément non conforme ne peut pas être présenté en Review (E2)."),
+]
+add("W0", W, "Résumé W — QCM Série 2 (17 questions vérifiées)", SUMMARY(
+    FLOW([("Q1-Q2", "user story · qui estime"), ("Q3-Q6", "Sprint Goal · calcul vélocité · rôles · Planning"), ("Q7-Q10", "plusieurs équipes · Review · Daily · Rétro"),
+          ("Q11-Q17", "Product Goal · Sprint · valeurs · définition · DoD")], dark=(1,)),
+    ["User story = <b>courte</b> narration d'un besoin utilisateur.",
+     "Les <b>Developers</b> estiment et mettent à jour le Sprint Backlog.",
+     "Sprint Goal : défini par <b>toute la Scrum Team</b> pendant la Planning.",
+     "Vélocité : <b>moyenne</b> puis nombre de Sprints <b>arrondi au-dessus</b>.",
+     "1 produit = <b>1 PO + 1 Product Backlog</b>, même avec plusieurs équipes.",
+     "<b>5 événements</b> : le Sprint contient Planning, Daily, Review, Rétro.",
+     "Questions « 2 réponses » : il faut trouver <b>exactement 2</b> bonnes options."],
+    ["Additionner les vélocités au lieu de faire la moyenne.", "Arrondir 6,6 Sprints à 6.", "Croire que le PO modifie le Sprint Backlog."],
+    voir=("WS1", "WS2", "W1", "W2"),
+    key="Fais WS1-WS2 sans regarder, puis corrige avec W1-W2B.",
+    calc=CALC([("Formule", "vélocité moyenne = (min + max) ÷ 2 si on donne une plage · Sprints = restant ÷ moyenne"),
+               ("Remplacer", "exemple neutre : 26 à 30 points par Sprint · 150 points restants"),
+               ("Calculer", "(26 + 30) ÷ 2 = 28 · 150 ÷ 28 = 5,36 → <b>6 Sprints</b>"),
+               ("Vérifier", "5 × 28 = 140 &lt; 150 (pas assez) · 6 × 28 = 168 ≥ 150 ✔")],
+              "Calcul — vélocité et nombre de Sprints (autres chiffres que Q4)")))
+
+add("WS1", W, "Sujet — QCM Série 2, questions 1 à 9", SUJET(
+    "QCM · 15 min · une ou plusieurs bonnes réponses par question",
+    QS([(_strip(q), "") for _n, q, _a, _j in S2[:9]]))
+    + METHODE(["Q2, Q9 : qui possède le Sprint Backlog ? (C3) · Q3 : thème « pourquoi » de la Planning (D2).",
+               "Q4 : calcule la moyenne de 30 et 34, puis teste chaque option avec une multiplication ; arrondis au-dessus (N6).",
+               "Q5, Q7 : combien de PO et de backlogs pour un produit ? (C0) · Q6 : timebox de la Planning (D0).",
+               "Q8 : Review = inspecter l'Increment avec les parties prenantes (D3)."])
+    + REF("W1"))
+
+add("WS2", W, "Sujet — QCM Série 2, questions 10 à 17", SUJET(
+    "QCM · 15 min · une ou plusieurs bonnes réponses par question",
+    QS([(_strip(q), "") for _n, q, _a, _j in S2[9:]], start=10))
+    + METHODE(["Q10 : que peut-on inspecter en Rétro ? (D3) · Q11 : lien Increment / Product Goal (E1).",
+               "Q12 : où se fait tout le travail ? (D1) · Q13 : qui modifie le Sprint Backlog ? (E0).",
+               "Q14 : phrase exacte de la définition du Guide (C1) · Q16 : combien d'événements ? (D0).",
+               "Q17 : à quoi sert la DoD pour la <b>transparence</b> ? (E2)."])
+    + REF("W2"))
+
+add("W1", W, "QCM Série 2 — questions 1 à 5", "<p class='sm muted'>Série partagée par une camarade (fichier Word, copie dans <i>MéthodesAgilesCRUM/QCM-TD-corriges/</i>). Toutes les propositions sont résumées ; chaque réponse a été vérifiée avec le Guide 2020.</p>" + QA(S2[:5], (60, 40)))
+add("W1B", W, "QCM Série 2 — questions 6 à 9 (suite)", QA(S2[5:9], (60, 40)))
+add("W2", W, "QCM Série 2 — questions 10 à 13", QA(S2[9:13], (60, 40)))
+add("W2B", W, "QCM Série 2 — questions 14 à 17 (suite)", QA(S2[13:], (60, 40)) + KEY("Pièges de cette série : vélocité = moyenne puis arrondi au-dessus · 1 produit = 1 PO + 1 Product Backlog · Sprint Backlog = plan vivant des Developers · 5 événements (le Sprint les contient)."))
+
+add("I0", "I · Révision éclair", "Résumé I — plan des 2 derniers jours + chiffres clés", SUMMARY(
+    FLOW([("J-2 matin", "examen XS1-XS4 seul, 2 h"), ("J-2 soir", "corrigé X1-X7B + XC1"), ("J-1 matin", "cas KS1-KS3 + calculs KC1"),
+          ("J-1 soir", "QCM blancs HS, TS, WS + I1"), ("Jour J", "A0 + D0 + E0, puis l'examen")], dark=(4,)),
+    ["Chiffres : Sprint <b>≤ 1 mois</b> · Planning <b>8 h</b> · Daily <b>15 min</b> · Review <b>4 h</b> · Rétro <b>3 h</b> · équipe <b>≤ 10</b>.",
+     "Listes : <b>3</b> piliers · <b>5</b> valeurs · <b>3</b> rôles · <b>3</b> artefacts ↔ <b>3</b> engagements · <b>5</b> événements.",
+     "Engagements : Product Backlog ↔ Product Goal · Sprint Backlog ↔ Sprint Goal · Increment ↔ DoD.",
+     "Qui ? PO = valeur, ordre, annuler · Developers = Sprint Backlog, estimation, DoD · SM = coach, obstacles.",
+     "Toujours : <b>verdict + règle + conséquence</b> ; une fourchette, jamais une date unique.",
+     "Calcul : moyenne → cumul → ÷ → <b>arrondi au-dessus</b> → × durée du Sprint."],
+    ["La qualité (DoD) ne baisse jamais.", "Le Sprint ne se prolonge pas.", "Refinement ≠ événement."],
+    voir=("I1", "A0", "X0", "K0"),
+    key="Samedi 19/12, 14 h - 16 h : documents autorisés → garde ce document ouvert sur le SOMMAIRE et l'INDEX."))
 
 add("I1", "I · Révision éclair", "Vrai / faux pièges · mots exacts · checklist", f"""
 {T(["Affirmation", "V/F", "Correction"], [
@@ -1512,31 +2445,39 @@ add("I1", "I · Révision éclair", "Vrai / faux pièges · mots exacts · check
 """)
 
 INDEX = [
- ("Définitions / lexique", "L1 L2"), ("Glossaire", "L1 L2"),
+ ("Définitions / lexique", "L1 L1B L2 L2B"), ("Glossaire", "L1 L1B L2 L2B"),
  ("1-2-4-All", "N7 D2"), ("Adaptation", "B3"), ("Agile vs classique", "B1"), ("Annulation du Sprint", "D1 C2"), ("Artefacts", "E1"),
  ("Buy a Feature", "F3"), ("Burndown", "F2"), ("Cascade", "B1"), ("Complexité (Stacey)", "B3"), ("Critères d'acceptation", "F1 E2"),
  ("CFD (flux cumulés)", "F2"), ("Daily Scrum", "D2"), ("Definition of Done", "N8 E2"), ("Developers", "C1"), ("Elevator Pitch", "N11 C2"),
  ("Empirisme", "N9 B3"), ("Estimation", "F2"), ("Événements", "N1 D1"), ("Fibonacci", "F2"), ("Guide vs cours", "A2"),
- ("Increment", "E2"), ("INVEST", "N3 F1"), ("Itératif / incrémental", "B1"), ("Kanban", "F3"), ("Lean", "N9 B3"),
+ ("Increment", "E2"), ("INVEST", "N3 F1"), ("Itératif / incrémental", "B1"), ("Kanban", "F3"), ("Lean", "N9B B3"),
  ("Manifeste agile", "B2"), ("Matrice qui fait quoi", "C3"), ("Modèle en V", "B1"), ("MoSCoW", "N4 F3"), ("Objectif de Produit", "E1"),
  ("Objectif de Sprint", "E1 D2"), ("Planning Poker", "N5 F2"), ("Product Backlog", "E1"), ("Product Manager", "C2"), ("Product Owner", "C2"),
- ("QCM banque", "H1-H7"), ("Refinement", "E1"), ("Release", "F3 A2"), ("Rétrospective", "D3"), ("Scénarios", "G1-G3"),
+ ("QCM banque", "H1-H7B"), ("Refinement", "E1"), ("Release", "F3 A2"), ("Rétrospective", "D3"), ("Scénarios", "G1-G3"),
  ("Scrum Master", "C3"), ("Scrum Team", "C1"), ("Sprint", "D1"), ("Sprint 0", "F3 A2"), ("Sprint Backlog", "E1"),
  ("Sprint Planning", "D2"), ("Sprint Review", "D3"), ("Starfish", "N7 D3"), ("Stratégie", "A1"), ("Taille de l'équipe", "C1"),
- ("Thermostat (exercice)", "B3"), ("Timeboxes", "D1"), ("Transparence", "N9 B3"), ("User Story", "N2 F1"), ("Valeurs (5)", "N9 B3"),
+ ("Thermostat (exercice)", "B3"), ("Timeboxes", "D1"), ("Transparence", "N9 B3"), ("User Story", "N2 F1"), ("Valeurs (5)", "N9B B3"),
  ("Vélocité", "N6 F2"), ("Vision produit", "N11 C2"), ("Vrai / faux", "I1"), ("DS1 2025-26 corrigé", "S1-S5"), ("DS2 probable", "P1-P5"), ("4 valeurs expliquées", "S2"), ("12 principes expliqués", "S3"), ("11 éléments Scrum", "S4 S5"), ("Anticiper le changement", "S1"), ("Elevator Pitch rédigé", "P4"),
- ("Examen S1 2026-27", "X1-X7"), ("Vrai / faux justifié (examen)", "X1"), ("Product Goal (rédiger)", "X2 K1"), ("Product Backlog (tableau)", "X3 K2"),
- ("Non fonctionnel (story)", "X3 K1"), ("Ordonnancement (justifier)", "X4 K3"), ("DoD (rédiger)", "X4 K1"), ("Objectif de Sprint (rédiger)", "X4 K1"),
- ("Capacité", "X4 K4"), ("Fourchette de livraison", "X5 K4"), ("Prévision (calcul)", "X5 K4"), ("Burn-up", "K4"),
- ("Dette technique", "X1 X7"), ("Undone work", "X1"), ("Sprint de stabilisation", "X1"), ("Experts externes", "X1 X7"),
- ("Suppression de la Rétro", "X6"), ("Prolonger le Sprint", "X6"), ("Héros / refactoring", "X7"), ("Compétence rare / goulot", "X7"),
- ("Plusieurs équipes", "X7 T0"), ("Mises en situation SM", "X6 X7 K5"), ("Méthode étude de cas", "K1"), ("FoodExpress", "K2 K3"),
+ ("Examen S1 2026-27", "X1-X7B"), ("Vrai / faux justifié (examen)", "X1 X1B"), ("Product Goal (rédiger)", "X2 K1"), ("Product Backlog (tableau)", "X3 X3B K2"),
+ ("Non fonctionnel (story)", "X3 K1"), ("Ordonnancement (justifier)", "X4 K3"), ("DoD (rédiger)", "X4 K1"), ("Objectif de Sprint (rédiger)", "X4B K1"),
+ ("Capacité", "X4B K4"), ("Fourchette de livraison", "X5 K4"), ("Prévision (calcul)", "X5 K3B K4"), ("Burn-up", "K4"),
+ ("Dette technique", "X1B X7"), ("Undone work", "X1B"), ("Sprint de stabilisation", "X1"), ("Experts externes", "X1B X7B"),
+ ("Suppression de la Rétro", "X6"), ("Prolonger le Sprint", "X6B"), ("Héros / refactoring", "X7"), ("Compétence rare / goulot", "X7B"),
+ ("Plusieurs équipes", "X7B T0"), ("Mises en situation SM", "X6 X7 K5 K5B"), ("Méthode étude de cas", "K1"), ("FoodExpress", "K2 K2B K3 K3B"),
  ("Rendez-vous médicaux", "X2-X4 N4"), ("Schéma des événements", "N1"), ("User Story (schéma)", "N2"), ("Carte user story", "N2"),
  ("Gherkin", "N2 F1"), ("Epic", "N2 N3"), ("Must / Should / Could / Won't", "N4"), ("Vélocité (calcul)", "N6 X5 K4"),
  ("Capacité (calcul)", "N6"), ("DoD Now / Next / Future", "N8"), ("Benchmark DoD", "N8"), ("Flux de Sprint Planning", "N1"),
- ("Piliers (3)", "N9 B3"), ("Équipe Lean", "N9"), ("XP", "N10"), ("Crystal", "N10"), ("FDD", "N10"), ("Effet tunnel", "N10"),
- ("Growth / Fixed mindset", "N10"), ("Mindset agile", "N10"), ("Product Vision Board", "N11 C2"), ("Elevator Pitch (6 éléments)", "N11"), ("OmniDrive", "N11"), ("Consignes du prof", "A3"), ("QCM des TD", f"T0-T{len(QTD_PAGES)}"), ("Vision Board", "N11 C2 T0"),
+ ("Piliers (3)", "N9 B3"), ("Équipe Lean", "N9B"), ("XP", "N10"), ("Crystal", "N10"), ("FDD", "N10"), ("Effet tunnel", "N10B"),
+ ("Growth / Fixed mindset", "N10B"), ("Mindset agile", "N10 N10B"), ("Product Vision Board", "N11 C2"), ("Elevator Pitch (6 éléments)", "N11"), ("OmniDrive", "N11"), ("Consignes du prof", "A3"), ("QCM des TD", f"T0-T{len(QTD_PAGES)}"), ("Vision Board", "N11 C2 T0"),
+ ("QCM Série 2", "W1-W2B"),
+ ("Résumé · sujet · calcul", "x0 · xS · XC1 KC1"), ("Examen blanc QCM", "HS1 TS1 WS1"), ("Plan de révision", "I0"),
 ]
 
 DOC.extra_css = EXTRA + NOTES_CSS
 DOC.index = INDEX
+
+# ---- ordre d'impression : chaque sujet est suivi directement de son corrigé
+DOC.arrange("XS1", "X1", "X1B", "XS2", "X2", "X3", "X3B", "X4", "X4B", "XS3", "X5", "X5B", "XC1", "XS4", "X6", "X6B", "X7", "X7B")
+DOC.arrange("K1", "KS1", "K2", "K2B", "K3", "K3B", "KS2", "K4", "KC1", "KS3", "K5", "K5B")
+DOC.arrange("T0", "TS1", "TS2", "TS3", "T1")
+DOC.arrange("WS1", "W1", "W1B", "WS2", "W2", "W2B")

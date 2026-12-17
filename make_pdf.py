@@ -39,13 +39,18 @@ def build(name, html_only=False, shots=False):
     work.mkdir(parents=True, exist_ok=True)
     html_path = work / f"{name}.html"
     html_path.write_text(html, encoding="utf-8")
-    print(f"[{name}] {n} pages A5 → {(n + 1) // 2} feuilles A4 · {html_path.relative_to(ROOT)}")
+    if n is not None:
+        print(f"[{name}] {n} pages A5 → {(n + 1) // 2} feuilles A4 · {html_path.relative_to(ROOT)}")
+    else:
+        print(f"[{name}] mise en page en flux (pages calculées au rendu) · {html_path.relative_to(ROOT)}")
     if html_only:
         return True
     from pdfgen import render
     OUT.mkdir(exist_ok=True)
     pdf_path = OUT / doc.pdf
     over = render(html_path, pdf_path, work / "shots" if shots else None)
+    if n is None:
+        print(f"[{name}] {render.pages} pages A5 → {(render.pages + 1) // 2} feuilles A4")
     print(f"[{name}] débordements : {', '.join(over) if over else 'aucun'}")
     print(f"[{name}] PDF : {pdf_path.relative_to(ROOT)}")
     return not over
